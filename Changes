@@ -1,6 +1,8 @@
 Revision history for Perl extension OPCUA::Open62541.
 
 2.11
+  * Support open62541 master branch, the upcoming 1.6 release, keep
+    compatibility with 1.3.  Tests pass with 1.3.17, 1.3.23 and master.
   * Generated packed types and constants contain types and names of
     open62541 1.3 and 1.5.
   * SECURECHANNELSTATE constants are implemented in XS, their values
