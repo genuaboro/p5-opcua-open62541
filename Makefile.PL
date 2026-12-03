@@ -129,6 +129,19 @@ check_lib(
     libpath		=> $libpath,
     incpath		=> $incpath,
 ) and push @have, uc('UA_SubscriptionDiagnosticsDataType_eventQueueOverflowCount');
+check_lib(
+    function		=> "
+	UA_ServerConfig serverConfig;
+	UA_ClientConfig clientConfig;
+	UA_Logger *logging;
+	logging = serverConfig.logging;
+	logging = clientConfig.logging;",
+    not_execute		=> 1,
+    lib			=> 'open62541',
+    header		=> [qw(open62541/server.h open62541/client.h)],
+    libpath		=> $libpath,
+    incpath		=> $incpath,
+) and push @have, uc('UA_Config_logging');
 # Enum values have changed between open62541 versions, enum names are
 # not visible to the preprocessor.  Check which ones exist.
 open(my $cfh, '<', 'lib/OPCUA/Open62541/Constant.pm')

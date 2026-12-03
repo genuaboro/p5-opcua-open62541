@@ -143,6 +143,10 @@ typedef const UA_DataType *	OPCUA_Open62541_DataType;
 /* plugin/log.h */
 typedef struct OPCUA_Open62541_Logger {
 	UA_Logger *		lg_logger;
+#ifdef HAVE_UA_CONFIG_LOGGING
+	/* Original clear function of the logger, it frees the memory. */
+	void			(*lg_origclear)(UA_Logger *);
+#endif
 	SV *			lg_log;
 	SV *			lg_context;
 	SV *			lg_clear;
@@ -2642,14 +2646,21 @@ loggerLogCallback(void *context, UA_LogLevel level, UA_LogCategory category,
 	LEAVE;
 }
 
+#ifdef HAVE_UA_CONFIG_LOGGING
+static void
+loggerClearPerl(OPCUA_Open62541_Logger logger)
+#else
 static void
 loggerClearCallback(void *context)
+#endif
 {
 	dTHX;
 	dSP;
+#ifndef HAVE_UA_CONFIG_LOGGING
 	OPCUA_Open62541_Logger	logger = context;
+#endif
 
-	if (!SvOK(logger->lg_clear))
+	if (logger->lg_clear == NULL || !SvOK(logger->lg_clear))
 		return;
 
 	ENTER;
@@ -2665,6 +2676,22 @@ loggerClearCallback(void *context)
 	FREETMPS;
 	LEAVE;
 }
+
+#ifdef HAVE_UA_CONFIG_LOGGING
+static void
+loggerClearCallback(UA_Logger *lg)
+{
+	OPCUA_Open62541_Logger	logger = lg->context;
+
+	loggerClearPerl(logger);
+	/* Logger memory belongs to open62541, chain to original clear. */
+	lg->context = NULL;
+	lg->log = NULL;
+	lg->clear = NULL;
+	if (logger->lg_origclear != NULL)
+		logger->lg_origclear(lg);
+}
+#endif
 
 /*
  * CertificateVerification new and delete should be defined in open62541,
@@ -3937,7 +3964,13 @@ UA_ServerConfig_getLogger(config)
 	OPCUA_Open62541_ServerConfig	config
     CODE:
 	RETVAL = &config->svc_logger;
+#ifdef HAVE_UA_CONFIG_LOGGING
+	RETVAL->lg_logger = config->svc_serverconfig->logging;
+	if (RETVAL->lg_logger == NULL)
+		CROAK("Server config has no logger");
+#else
 	RETVAL->lg_logger = &config->svc_serverconfig->logger;
+#endif
 	/* When config goes out of scope, logger still uses server memory. */
 	RETVAL->lg_storage = SvREFCNT_inc(config->svc_storage);
 	DPRINTF("config %p, svc_serverconfig %p, logger %p, lg_logger %p, "
@@ -5564,7 +5597,13 @@ UA_ClientConfig_getLogger(config)
 	OPCUA_Open62541_ClientConfig	config
     CODE:
 	RETVAL = &config->clc_logger;
+#ifdef HAVE_UA_CONFIG_LOGGING
+	RETVAL->lg_logger = config->clc_clientconfig->logging;
+	if (RETVAL->lg_logger == NULL)
+		CROAK("Client config has no logger");
+#else
 	RETVAL->lg_logger = &config->clc_clientconfig->logger;
+#endif
 	/* When config goes out of scope, logger still uses client memory. */
 	RETVAL->lg_storage = SvREFCNT_inc(config->clc_storage);
 	DPRINTF("config %p, clc_clientconfig %p, logger %p, lg_logger %p, "
@@ -5603,9 +5642,18 @@ UA_Logger_setCallback(logger, log, context, clear)
 		CROAK("Clear '%s' is not a CODE reference",
 		    SvPV_nolen(clear));
     CODE:
+#ifdef HAVE_UA_CONFIG_LOGGING
+	/* Keep the clear function that frees the logger memory. */
+	if (logger->lg_logger->clear != loggerClearCallback)
+		logger->lg_origclear = logger->lg_logger->clear;
+	logger->lg_logger->context = logger;
+	logger->lg_logger->log = SvOK(log) ? loggerLogCallback : NULL;
+	logger->lg_logger->clear = loggerClearCallback;
+#else
 	logger->lg_logger->context = logger;
 	logger->lg_logger->log = SvOK(log) ? loggerLogCallback : NULL;
 	logger->lg_logger->clear = SvOK(clear) ? loggerClearCallback : NULL;
+#endif
 	if (logger->lg_log == NULL)
 		logger->lg_log = newSV(0);
 	SvSetSV_nosteal(logger->lg_log, log);
