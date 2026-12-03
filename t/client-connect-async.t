@@ -17,6 +17,8 @@ use Test::LeakTrace;
 
 my $server = OPCUA::Open62541::Test::Server->new();
 $server->start();
+my $buildinfo = $server->{config}->getBuildInfo();
+my $v13 = $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\./;
 
 my $client = OPCUA::Open62541::Test::Client->new(port => $server->port());
 $client->start();
@@ -131,10 +133,14 @@ sleep .1;
 $client->iterate_disconnect("connect bad url");
 $client->{config}->setStateCallback(undef);
 $client->{config}->setClientContext(undef);
-my $channel = defined &SECURECHANNELSTATE_FRESH ?
-    SECURECHANNELSTATE_FRESH : SECURECHANNELSTATE_CLOSED;
+# newer open62541 client tries to connect again
+my @channel = map {
+    no strict 'refs';  ## no critic (ProhibitNoStrict)
+    my $name = "OPCUA::Open62541::SECURECHANNELSTATE_$_";
+    defined &$name ? &$name() : ();
+} qw(FRESH CLOSED CONNECTING);
 cmp_deeply([$client->{client}->getState()],
-    [$channel, SESSIONSTATE_CLOSED, any(STATUSCODE_GOOD,
+    [any(@channel), SESSIONSTATE_CLOSED, any(STATUSCODE_GOOD,
     STATUSCODE_BADDISCONNECT, STATUSCODE_BADCONNECTIONCLOSED)],
     "client bad connection");
 
@@ -167,12 +173,14 @@ $data = "foo";
 $client->{config}->setStateCallback(
     sub {
 	my ($c, $d, $i, $r) = @_;
-	fail "callback called";
+	# newer open62541 reports the failed connect status
+	fail "callback called" if $v13;
     }
 );
 $client->{config}->setClientContext(\$data);
 is($client->{client}->connectAsync("opc.tcp://localhost:"),
-    STATUSCODE_BADCONNECTIONCLOSED, "connect async fail");
+    $v13 ? STATUSCODE_BADCONNECTIONCLOSED : STATUSCODE_BADTCPENDPOINTURLINVALID,
+    "connect async fail");
 is($data, "foo", "data fail");
 no_leaks_ok {
     $client->{config}->setStateCallback(

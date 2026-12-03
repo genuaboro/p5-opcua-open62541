@@ -40,6 +40,9 @@ my $num = 9;
 $num = 5
   if ($buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\.([0-9]+)/ &&
   $1 >= 14);
+# newer open62541 has Basic256Sha256, Aes256_Sha256_RsaPss, Aes128_Sha256_RsaOaep
+$num = 7
+  if ($buildinfo->{BuildInfo_softwareVersion} !~ /^1\.[0-3]\./);
 
 # 1 x None + 4 x Sign + 4 x SignAndEncrypt
 is(scalar(@$endpoints), $num, 'get 9 endpoints');
@@ -55,6 +58,8 @@ $num = 4;
 $num = 2
   if ($buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\.([0-9]+)/ &&
   $1 >= 14);
+$num = 3
+  if ($buildinfo->{BuildInfo_softwareVersion} !~ /^1\.[0-3]\./);
 
 # 4 x SignAndEncrypt
 is(scalar(@$endpoints_filtered), $num, 'get 4 endpoints');
@@ -71,7 +76,9 @@ $client->start();
 $server->run();
 
 # the client has an internal error because no endpoint matches
-is($client->{client}->connect($client->url()), STATUSCODE_BADINTERNALERROR,
+is($client->{client}->connect($client->url()),
+   $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\./ ?
+   STATUSCODE_BADINTERNALERROR : STATUSCODE_BADIDENTITYTOKENREJECTED,
    "connect no endpoint fail");
 ok($client->{log}->loggrep('No suitable endpoint found'));
 $client->stop;

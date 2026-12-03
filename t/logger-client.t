@@ -18,6 +18,9 @@ note explain $buildinfo;
 my $log_calls = 0;
 sub log {
     my ($context, $level, $category, $message) = @_;
+    # newer open62541 logs debug messages, depends on compile options
+    return if $buildinfo->{BuildInfo_softwareVersion} !~ /^1\.[0-3]\./ &&
+	($level eq "trace" || $level eq "debug");
     return if $log_calls++;
     is($log_calls, 1, "log once");
     is($context, "client", "log context");
@@ -28,9 +31,8 @@ sub log {
 	    "log message");
     } else {
 	is($level, "warn", "log level");
-	is($category, "client", "log category");
-	is($message, "skip verifying ApplicationURI for the SecurityPolicy ".
-	    "http://opcfoundation.org/UA/SecurityPolicy#None",
+	is($category, "network", "log category");
+	is($message, "Endpoint URL is invalid: opc.tcp://localhost:",
 	    "log message");
     }
 }

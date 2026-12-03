@@ -28,7 +28,8 @@ is($server->{server}->run($running), STATUSCODE_GOOD, "run");
 # server run should only return after the handler was called
 is($running, 0, "running");
 
-ok($server->{log}->loggrep(qr/TCP network layer listening on /),
+ok($server->{log}->loggrep(qr/TCP network layer listening on /."|".
+    qr/TCP.* Listening on all interfaces/),
     "server loggrep listening");
 
 no_leaks_ok { $server->{server}->run($running) } "run leak";

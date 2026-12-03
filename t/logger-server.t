@@ -18,6 +18,9 @@ note explain $buildinfo;
 my $log_calls = 0;
 sub log {
     my ($context, $level, $category, $message) = @_;
+    # newer open62541 logs debug messages, depends on compile options
+    return if $buildinfo->{BuildInfo_softwareVersion} !~ /^1\.[0-3]\./ &&
+	($level eq "trace" || $level eq "debug");
     return if $log_calls++;
     is($log_calls, 1, "log once");
     is($context, "server", "log context");
@@ -26,9 +29,11 @@ sub log {
 	is($category, "server", "log category");
 	is($message, "There has to be at least one endpoint.", "log message");
     } else {
-	is($level, "info", "log level");
-	is($category, "eventloop", "log category");
-	is($message, "Starting the EventLoop", "log message");
+	is($level, "warn", "log level");
+	is($category, "server", "log category");
+	is($message, "No Server Profiles are declared in the ".
+	    "ServerProfileArray. Configure the Profiles supported by the ".
+	    "server.", "log message");
     }
 }
 

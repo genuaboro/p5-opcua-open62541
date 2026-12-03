@@ -17,13 +17,18 @@ my $client = OPCUA::Open62541::Test::Client->new(port => $server->port());
 $client->start();
 $server->run();
 
+# newer open62541 rejects user token without encryption
+my $buildinfo = $server->{config}->getBuildInfo();
+my $denied = $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\./ ?
+    STATUSCODE_BADUSERACCESSDENIED : STATUSCODE_BADIDENTITYTOKENREJECTED;
+
 ok(my $config = $client->{client}->getConfig(), "config get");
 
 no_leaks_ok {
     $config->setUsernamePassword("user", "pass");
 } "setUserNamePassword user/pass";
 
-is($client->{client}->connect($client->url()), STATUSCODE_BADUSERACCESSDENIED,
+is($client->{client}->connect($client->url()), $denied,
     "client connect bad user denied");
 $client->stop;
 
@@ -41,7 +46,7 @@ $client->stop();
 
 $config->setUsernamePassword({}, undef);
 note("client connect anon");
-is($client->{client}->connect($client->url()), STATUSCODE_BADUSERACCESSDENIED,
+is($client->{client}->connect($client->url()), $denied,
     "client connect bad user denied (non string)");
 $client->stop();
 

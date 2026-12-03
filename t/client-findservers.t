@@ -4,6 +4,7 @@ use warnings;
 use OPCUA::Open62541 qw(:all);
 use OPCUA::Open62541::Test::Client;
 use OPCUA::Open62541::Test::Server;
+use Net::EmptyPort qw(empty_port);
 
 use Test::More tests =>
     OPCUA::Open62541::Test::Server::planning() +
@@ -21,11 +22,19 @@ $server->run();
 my $client = OPCUA::Open62541::Test::Client->new(port => $server->port());
 $client->start();
 
+my $buildinfo = $server->{config}->getBuildInfo();
+my $v13 = $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\./;
+
 my $servers;
 my $serverurl_valid      = 'opc.tcp://127.0.0.1:' . $server->port . '/';
-my $serverurl_invalid    = 'opc.tcp://127.0.0.2:' . $server->port . '/';
+# newer open62541 server accepts connections to any local address
+my $serverurl_invalid    = $v13 ?
+    'opc.tcp://127.0.0.2:' . $server->port . '/' :
+    'opc.tcp://127.0.0.1:' . empty_port() . '/';
+my $status_invalid       = $v13 ? 'BadDisconnect' : 'BadConnectionRejected';
 my $serverurl            = '';
-my $applicationuri_valid = 'urn:open62541.server.application';
+my $applicationuri_valid = $v13 ? 'urn:open62541.server.application' :
+    'urn:open62541.unconfigured.application';
 my $applicationuris      = undef;
 my $localeid_valid       = 'en';
 my $localeids            = undef;
@@ -90,7 +99,7 @@ note 'test invalid';
 
 $serverurl = $serverurl_invalid;
 
-is $client->{client}->findServers($serverurl, undef, undef, \$servers), 'BadDisconnect',
+is $client->{client}->findServers($serverurl, undef, undef, \$servers), $status_invalid,
    'status findservers invalid';
 cmp_deeply $servers, [], 'data findservers invalid';
 no_leaks_ok {

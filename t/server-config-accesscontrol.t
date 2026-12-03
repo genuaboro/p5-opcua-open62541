@@ -13,6 +13,13 @@ use Test::Warn;
 
 my $server = OPCUA::Open62541::Test::Server->new();
 my $serverconfig = $server->{server}->getConfig();
+# build info is only set after the server config has defaults
+my $buildconfig = OPCUA::Open62541::Server->new()->getConfig();
+$buildconfig->setDefault();
+my $buildinfo = $buildconfig->getBuildInfo();
+undef $buildconfig;
+# newer open62541 server has a default security policy, used as fallback
+my $v13 = $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\./;
 
 lives_and { is
     $serverconfig->setAccessControl_default(0, undef, undef, undef),
@@ -35,9 +42,15 @@ ok($verify, "verification new");
 my $sc = $verify->Trustlist(undef, undef, undef);
 is($sc, STATUSCODE_GOOD, "trustlist good");
 
-throws_ok {
-    $serverconfig->setAccessControl_default(0, $verify, undef, undef),
-} qr/VerifyX509 needs userTokenPolicyUri/, "verify undef";
+if ($v13) {
+    throws_ok {
+	$serverconfig->setAccessControl_default(0, $verify, undef, undef),
+    } qr/VerifyX509 needs userTokenPolicyUri/, "verify undef";
+} else {
+    lives_ok {
+	$serverconfig->setAccessControl_default(0, $verify, undef, undef),
+    } "verify undef";
+}
 no_leaks_ok { eval {
     $serverconfig->setAccessControl_default(0, $verify, undef, undef)
 } } "verify undef leak";
@@ -73,9 +86,15 @@ my @login = (
     },
 );
 
-throws_ok {
-    $serverconfig->setAccessControl_default(0, undef, undef, \@login),
-} qr/UsernamePasswordLogin needs userTokenPolicyUri/, "login undef";
+if ($v13) {
+    throws_ok {
+	$serverconfig->setAccessControl_default(0, undef, undef, \@login),
+    } qr/UsernamePasswordLogin needs userTokenPolicyUri/, "login undef";
+} else {
+    lives_ok {
+	$serverconfig->setAccessControl_default(0, undef, undef, \@login),
+    } "login undef";
+}
 no_leaks_ok { eval {
     $serverconfig->setAccessControl_default(0, undef, undef, \@login)
 } } "login undef leak";
@@ -127,7 +146,9 @@ $client->start();
 $server->run();
 
 $clientconfig->setUsernamePassword("user1", "password");
-is($client->{client}->connect($client->url()), STATUSCODE_GOOD,
+# newer open62541 has no default user, no username token policy
+is($client->{client}->connect($client->url()),
+    $v13 ? STATUSCODE_GOOD : STATUSCODE_BADIDENTITYTOKENREJECTED,
     "connect user1 good");
 
 $client->stop();
@@ -203,7 +224,8 @@ $clientconfig = $client->{client}->getConfig();
 $client->start();
 
 is($client->{client}->connect($client->url()),
-    STATUSCODE_BADIDENTITYTOKENINVALID, "connect without username bad");
+    $v13 ? STATUSCODE_BADIDENTITYTOKENINVALID :
+    STATUSCODE_BADIDENTITYTOKENREJECTED, "connect without username bad");
 
 $client->stop();
 $server->stop();
@@ -231,8 +253,9 @@ $client->start();
 $server->run();
 
 $clientconfig->setUsernamePassword("user1", "password");
-is($client->{client}->connect($client->url()), STATUSCODE_BADUSERACCESSDENIED,
-    "connect user1 bad empty");
+is($client->{client}->connect($client->url()),
+    $v13 ? STATUSCODE_BADUSERACCESSDENIED :
+    STATUSCODE_BADIDENTITYTOKENREJECTED, "connect user1 bad empty");
 
 $client->stop();
 
@@ -247,8 +270,9 @@ $clientconfig = $client->{client}->getConfig();
 $client->start();
 
 $clientconfig->setUsernamePassword("user", "pass");
-is($client->{client}->connect($client->url()), STATUSCODE_BADUSERACCESSDENIED,
-    "connect user pass bad empty");
+is($client->{client}->connect($client->url()),
+    $v13 ? STATUSCODE_BADUSERACCESSDENIED :
+    STATUSCODE_BADIDENTITYTOKENREJECTED, "connect user pass bad empty");
 
 $client->stop();
 

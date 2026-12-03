@@ -40,9 +40,12 @@ if ($i == 0) {
     fail "client session established" or diag("loop timeout");
 }
 
-ok($server->{log}->loggrep(qr/New connection over TCP/),
+# log messages have changed in newer open62541
+ok($server->{log}->loggrep(qr/New connection over TCP/."|".
+    qr/TCP .* Accepted connection from /),
     "client connected");
-ok($server->{log}->loggrep(qr/SecureChannel .* Session activated/),
+ok($server->{log}->loggrep(qr/SecureChannel .* Session activated/."|".
+    qr/SC .* Session activated/),
     "new secure channel created");
 
 ok($server->{log}->loggrep(qr/server: singlestep/),

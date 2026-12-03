@@ -12,6 +12,12 @@ $server->start();
 is($server->{server}->run_startup(), STATUSCODE_GOOD, "startup");
 cmp_ok($server->{server}->run_iterate(0), '>', 0, "iterate");
 
+# newer open62541 has different default application uri
+my $buildinfo = $server->{config}->getBuildInfo();
+my $applicationuri = $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\./ ?
+    'urn:open62541.server.application' :
+    'urn:open62541.unconfigured.application';
+
 my %namespaceNodeId = (
     NodeId_namespaceIndex	=> 0,
     NodeId_identifierType	=> NODEIDTYPE_NUMERIC,
@@ -21,7 +27,7 @@ my %namespaceNodeId = (
 my %namespace = (
     Variant_array => [
 	'http://opcfoundation.org/UA/',
-	'urn:open62541.server.application'
+	$applicationuri
     ],
     Variant_type => 11,
 );

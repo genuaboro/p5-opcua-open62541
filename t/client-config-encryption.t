@@ -31,6 +31,17 @@ use Test::Exception;
 use Test::LeakTrace;
 use Test::NoWarnings;
 
+# Newer open62541 asks for private key password on stdin if it cannot
+# read the key.  Prevent that the test blocks.
+open(STDIN, '<', '/dev/null')
+    or die "Open /dev/null for STDIN failed: $!";
+
+# build info is only set after the server config has defaults
+my $buildconfig = OPCUA::Open62541::Server->new()->getConfig();
+$buildconfig->setDefault();
+my $buildinfo = $buildconfig->getBuildInfo();
+undef $buildconfig;
+my $v13 = $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\./;
 
 my $ca = OPCUA::Open62541::Test::CA->new();
 $ca->setup();
@@ -64,7 +75,9 @@ my ($crl_pem) = @{$ca->create_cert_ca()}{qw(crl_pem)};
 {
     ok(my $client = OPCUA::Open62541::Client->new(), "client new");
     ok(my $config = $client->getConfig(), "config get");
-    is($config->setDefaultEncryption("foo", "bar"), "Good", "encryption invalid cert");
+    # newer open62541 fails if private key cannot be read
+    is($config->setDefaultEncryption("foo", "bar"),
+	$v13 ? "Good" : "BadInternalError", "encryption invalid cert");
 }
 
 # test setDefaultEncryption() - invalid certificate leak
@@ -106,7 +119,9 @@ no_leaks_ok {
 {
     ok(my $client = OPCUA::Open62541::Client->new(), "client new");
     ok(my $config = $client->getConfig(), "config get");
-    is($config->setDefaultEncryption($cert_pem, $key_pem, [undef]), "BadInternalError", "encryption invalid trustList");
+    # newer open62541 ignores invalid certificates in trust list
+    is($config->setDefaultEncryption($cert_pem, $key_pem, [undef]),
+	$v13 ? "BadInternalError" : "Good", "encryption invalid trustList");
 }
 
 # test setDefaultEncryption() - invalid trustList leak
@@ -148,7 +163,9 @@ no_leaks_ok {
 {
     ok(my $client = OPCUA::Open62541::Client->new(), "client new");
     ok(my $config = $client->getConfig(), "config get");
-    is($config->setDefaultEncryption($cert_pem, $key_pem, [$cert_pem], [undef]), "BadInternalError", "encryption invalid revocationList");
+    # newer open62541 ignores invalid revocation list
+    is($config->setDefaultEncryption($cert_pem, $key_pem, [$cert_pem], [undef]),
+	$v13 ? "BadInternalError" : "Good", "encryption invalid revocationList");
 }
 
 # test setDefaultEncryption() - invalid revocationList leak

@@ -22,8 +22,12 @@ $client->run();
 is($client->{client}->disconnectAsync(), STATUSCODE_GOOD, "disconnect async");
 
 $client->iterate_disconnect("disconnect");
+# newer open62541 reports closed connection after disconnect
+my $buildinfo = $server->{config}->getBuildInfo();
+my $connect = $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\./ ?
+    STATUSCODE_GOOD : STATUSCODE_BADCONNECTIONCLOSED;
 is_deeply([$client->{client}->getState()],
-    [SECURECHANNELSTATE_CLOSED, SESSIONSTATE_CLOSED, STATUSCODE_GOOD],
+    [SECURECHANNELSTATE_CLOSED, SESSIONSTATE_CLOSED, $connect],
     "state");
 
 # try to connect again after disconnect

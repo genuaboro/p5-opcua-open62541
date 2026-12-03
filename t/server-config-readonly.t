@@ -16,6 +16,10 @@ my $config = $server->{server}->getConfig();
 my $status = $config->setDefault();
 is($status, STATUSCODE_GOOD, "config defautl status");
 $server->start();
+my $buildinfo = $server->{config}->getBuildInfo();
+# newer open62541 reports not writable instead of access denied
+my $notwritable = $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\./ ?
+    STATUSCODE_BADUSERACCESSDENIED : STATUSCODE_BADNOTWRITABLE;
 $config->setUserAccessLevelReadonly(1);
 $config->setUserRightsMaskReadonly(1);
 my %nodes = $server->setup_complex_objects();
@@ -69,7 +73,7 @@ $status = $client->{client}->writeDescriptionAttribute(
 
 );
 
-is($status, STATUSCODE_BADUSERACCESSDENIED, "write description status");
+is($status, $notwritable, "write description status");
 
 $status = $client->{client}->readDescriptionAttribute(
     {

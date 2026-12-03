@@ -12,6 +12,10 @@ use Test::NoWarnings;
 
 my $server = OPCUA::Open62541::Test::Server->new();
 $server->start();
+my $buildinfo = $server->{config}->getBuildInfo();
+# newer open62541 reports not writable instead of access denied
+my $notwritable = $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\./ ?
+    STATUSCODE_BADUSERACCESSDENIED : STATUSCODE_BADNOTWRITABLE;
 my $client = OPCUA::Open62541::Test::Client->new(port => $server->port());
 $client->start();
 
@@ -39,7 +43,7 @@ is($client->{client}->readDataTypeAttribute(\%nodeid, \$outvalue),
 is_deeply($outvalue, TYPES_INT32,
     "client readDataType deeply");
 is($client->{client}->writeDataTypeAttribute(\%nodeid, TYPES_UINT32),
-    STATUSCODE_BADUSERACCESSDENIED,
+    $notwritable,
     "client writeDataType");
 undef $outvalue;
 is($client->{client}->readDataTypeAttribute_async(\%nodeid,

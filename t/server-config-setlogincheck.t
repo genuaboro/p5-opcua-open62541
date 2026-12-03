@@ -116,6 +116,11 @@ my @login = (
     },
 );
 my $policy = "http://opcfoundation.org/UA/SecurityPolicy#None";
+# newer open62541 needs explicit permission for password without encryption
+$serverconfig->setAllowNonePolicyPassword(1)
+    if $serverconfig->can('setAllowNonePolicyPassword');
+my $buildinfo = $serverconfig->getBuildInfo();
+my $v13 = $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\./;
 is $serverconfig->setAccessControl_defaultWithLoginCallback(0, undef, $policy,
     \@login, $can_crypt_newhash ? "crypt_checkpass" : undef, undef),
     STATUSCODE_GOOD, "set login";
@@ -128,9 +133,12 @@ my $client = OPCUA::Open62541::Test::Client->new(
 );
 my $clientconfig = $client->{client}->getConfig();
 $client->start();
+$clientconfig->setAllowNonePolicyPassword(1)
+    if $clientconfig->can('setAllowNonePolicyPassword');
 
 is($client->{client}->connect($client->url()),
-    STATUSCODE_BADIDENTITYTOKENINVALID, "connect no pass");
+    $v13 ? STATUSCODE_BADIDENTITYTOKENINVALID :
+    STATUSCODE_BADIDENTITYTOKENREJECTED, "connect no pass");
 $client->stop();
 
 $clientconfig->setUsernamePassword("user", "pass");

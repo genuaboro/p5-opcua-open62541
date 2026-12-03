@@ -4,6 +4,7 @@ use warnings;
 use OPCUA::Open62541 qw(:all);
 use OPCUA::Open62541::Test::Client;
 use OPCUA::Open62541::Test::Server;
+use Net::EmptyPort qw(empty_port);
 
 use Test::More tests =>
     OPCUA::Open62541::Test::Server::planning() +
@@ -18,12 +19,20 @@ my $server = OPCUA::Open62541::Test::Server->new();
 $server->start();
 $server->run();
 
-my $client = OPCUA::Open62541::Test::Client->new(port => $server->port());
+# newer open62541 requires the same url for connect and getEndpoints
+my $client = OPCUA::Open62541::Test::Client->new(
+    url => 'opc.tcp://127.0.0.1:' . $server->port . '/');
 $client->start();
+
+my $buildinfo = $server->{config}->getBuildInfo();
+my $v13 = $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\./;
 
 my $endpoints;
 my $serverurl_valid   = 'opc.tcp://127.0.0.1:' . $server->port . '/';
-my $serverurl_invalid = 'opc.tcp://127.0.0.2:' . $server->port . '/';
+# newer open62541 server accepts connections to any local address
+my $serverurl_invalid = $v13 ?
+    'opc.tcp://127.0.0.2:' . $server->port . '/' :
+    'opc.tcp://127.0.0.1:' . empty_port() . '/';
 my $serverurl         = '';
 
 my $expected = [{
@@ -59,6 +68,23 @@ my $expected = [{
     EndpointDescription_securityPolicyUri => 'http://opcfoundation.org/UA/SecurityPolicy#None',
     EndpointDescription_endpointUrl => $serverurl_valid
 }];
+unless ($v13) {
+    # newer open62541 has different defaults
+    my $description = $expected->[0]{EndpointDescription_server};
+    $description->{ApplicationDescription_applicationUri} =
+	'urn:open62541.unconfigured.application';
+    $description->{ApplicationDescription_discoveryUrls} =
+	superbagof($serverurl_valid);
+    $expected->[0]{EndpointDescription_securityLevel} = 0;
+    # no username without encryption
+    $expected->[0]{EndpointDescription_userIdentityTokens} = array_each({
+	UserTokenPolicy_tokenType => 0,
+	UserTokenPolicy_policyId => re(qr/^open62541-anonymous-policy/),
+	UserTokenPolicy_securityPolicyUri => undef,
+	UserTokenPolicy_issuerEndpointUrl => undef,
+	UserTokenPolicy_issuedTokenType => undef
+    });
+}
 
 note 'test parameter croaks';
 
@@ -99,7 +125,8 @@ note 'test not connected invalid';
 
 $serverurl = $serverurl_invalid;
 
-is $client->{client}->getEndpoints($serverurl, \$endpoints), 'BadDisconnect',
+is $client->{client}->getEndpoints($serverurl, \$endpoints),
+   $v13 ? 'BadDisconnect' : 'BadConnectionRejected',
    'status not connected getendpoints invalid';
 cmp_deeply $endpoints, [], 'data not connected getendpoints invalid';
 no_leaks_ok {
@@ -124,8 +151,8 @@ note 'test connected invalid';
 
 $serverurl = $serverurl_invalid;
 
-is $client->{client}->getEndpoints($serverurl, \$endpoints), 'BadInvalidArgument',
-   'status getendpoints invalid';
+is $client->{client}->getEndpoints($serverurl, \$endpoints),
+   'BadInvalidArgument', 'status getendpoints invalid';
 cmp_deeply $endpoints, [], 'data getendpoints invalid';
 no_leaks_ok {
     my $endpoints;

@@ -115,6 +115,29 @@ my $secpol = "Basic128Rsa15";
 $secpol = "Basic256Sha256"
   if ($buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\.([0-9]+)/ &&
   $1 >= 14);
+my $v13 = $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\./;
+# newer open62541 selects the strongest security policy
+$secpol = "Aes256_Sha256_RsaPss" unless $v13;
+
+# newer open62541 logs different messages
+my $endpoint_log = $v13 ?
+    "Selected endpoint .* with SecurityMode SignAndEncrypt and SecurityPolicy .*#$secpol" :
+    "Endpoint .* selected with SecurityMode SignAndEncrypt, SecurityPolicy .*#$secpol";
+my $usertoken_log = $v13 ?
+    "Selected UserTokenPolicy .* with UserTokenType Anonymous and SecurityPolicy .*#$secpol" :
+    "ActivateSession: Using UserTokenPolicy open62541-anonymous-policy.*#$secpol";
+my $channel_log = $v13 ?
+    "SecureChannel opened with SecurityPolicy .*#$secpol" :
+    "Channel opened with SecurityMode SignAndEncrypt for SecurityPolicy .*#$secpol";
+sub client_status_log {
+    my $status = shift;
+    return $v13 ? "Receiving the response failed with StatusCode $status" :
+	"ConnectStatus: $status";
+}
+sub server_status_log {
+    my $status = shift;
+    return $v13 ? "failed with error $status" : "with StatusCode $status";
+}
 
 # test client connect no validation success
 {
@@ -123,12 +146,12 @@ $secpol = "Basic256Sha256"
     is($client->{client}->connect($client->url()), STATUSCODE_GOOD,
        "client connect no validation success");
 
-    ok($client->{log}->loggrep("Selected endpoint .* with SecurityMode SignAndEncrypt and SecurityPolicy .*#$secpol"),
+    ok($client->{log}->loggrep($endpoint_log),
        "client: endpoint SignAndEncrypt");
-    ok($client->{log}->loggrep("Selected UserTokenPolicy .* with UserTokenType Anonymous and SecurityPolicy .*#$secpol"),
+    ok($client->{log}->loggrep($usertoken_log),
        "client: UserTokenPolicy anonymous");
 
-    ok($server->{log}->loggrep("SecureChannel opened with SecurityPolicy .*#$secpol"),
+    ok($server->{log}->loggrep($channel_log),
        "server: secure channel with security policy");
 
     $client->stop;
@@ -145,12 +168,12 @@ $secpol = "Basic256Sha256"
     is($client->{client}->connect($client->url()), STATUSCODE_GOOD,
        "client connect validation success");
 
-    ok($client->{log}->loggrep("Selected endpoint .* with SecurityMode SignAndEncrypt and SecurityPolicy .*#$secpol"),
+    ok($client->{log}->loggrep($endpoint_log),
        "client: endpoint SignAndEncrypt");
-    ok($client->{log}->loggrep("Selected UserTokenPolicy .* with UserTokenType Anonymous and SecurityPolicy .*#$secpol"),
+    ok($client->{log}->loggrep($usertoken_log),
        "client: UserTokenPolicy anonymous");
 
-    ok($server->{log}->loggrep("SecureChannel opened with SecurityPolicy .*#$secpol"),
+    ok($server->{log}->loggrep($channel_log),
        "server: secure channel with security policy");
 
     $client->stop;
@@ -161,7 +184,8 @@ $secpol = "Basic256Sha256"
 SKIP: {
     # https://github.com/open62541/open62541/commit/68142484a35a2a83ef083098ed533abbcc5e98f4
     skip "empty certificate revocation lists allow by open62541 1.3.15", 29
-      if ($buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\.([0-9]+)/ &&
+      if (!$v13 ||
+      $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\.([0-9]+)/ &&
       $1 >= 15);
 
     my ($client, $server) = _setup(
@@ -171,7 +195,7 @@ SKIP: {
     is($client->{client}->connect($client->url()), STATUSCODE_BADCONNECTIONCLOSED,
        "client connect no CRL fail");
 
-    ok($client->{log}->loggrep("Receiving the response failed with StatusCode BadCertificateRevocationUnknown"),
+    ok($client->{log}->loggrep(client_status_log("BadCertificateRevocationUnknown")),
        "client: statuscode revocationunknown");
 
     $client->stop;
@@ -190,9 +214,10 @@ SKIP: {
     # https://github.com/open62541/open62541/commit/19ecf3e5627ae1d0c20ce661aee8e0164b03d86c
     my $error = "BadCertificateUntrusted";
     $error = "BadCertificateChainIncomplete"
-      if ($buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\.([0-9]+)/ &&
+      if (!$v13 ||
+      $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\.([0-9]+)/ &&
       $1 >= 13);
-    ok($client->{log}->loggrep("Receiving the response failed with StatusCode $error"),
+    ok($client->{log}->loggrep(client_status_log($error)),
        "client: statuscode untrusted");
 
     $client->stop;
@@ -210,7 +235,7 @@ SKIP: {
     like($client->{client}->connect($client->url()), qr/^BadCertificateUseNotAllowed|BadConnectionClosed$/,
        "client connect use not allowed fail");
 
-    ok($client->{log}->loggrep("Receiving the response failed with StatusCode BadCertificateUseNotAllowed"),
+    ok($client->{log}->loggrep(client_status_log("BadCertificateUseNotAllowed")),
        "client: statuscode usenotallowed");
 
     $client->stop;
@@ -228,7 +253,7 @@ SKIP: {
     like($client->{client}->connect($client->url()), qr/^BadCertificateTimeInvalid|BadConnectionClosed$/,
        "client connect cert expired fail");
 
-    ok($client->{log}->loggrep("Receiving the response failed with StatusCode BadCertificateTimeInvalid"),
+    ok($client->{log}->loggrep(client_status_log("BadCertificateTimeInvalid")),
        "client: statuscode timeinvalid");
 
     $client->stop;
@@ -246,7 +271,7 @@ SKIP: {
     like($client->{client}->connect($client->url()), qr/^BadCertificateRevoked|BadConnectionClosed$/,
        'client connect cert revoked fail');
 
-    ok($client->{log}->loggrep('Receiving the response failed with StatusCode BadCertificateRevoked'),
+    ok($client->{log}->loggrep(client_status_log('BadCertificateRevoked')),
        'client: statuscode revoked');
 
     $client->stop;
@@ -278,15 +303,18 @@ SKIP: {
     );
 
     like($client->{client}->connect($client->url()),
-	qr/^(BadTimeout|BadConnectionClosed|BadCertificateChainIncomplete)$/,
+	# newer open62541 server does not tell the client the reason
+	qr/^(BadTimeout|BadConnectionClosed|BadCertificateChainIncomplete|
+	BadSecurityChecksFailed)$/x,
        'client connect validation server not trusted fail');
 
     # https://github.com/open62541/open62541/commit/19ecf3e5627ae1d0c20ce661aee8e0164b03d86c
     my $error = "BadCertificateUntrusted";
     $error = "BadCertificateChainIncomplete"
-      if ($buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\.([0-9]+)/ &&
+      if (!$v13 ||
+      $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\.([0-9]+)/ &&
       $1 >= 13);
-    ok($server->{log}->loggrep("failed with error $error"),
+    ok($server->{log}->loggrep(server_status_log($error)),
        'server: statuscode untrusted');
 
     $client->stop;

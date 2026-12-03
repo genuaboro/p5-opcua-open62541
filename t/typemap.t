@@ -141,8 +141,12 @@ my %value = (
 my $outvalue;
 
 # server method writeValue with input variant
+# newer open62541 rejects empty value for non-nullable Int32 variable
+my $buildinfo = $server->{config}->getBuildInfo();
+my $writeempty = $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\./ ?
+    STATUSCODE_GOOD : STATUSCODE_BADTYPEMISMATCH;
 
-is($server->{server}->writeValue(\%nodeid, {}), STATUSCODE_GOOD,
+is($server->{server}->writeValue(\%nodeid, {}), $writeempty,
     "write empty value");
 no_leaks_ok { $server->{server}->writeValue(\%nodeid, {}) }
     "write empty value leak";

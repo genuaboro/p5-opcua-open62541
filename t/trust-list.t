@@ -10,6 +10,13 @@ use Test::LeakTrace;
 use Test::NoWarnings;
 use Test::Warn;
 
+# build info is only set after the server config has defaults
+my $buildconfig = OPCUA::Open62541::Server->new()->getConfig();
+$buildconfig->setDefault();
+my $buildinfo = $buildconfig->getBuildInfo();
+undef $buildconfig;
+my $v13 = $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\./;
+
 lives_ok { OPCUA::Open62541::CertificateVerification->new() }
     "new destroy";
 no_leaks_ok { OPCUA::Open62541::CertificateVerification->new() }
@@ -35,8 +42,10 @@ is($cv->Trustlist([], [], []), STATUSCODE_GOOD, "trustlist empty");
 no_leaks_ok { $cv->Trustlist([], [], []) }
     "trustlist empty leak";
 
+# newer open62541 ignores invalid certificates
 is($cv->Trustlist(["foo"], ["bar"], ["foo", "bar"]),
-    STATUSCODE_BADINTERNALERROR, "trustlist array foo bar");
+    $v13 ? STATUSCODE_BADINTERNALERROR : STATUSCODE_GOOD,
+    "trustlist array foo bar");
 no_leaks_ok { $cv->Trustlist(["foo"], ["bar"], ["foo", "bar"]) }
     "trustlist array foo bar leak";
 

@@ -19,9 +19,15 @@ my %nodes = $server->setup_complex_objects();
 $server->run();
 $client->run();
 
+# newer open62541 has different default application uri
+my $buildinfo = $server->{config}->getBuildInfo();
+my $applicationuri = $buildinfo->{BuildInfo_softwareVersion} =~ /^1\.[0-3]\./ ?
+    'urn:open62541.server.application' :
+    'urn:open62541.unconfigured.application';
+
 my @namespaces = $client->{client}->get_namespaces();
 cmp_deeply \@namespaces, [
-    'http://opcfoundation.org/UA/', 'urn:open62541.server.application'
+    'http://opcfoundation.org/UA/', $applicationuri
 ], 'get_namespaces';
 
 my @attributes = $client->{client}->get_attributes({
