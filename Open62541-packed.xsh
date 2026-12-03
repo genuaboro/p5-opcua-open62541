@@ -314,6 +314,46 @@ unpack_UA_AudioDataType(UA_AudioDataType *out, SV *in)
 }
 #endif
 
+/* UriString */
+#ifdef UA_TYPES_URISTRING
+static void pack_UA_UriString(SV *out, const UA_UriString *in);
+static void unpack_UA_UriString(UA_UriString *out, SV *in);
+
+static void
+pack_UA_UriString(SV *out, const UA_UriString *in)
+{
+	dTHX;
+	pack_UA_String(out, in);
+}
+
+static void
+unpack_UA_UriString(UA_UriString *out, SV *in)
+{
+	dTHX;
+	unpack_UA_String(out, in);
+}
+#endif
+
+/* RedundantServerMode */
+#ifdef UA_TYPES_REDUNDANTSERVERMODE
+static void pack_UA_RedundantServerMode(SV *out, const UA_RedundantServerMode *in);
+static void unpack_UA_RedundantServerMode(UA_RedundantServerMode *out, SV *in);
+
+static void
+pack_UA_RedundantServerMode(SV *out, const UA_RedundantServerMode *in)
+{
+	dTHX;
+	sv_setiv(out, *in);
+}
+
+static void
+unpack_UA_RedundantServerMode(UA_RedundantServerMode *out, SV *in)
+{
+	dTHX;
+	*out = SvIV(in);
+}
+#endif
+
 /* BitFieldMaskDataType */
 #ifdef UA_TYPES_BITFIELDMASKDATATYPE
 static void pack_UA_BitFieldMaskDataType(SV *out, const UA_BitFieldMaskDataType *in);
@@ -331,6 +371,26 @@ unpack_UA_BitFieldMaskDataType(UA_BitFieldMaskDataType *out, SV *in)
 {
 	dTHX;
 	unpack_UA_UInt64(out, in);
+}
+#endif
+
+/* SemanticVersionString */
+#ifdef UA_TYPES_SEMANTICVERSIONSTRING
+static void pack_UA_SemanticVersionString(SV *out, const UA_SemanticVersionString *in);
+static void unpack_UA_SemanticVersionString(UA_SemanticVersionString *out, SV *in);
+
+static void
+pack_UA_SemanticVersionString(SV *out, const UA_SemanticVersionString *in)
+{
+	dTHX;
+	pack_UA_String(out, in);
+}
+
+static void
+unpack_UA_SemanticVersionString(UA_SemanticVersionString *out, SV *in)
+{
+	dTHX;
+	unpack_UA_String(out, in);
 }
 #endif
 
@@ -496,6 +556,121 @@ unpack_UA_EphemeralKeyType(UA_EphemeralKeyType *out, SV *in)
 	svp = hv_fetchs(hv, "EphemeralKeyType_signature", 0);
 	if (svp != NULL)
 		unpack_UA_ByteString(&out->signature, *svp);
+
+	return;
+}
+#endif
+
+/* Handle */
+#ifdef UA_TYPES_HANDLE
+static void pack_UA_Handle(SV *out, const UA_Handle *in);
+static void unpack_UA_Handle(UA_Handle *out, SV *in);
+
+static void
+pack_UA_Handle(SV *out, const UA_Handle *in)
+{
+	dTHX;
+	pack_UA_ByteString(out, in);
+}
+
+static void
+unpack_UA_Handle(UA_Handle *out, SV *in)
+{
+	dTHX;
+	unpack_UA_ByteString(out, in);
+}
+#endif
+
+/* TrimmedString */
+#ifdef UA_TYPES_TRIMMEDSTRING
+static void pack_UA_TrimmedString(SV *out, const UA_TrimmedString *in);
+static void unpack_UA_TrimmedString(UA_TrimmedString *out, SV *in);
+
+static void
+pack_UA_TrimmedString(SV *out, const UA_TrimmedString *in)
+{
+	dTHX;
+	pack_UA_ByteString(out, in);
+}
+
+static void
+unpack_UA_TrimmedString(UA_TrimmedString *out, SV *in)
+{
+	dTHX;
+	unpack_UA_ByteString(out, in);
+}
+#endif
+
+/* BitFieldDefinition */
+#ifdef UA_TYPES_BITFIELDDEFINITION
+static void pack_UA_BitFieldDefinition(SV *out, const UA_BitFieldDefinition *in);
+static void unpack_UA_BitFieldDefinition(UA_BitFieldDefinition *out, SV *in);
+
+static void
+pack_UA_BitFieldDefinition(SV *out, const UA_BitFieldDefinition *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "BitFieldDefinition_name", sv);
+	pack_UA_String(sv, &in->name);
+
+	sv = newSV(0);
+	hv_stores(hv, "BitFieldDefinition_description", sv);
+	pack_UA_LocalizedText(sv, &in->description);
+
+	sv = newSV(0);
+	hv_stores(hv, "BitFieldDefinition_reserved", sv);
+	pack_UA_Boolean(sv, &in->reserved);
+
+	sv = newSV(0);
+	hv_stores(hv, "BitFieldDefinition_startingBitPosition", sv);
+	pack_UA_UInt32(sv, &in->startingBitPosition);
+
+	sv = newSV(0);
+	hv_stores(hv, "BitFieldDefinition_endingBitPosition", sv);
+	pack_UA_UInt32(sv, &in->endingBitPosition);
+
+	return;
+}
+
+static void
+unpack_UA_BitFieldDefinition(UA_BitFieldDefinition *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_BitFieldDefinition_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "BitFieldDefinition_name", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->name, *svp);
+
+	svp = hv_fetchs(hv, "BitFieldDefinition_description", 0);
+	if (svp != NULL)
+		unpack_UA_LocalizedText(&out->description, *svp);
+
+	svp = hv_fetchs(hv, "BitFieldDefinition_reserved", 0);
+	if (svp != NULL)
+		unpack_UA_Boolean(&out->reserved, *svp);
+
+	svp = hv_fetchs(hv, "BitFieldDefinition_startingBitPosition", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->startingBitPosition, *svp);
+
+	svp = hv_fetchs(hv, "BitFieldDefinition_endingBitPosition", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->endingBitPosition, *svp);
 
 	return;
 }
@@ -938,6 +1113,291 @@ unpack_UA_CurrencyUnitType(UA_CurrencyUnitType *out, SV *in)
 }
 #endif
 
+/* AnnotationDataType */
+#ifdef UA_TYPES_ANNOTATIONDATATYPE
+static void pack_UA_AnnotationDataType(SV *out, const UA_AnnotationDataType *in);
+static void unpack_UA_AnnotationDataType(UA_AnnotationDataType *out, SV *in);
+
+static void
+pack_UA_AnnotationDataType(SV *out, const UA_AnnotationDataType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "AnnotationDataType_annotation", sv);
+	pack_UA_String(sv, &in->annotation);
+
+	sv = newSV(0);
+	hv_stores(hv, "AnnotationDataType_discipline", sv);
+	pack_UA_String(sv, &in->discipline);
+
+	sv = newSV(0);
+	hv_stores(hv, "AnnotationDataType_uri", sv);
+	pack_UA_String(sv, &in->uri);
+
+	return;
+}
+
+static void
+unpack_UA_AnnotationDataType(UA_AnnotationDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_AnnotationDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "AnnotationDataType_annotation", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->annotation, *svp);
+
+	svp = hv_fetchs(hv, "AnnotationDataType_discipline", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->discipline, *svp);
+
+	svp = hv_fetchs(hv, "AnnotationDataType_uri", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->uri, *svp);
+
+	return;
+}
+#endif
+
+/* LinearConversionDataType */
+#ifdef UA_TYPES_LINEARCONVERSIONDATATYPE
+static void pack_UA_LinearConversionDataType(SV *out, const UA_LinearConversionDataType *in);
+static void unpack_UA_LinearConversionDataType(UA_LinearConversionDataType *out, SV *in);
+
+static void
+pack_UA_LinearConversionDataType(SV *out, const UA_LinearConversionDataType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "LinearConversionDataType_initialAddend", sv);
+	pack_UA_Float(sv, &in->initialAddend);
+
+	sv = newSV(0);
+	hv_stores(hv, "LinearConversionDataType_multiplicand", sv);
+	pack_UA_Float(sv, &in->multiplicand);
+
+	sv = newSV(0);
+	hv_stores(hv, "LinearConversionDataType_divisor", sv);
+	pack_UA_Float(sv, &in->divisor);
+
+	sv = newSV(0);
+	hv_stores(hv, "LinearConversionDataType_finalAddend", sv);
+	pack_UA_Float(sv, &in->finalAddend);
+
+	return;
+}
+
+static void
+unpack_UA_LinearConversionDataType(UA_LinearConversionDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_LinearConversionDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "LinearConversionDataType_initialAddend", 0);
+	if (svp != NULL)
+		unpack_UA_Float(&out->initialAddend, *svp);
+
+	svp = hv_fetchs(hv, "LinearConversionDataType_multiplicand", 0);
+	if (svp != NULL)
+		unpack_UA_Float(&out->multiplicand, *svp);
+
+	svp = hv_fetchs(hv, "LinearConversionDataType_divisor", 0);
+	if (svp != NULL)
+		unpack_UA_Float(&out->divisor, *svp);
+
+	svp = hv_fetchs(hv, "LinearConversionDataType_finalAddend", 0);
+	if (svp != NULL)
+		unpack_UA_Float(&out->finalAddend, *svp);
+
+	return;
+}
+#endif
+
+/* ConversionLimitEnum */
+#ifdef UA_TYPES_CONVERSIONLIMITENUM
+static void pack_UA_ConversionLimitEnum(SV *out, const UA_ConversionLimitEnum *in);
+static void unpack_UA_ConversionLimitEnum(UA_ConversionLimitEnum *out, SV *in);
+
+static void
+pack_UA_ConversionLimitEnum(SV *out, const UA_ConversionLimitEnum *in)
+{
+	dTHX;
+	sv_setiv(out, *in);
+}
+
+static void
+unpack_UA_ConversionLimitEnum(UA_ConversionLimitEnum *out, SV *in)
+{
+	dTHX;
+	*out = SvIV(in);
+}
+#endif
+
+/* QuantityDimension */
+#ifdef UA_TYPES_QUANTITYDIMENSION
+static void pack_UA_QuantityDimension(SV *out, const UA_QuantityDimension *in);
+static void unpack_UA_QuantityDimension(UA_QuantityDimension *out, SV *in);
+
+static void
+pack_UA_QuantityDimension(SV *out, const UA_QuantityDimension *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "QuantityDimension_massExponent", sv);
+	pack_UA_SByte(sv, &in->massExponent);
+
+	sv = newSV(0);
+	hv_stores(hv, "QuantityDimension_lengthExponent", sv);
+	pack_UA_SByte(sv, &in->lengthExponent);
+
+	sv = newSV(0);
+	hv_stores(hv, "QuantityDimension_timeExponent", sv);
+	pack_UA_SByte(sv, &in->timeExponent);
+
+	sv = newSV(0);
+	hv_stores(hv, "QuantityDimension_electricCurrentExponent", sv);
+	pack_UA_SByte(sv, &in->electricCurrentExponent);
+
+	sv = newSV(0);
+	hv_stores(hv, "QuantityDimension_amountOfSubstanceExponent", sv);
+	pack_UA_SByte(sv, &in->amountOfSubstanceExponent);
+
+	sv = newSV(0);
+	hv_stores(hv, "QuantityDimension_luminousIntensityExponent", sv);
+	pack_UA_SByte(sv, &in->luminousIntensityExponent);
+
+	sv = newSV(0);
+	hv_stores(hv, "QuantityDimension_absoluteTemperatureExponent", sv);
+	pack_UA_SByte(sv, &in->absoluteTemperatureExponent);
+
+	sv = newSV(0);
+	hv_stores(hv, "QuantityDimension_dimensionlessExponent", sv);
+	pack_UA_SByte(sv, &in->dimensionlessExponent);
+
+	return;
+}
+
+static void
+unpack_UA_QuantityDimension(UA_QuantityDimension *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_QuantityDimension_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "QuantityDimension_massExponent", 0);
+	if (svp != NULL)
+		unpack_UA_SByte(&out->massExponent, *svp);
+
+	svp = hv_fetchs(hv, "QuantityDimension_lengthExponent", 0);
+	if (svp != NULL)
+		unpack_UA_SByte(&out->lengthExponent, *svp);
+
+	svp = hv_fetchs(hv, "QuantityDimension_timeExponent", 0);
+	if (svp != NULL)
+		unpack_UA_SByte(&out->timeExponent, *svp);
+
+	svp = hv_fetchs(hv, "QuantityDimension_electricCurrentExponent", 0);
+	if (svp != NULL)
+		unpack_UA_SByte(&out->electricCurrentExponent, *svp);
+
+	svp = hv_fetchs(hv, "QuantityDimension_amountOfSubstanceExponent", 0);
+	if (svp != NULL)
+		unpack_UA_SByte(&out->amountOfSubstanceExponent, *svp);
+
+	svp = hv_fetchs(hv, "QuantityDimension_luminousIntensityExponent", 0);
+	if (svp != NULL)
+		unpack_UA_SByte(&out->luminousIntensityExponent, *svp);
+
+	svp = hv_fetchs(hv, "QuantityDimension_absoluteTemperatureExponent", 0);
+	if (svp != NULL)
+		unpack_UA_SByte(&out->absoluteTemperatureExponent, *svp);
+
+	svp = hv_fetchs(hv, "QuantityDimension_dimensionlessExponent", 0);
+	if (svp != NULL)
+		unpack_UA_SByte(&out->dimensionlessExponent, *svp);
+
+	return;
+}
+#endif
+
+/* AlarmMask */
+#ifdef UA_TYPES_ALARMMASK
+static void pack_UA_AlarmMask(SV *out, const UA_AlarmMask *in);
+static void unpack_UA_AlarmMask(UA_AlarmMask *out, SV *in);
+
+static void
+pack_UA_AlarmMask(SV *out, const UA_AlarmMask *in)
+{
+	dTHX;
+	sv_setiv(out, *in);
+}
+
+static void
+unpack_UA_AlarmMask(UA_AlarmMask *out, SV *in)
+{
+	dTHX;
+	*out = SvIV(in);
+}
+#endif
+
+/* TrustListValidationOptions */
+#ifdef UA_TYPES_TRUSTLISTVALIDATIONOPTIONS
+static void pack_UA_TrustListValidationOptions(SV *out, const UA_TrustListValidationOptions *in);
+static void unpack_UA_TrustListValidationOptions(UA_TrustListValidationOptions *out, SV *in);
+
+static void
+pack_UA_TrustListValidationOptions(SV *out, const UA_TrustListValidationOptions *in)
+{
+	dTHX;
+	sv_setiv(out, *in);
+}
+
+static void
+unpack_UA_TrustListValidationOptions(UA_TrustListValidationOptions *out, SV *in)
+{
+	dTHX;
+	*out = SvIV(in);
+}
+#endif
+
 /* TrustListMasks */
 #ifdef UA_TYPES_TRUSTLISTMASKS
 static void pack_UA_TrustListMasks(SV *out, const UA_TrustListMasks *in);
@@ -1160,6 +1620,918 @@ unpack_UA_DecimalDataType(UA_DecimalDataType *out, SV *in)
 }
 #endif
 
+/* BaseConfigurationDataType */
+#ifdef UA_TYPES_BASECONFIGURATIONDATATYPE
+static void pack_UA_BaseConfigurationDataType(SV *out, const UA_BaseConfigurationDataType *in);
+static void unpack_UA_BaseConfigurationDataType(UA_BaseConfigurationDataType *out, SV *in);
+
+static void
+pack_UA_BaseConfigurationDataType(SV *out, const UA_BaseConfigurationDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "BaseConfigurationDataType_configurationVersion", sv);
+	pack_UA_UInt32(sv, &in->configurationVersion);
+
+	av = newAV();
+	hv_stores(hv, "BaseConfigurationDataType_configurationProperties", newRV_noinc((SV*)av));
+	av_extend(av, in->configurationPropertiesSize);
+	for (i = 0; i < in->configurationPropertiesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_KeyValuePair(sv, &in->configurationProperties[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_BaseConfigurationDataType(UA_BaseConfigurationDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_BaseConfigurationDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "BaseConfigurationDataType_configurationVersion", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->configurationVersion, *svp);
+
+	svp = hv_fetchs(hv, "BaseConfigurationDataType_configurationProperties", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for BaseConfigurationDataType_configurationProperties");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->configurationProperties = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_KEYVALUEPAIR]);
+		if (out->configurationProperties == NULL)
+			CROAKE("UA_Array_new");
+		out->configurationPropertiesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_KeyValuePair(&out->configurationProperties[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
+/* BaseConfigurationRecordDataType */
+#ifdef UA_TYPES_BASECONFIGURATIONRECORDDATATYPE
+static void pack_UA_BaseConfigurationRecordDataType(SV *out, const UA_BaseConfigurationRecordDataType *in);
+static void unpack_UA_BaseConfigurationRecordDataType(UA_BaseConfigurationRecordDataType *out, SV *in);
+
+static void
+pack_UA_BaseConfigurationRecordDataType(SV *out, const UA_BaseConfigurationRecordDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "BaseConfigurationRecordDataType_name", sv);
+	pack_UA_String(sv, &in->name);
+
+	av = newAV();
+	hv_stores(hv, "BaseConfigurationRecordDataType_recordProperties", newRV_noinc((SV*)av));
+	av_extend(av, in->recordPropertiesSize);
+	for (i = 0; i < in->recordPropertiesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_KeyValuePair(sv, &in->recordProperties[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_BaseConfigurationRecordDataType(UA_BaseConfigurationRecordDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_BaseConfigurationRecordDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "BaseConfigurationRecordDataType_name", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->name, *svp);
+
+	svp = hv_fetchs(hv, "BaseConfigurationRecordDataType_recordProperties", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for BaseConfigurationRecordDataType_recordProperties");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->recordProperties = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_KEYVALUEPAIR]);
+		if (out->recordProperties == NULL)
+			CROAKE("UA_Array_new");
+		out->recordPropertiesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_KeyValuePair(&out->recordProperties[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
+/* CertificateGroupDataType */
+#ifdef UA_TYPES_CERTIFICATEGROUPDATATYPE
+static void pack_UA_CertificateGroupDataType(SV *out, const UA_CertificateGroupDataType *in);
+static void unpack_UA_CertificateGroupDataType(UA_CertificateGroupDataType *out, SV *in);
+
+static void
+pack_UA_CertificateGroupDataType(SV *out, const UA_CertificateGroupDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "CertificateGroupDataType_name", sv);
+	pack_UA_String(sv, &in->name);
+
+	av = newAV();
+	hv_stores(hv, "CertificateGroupDataType_recordProperties", newRV_noinc((SV*)av));
+	av_extend(av, in->recordPropertiesSize);
+	for (i = 0; i < in->recordPropertiesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_KeyValuePair(sv, &in->recordProperties[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "CertificateGroupDataType_purpose", sv);
+	pack_UA_NodeId(sv, &in->purpose);
+
+	av = newAV();
+	hv_stores(hv, "CertificateGroupDataType_certificateTypes", newRV_noinc((SV*)av));
+	av_extend(av, in->certificateTypesSize);
+	for (i = 0; i < in->certificateTypesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_NodeId(sv, &in->certificateTypes[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "CertificateGroupDataType_isCertificateAssigned", newRV_noinc((SV*)av));
+	av_extend(av, in->isCertificateAssignedSize);
+	for (i = 0; i < in->isCertificateAssignedSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_Boolean(sv, &in->isCertificateAssigned[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "CertificateGroupDataType_validationOptions", sv);
+	pack_UA_TrustListValidationOptions(sv, &in->validationOptions);
+
+	return;
+}
+
+static void
+unpack_UA_CertificateGroupDataType(UA_CertificateGroupDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_CertificateGroupDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "CertificateGroupDataType_name", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->name, *svp);
+
+	svp = hv_fetchs(hv, "CertificateGroupDataType_recordProperties", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for CertificateGroupDataType_recordProperties");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->recordProperties = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_KEYVALUEPAIR]);
+		if (out->recordProperties == NULL)
+			CROAKE("UA_Array_new");
+		out->recordPropertiesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_KeyValuePair(&out->recordProperties[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "CertificateGroupDataType_purpose", 0);
+	if (svp != NULL)
+		unpack_UA_NodeId(&out->purpose, *svp);
+
+	svp = hv_fetchs(hv, "CertificateGroupDataType_certificateTypes", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for CertificateGroupDataType_certificateTypes");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->certificateTypes = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_NODEID]);
+		if (out->certificateTypes == NULL)
+			CROAKE("UA_Array_new");
+		out->certificateTypesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_NodeId(&out->certificateTypes[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "CertificateGroupDataType_isCertificateAssigned", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for CertificateGroupDataType_isCertificateAssigned");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->isCertificateAssigned = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_BOOLEAN]);
+		if (out->isCertificateAssigned == NULL)
+			CROAKE("UA_Array_new");
+		out->isCertificateAssignedSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_Boolean(&out->isCertificateAssigned[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "CertificateGroupDataType_validationOptions", 0);
+	if (svp != NULL)
+		unpack_UA_TrustListValidationOptions(&out->validationOptions, *svp);
+
+	return;
+}
+#endif
+
+/* ConfigurationUpdateType */
+#ifdef UA_TYPES_CONFIGURATIONUPDATETYPE
+static void pack_UA_ConfigurationUpdateType(SV *out, const UA_ConfigurationUpdateType *in);
+static void unpack_UA_ConfigurationUpdateType(UA_ConfigurationUpdateType *out, SV *in);
+
+static void
+pack_UA_ConfigurationUpdateType(SV *out, const UA_ConfigurationUpdateType *in)
+{
+	dTHX;
+	sv_setiv(out, *in);
+}
+
+static void
+unpack_UA_ConfigurationUpdateType(UA_ConfigurationUpdateType *out, SV *in)
+{
+	dTHX;
+	*out = SvIV(in);
+}
+#endif
+
+/* TransactionErrorType */
+#ifdef UA_TYPES_TRANSACTIONERRORTYPE
+static void pack_UA_TransactionErrorType(SV *out, const UA_TransactionErrorType *in);
+static void unpack_UA_TransactionErrorType(UA_TransactionErrorType *out, SV *in);
+
+static void
+pack_UA_TransactionErrorType(SV *out, const UA_TransactionErrorType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "TransactionErrorType_targetId", sv);
+	pack_UA_NodeId(sv, &in->targetId);
+
+	sv = newSV(0);
+	hv_stores(hv, "TransactionErrorType_error", sv);
+	pack_UA_StatusCode(sv, &in->error);
+
+	sv = newSV(0);
+	hv_stores(hv, "TransactionErrorType_message", sv);
+	pack_UA_LocalizedText(sv, &in->message);
+
+	return;
+}
+
+static void
+unpack_UA_TransactionErrorType(UA_TransactionErrorType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_TransactionErrorType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "TransactionErrorType_targetId", 0);
+	if (svp != NULL)
+		unpack_UA_NodeId(&out->targetId, *svp);
+
+	svp = hv_fetchs(hv, "TransactionErrorType_error", 0);
+	if (svp != NULL)
+		unpack_UA_StatusCode(&out->error, *svp);
+
+	svp = hv_fetchs(hv, "TransactionErrorType_message", 0);
+	if (svp != NULL)
+		unpack_UA_LocalizedText(&out->message, *svp);
+
+	return;
+}
+#endif
+
+/* EndpointDataType */
+#ifdef UA_TYPES_ENDPOINTDATATYPE
+static void pack_UA_EndpointDataType(SV *out, const UA_EndpointDataType *in);
+static void unpack_UA_EndpointDataType(UA_EndpointDataType *out, SV *in);
+
+static void
+pack_UA_EndpointDataType(SV *out, const UA_EndpointDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "EndpointDataType_name", sv);
+	pack_UA_String(sv, &in->name);
+
+	av = newAV();
+	hv_stores(hv, "EndpointDataType_recordProperties", newRV_noinc((SV*)av));
+	av_extend(av, in->recordPropertiesSize);
+	for (i = 0; i < in->recordPropertiesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_KeyValuePair(sv, &in->recordProperties[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "EndpointDataType_discoveryUrls", newRV_noinc((SV*)av));
+	av_extend(av, in->discoveryUrlsSize);
+	for (i = 0; i < in->discoveryUrlsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_String(sv, &in->discoveryUrls[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "EndpointDataType_networkName", sv);
+	pack_UA_String(sv, &in->networkName);
+
+	sv = newSV(0);
+	hv_stores(hv, "EndpointDataType_port", sv);
+	pack_UA_UInt16(sv, &in->port);
+
+	return;
+}
+
+static void
+unpack_UA_EndpointDataType(UA_EndpointDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_EndpointDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "EndpointDataType_name", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->name, *svp);
+
+	svp = hv_fetchs(hv, "EndpointDataType_recordProperties", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for EndpointDataType_recordProperties");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->recordProperties = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_KEYVALUEPAIR]);
+		if (out->recordProperties == NULL)
+			CROAKE("UA_Array_new");
+		out->recordPropertiesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_KeyValuePair(&out->recordProperties[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "EndpointDataType_discoveryUrls", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for EndpointDataType_discoveryUrls");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->discoveryUrls = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_STRING]);
+		if (out->discoveryUrls == NULL)
+			CROAKE("UA_Array_new");
+		out->discoveryUrlsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_String(&out->discoveryUrls[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "EndpointDataType_networkName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->networkName, *svp);
+
+	svp = hv_fetchs(hv, "EndpointDataType_port", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->port, *svp);
+
+	return;
+}
+#endif
+
+/* ServerEndpointDataType */
+#ifdef UA_TYPES_SERVERENDPOINTDATATYPE
+static void pack_UA_ServerEndpointDataType(SV *out, const UA_ServerEndpointDataType *in);
+static void unpack_UA_ServerEndpointDataType(UA_ServerEndpointDataType *out, SV *in);
+
+static void
+pack_UA_ServerEndpointDataType(SV *out, const UA_ServerEndpointDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "ServerEndpointDataType_name", sv);
+	pack_UA_String(sv, &in->name);
+
+	av = newAV();
+	hv_stores(hv, "ServerEndpointDataType_recordProperties", newRV_noinc((SV*)av));
+	av_extend(av, in->recordPropertiesSize);
+	for (i = 0; i < in->recordPropertiesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_KeyValuePair(sv, &in->recordProperties[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "ServerEndpointDataType_discoveryUrls", newRV_noinc((SV*)av));
+	av_extend(av, in->discoveryUrlsSize);
+	for (i = 0; i < in->discoveryUrlsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_String(sv, &in->discoveryUrls[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "ServerEndpointDataType_networkName", sv);
+	pack_UA_String(sv, &in->networkName);
+
+	sv = newSV(0);
+	hv_stores(hv, "ServerEndpointDataType_port", sv);
+	pack_UA_UInt16(sv, &in->port);
+
+	av = newAV();
+	hv_stores(hv, "ServerEndpointDataType_endpointUrls", newRV_noinc((SV*)av));
+	av_extend(av, in->endpointUrlsSize);
+	for (i = 0; i < in->endpointUrlsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_String(sv, &in->endpointUrls[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "ServerEndpointDataType_securitySettingNames", newRV_noinc((SV*)av));
+	av_extend(av, in->securitySettingNamesSize);
+	for (i = 0; i < in->securitySettingNamesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_String(sv, &in->securitySettingNames[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "ServerEndpointDataType_transportProfileUri", sv);
+	pack_UA_String(sv, &in->transportProfileUri);
+
+	av = newAV();
+	hv_stores(hv, "ServerEndpointDataType_userTokenSettingNames", newRV_noinc((SV*)av));
+	av_extend(av, in->userTokenSettingNamesSize);
+	for (i = 0; i < in->userTokenSettingNamesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_String(sv, &in->userTokenSettingNames[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "ServerEndpointDataType_reverseConnectUrls", newRV_noinc((SV*)av));
+	av_extend(av, in->reverseConnectUrlsSize);
+	for (i = 0; i < in->reverseConnectUrlsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_String(sv, &in->reverseConnectUrls[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_ServerEndpointDataType(UA_ServerEndpointDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_ServerEndpointDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "ServerEndpointDataType_name", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->name, *svp);
+
+	svp = hv_fetchs(hv, "ServerEndpointDataType_recordProperties", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ServerEndpointDataType_recordProperties");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->recordProperties = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_KEYVALUEPAIR]);
+		if (out->recordProperties == NULL)
+			CROAKE("UA_Array_new");
+		out->recordPropertiesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_KeyValuePair(&out->recordProperties[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "ServerEndpointDataType_discoveryUrls", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ServerEndpointDataType_discoveryUrls");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->discoveryUrls = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_STRING]);
+		if (out->discoveryUrls == NULL)
+			CROAKE("UA_Array_new");
+		out->discoveryUrlsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_String(&out->discoveryUrls[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "ServerEndpointDataType_networkName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->networkName, *svp);
+
+	svp = hv_fetchs(hv, "ServerEndpointDataType_port", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->port, *svp);
+
+	svp = hv_fetchs(hv, "ServerEndpointDataType_endpointUrls", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ServerEndpointDataType_endpointUrls");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->endpointUrls = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_STRING]);
+		if (out->endpointUrls == NULL)
+			CROAKE("UA_Array_new");
+		out->endpointUrlsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_String(&out->endpointUrls[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "ServerEndpointDataType_securitySettingNames", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ServerEndpointDataType_securitySettingNames");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->securitySettingNames = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_STRING]);
+		if (out->securitySettingNames == NULL)
+			CROAKE("UA_Array_new");
+		out->securitySettingNamesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_String(&out->securitySettingNames[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "ServerEndpointDataType_transportProfileUri", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->transportProfileUri, *svp);
+
+	svp = hv_fetchs(hv, "ServerEndpointDataType_userTokenSettingNames", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ServerEndpointDataType_userTokenSettingNames");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->userTokenSettingNames = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_STRING]);
+		if (out->userTokenSettingNames == NULL)
+			CROAKE("UA_Array_new");
+		out->userTokenSettingNamesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_String(&out->userTokenSettingNames[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "ServerEndpointDataType_reverseConnectUrls", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ServerEndpointDataType_reverseConnectUrls");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->reverseConnectUrls = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_STRING]);
+		if (out->reverseConnectUrls == NULL)
+			CROAKE("UA_Array_new");
+		out->reverseConnectUrlsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_String(&out->reverseConnectUrls[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
+/* ServiceCertificateDataType */
+#ifdef UA_TYPES_SERVICECERTIFICATEDATATYPE
+static void pack_UA_ServiceCertificateDataType(SV *out, const UA_ServiceCertificateDataType *in);
+static void unpack_UA_ServiceCertificateDataType(UA_ServiceCertificateDataType *out, SV *in);
+
+static void
+pack_UA_ServiceCertificateDataType(SV *out, const UA_ServiceCertificateDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "ServiceCertificateDataType_certificate", sv);
+	pack_UA_ByteString(sv, &in->certificate);
+
+	av = newAV();
+	hv_stores(hv, "ServiceCertificateDataType_issuers", newRV_noinc((SV*)av));
+	av_extend(av, in->issuersSize);
+	for (i = 0; i < in->issuersSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_ByteString(sv, &in->issuers[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "ServiceCertificateDataType_validFrom", sv);
+	pack_UA_DateTime(sv, &in->validFrom);
+
+	sv = newSV(0);
+	hv_stores(hv, "ServiceCertificateDataType_validTo", sv);
+	pack_UA_DateTime(sv, &in->validTo);
+
+	return;
+}
+
+static void
+unpack_UA_ServiceCertificateDataType(UA_ServiceCertificateDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_ServiceCertificateDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "ServiceCertificateDataType_certificate", 0);
+	if (svp != NULL)
+		unpack_UA_ByteString(&out->certificate, *svp);
+
+	svp = hv_fetchs(hv, "ServiceCertificateDataType_issuers", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ServiceCertificateDataType_issuers");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->issuers = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_BYTESTRING]);
+		if (out->issuers == NULL)
+			CROAKE("UA_Array_new");
+		out->issuersSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_ByteString(&out->issuers[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "ServiceCertificateDataType_validFrom", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->validFrom, *svp);
+
+	svp = hv_fetchs(hv, "ServiceCertificateDataType_validTo", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->validTo, *svp);
+
+	return;
+}
+#endif
+
+/* AuthorizationServiceConfigurationDataType */
+#ifdef UA_TYPES_AUTHORIZATIONSERVICECONFIGURATIONDATATYPE
+static void pack_UA_AuthorizationServiceConfigurationDataType(SV *out, const UA_AuthorizationServiceConfigurationDataType *in);
+static void unpack_UA_AuthorizationServiceConfigurationDataType(UA_AuthorizationServiceConfigurationDataType *out, SV *in);
+
+static void
+pack_UA_AuthorizationServiceConfigurationDataType(SV *out, const UA_AuthorizationServiceConfigurationDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "AuthorizationServiceConfigurationDataType_name", sv);
+	pack_UA_String(sv, &in->name);
+
+	av = newAV();
+	hv_stores(hv, "AuthorizationServiceConfigurationDataType_recordProperties", newRV_noinc((SV*)av));
+	av_extend(av, in->recordPropertiesSize);
+	for (i = 0; i < in->recordPropertiesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_KeyValuePair(sv, &in->recordProperties[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "AuthorizationServiceConfigurationDataType_serviceUri", sv);
+	pack_UA_String(sv, &in->serviceUri);
+
+	av = newAV();
+	hv_stores(hv, "AuthorizationServiceConfigurationDataType_serviceCertificates", newRV_noinc((SV*)av));
+	av_extend(av, in->serviceCertificatesSize);
+	for (i = 0; i < in->serviceCertificatesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_ServiceCertificateDataType(sv, &in->serviceCertificates[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "AuthorizationServiceConfigurationDataType_issuerEndpointSettings", sv);
+	pack_UA_String(sv, &in->issuerEndpointSettings);
+
+	return;
+}
+
+static void
+unpack_UA_AuthorizationServiceConfigurationDataType(UA_AuthorizationServiceConfigurationDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_AuthorizationServiceConfigurationDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "AuthorizationServiceConfigurationDataType_name", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->name, *svp);
+
+	svp = hv_fetchs(hv, "AuthorizationServiceConfigurationDataType_recordProperties", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for AuthorizationServiceConfigurationDataType_recordProperties");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->recordProperties = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_KEYVALUEPAIR]);
+		if (out->recordProperties == NULL)
+			CROAKE("UA_Array_new");
+		out->recordPropertiesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_KeyValuePair(&out->recordProperties[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "AuthorizationServiceConfigurationDataType_serviceUri", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->serviceUri, *svp);
+
+	svp = hv_fetchs(hv, "AuthorizationServiceConfigurationDataType_serviceCertificates", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for AuthorizationServiceConfigurationDataType_serviceCertificates");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->serviceCertificates = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_SERVICECERTIFICATEDATATYPE]);
+		if (out->serviceCertificates == NULL)
+			CROAKE("UA_Array_new");
+		out->serviceCertificatesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_ServiceCertificateDataType(&out->serviceCertificates[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "AuthorizationServiceConfigurationDataType_issuerEndpointSettings", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->issuerEndpointSettings, *svp);
+
+	return;
+}
+#endif
+
 /* DataTypeDescription */
 #ifdef UA_TYPES_DATATYPEDESCRIPTION
 static void pack_UA_DataTypeDescription(SV *out, const UA_DataTypeDescription *in);
@@ -1273,6 +2645,159 @@ unpack_UA_SimpleTypeDescription(UA_SimpleTypeDescription *out, SV *in)
 	svp = hv_fetchs(hv, "SimpleTypeDescription_builtInType", 0);
 	if (svp != NULL)
 		unpack_UA_Byte(&out->builtInType, *svp);
+
+	return;
+}
+#endif
+
+/* PortableQualifiedName */
+#ifdef UA_TYPES_PORTABLEQUALIFIEDNAME
+static void pack_UA_PortableQualifiedName(SV *out, const UA_PortableQualifiedName *in);
+static void unpack_UA_PortableQualifiedName(UA_PortableQualifiedName *out, SV *in);
+
+static void
+pack_UA_PortableQualifiedName(SV *out, const UA_PortableQualifiedName *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "PortableQualifiedName_namespaceUri", sv);
+	pack_UA_String(sv, &in->namespaceUri);
+
+	sv = newSV(0);
+	hv_stores(hv, "PortableQualifiedName_name", sv);
+	pack_UA_String(sv, &in->name);
+
+	return;
+}
+
+static void
+unpack_UA_PortableQualifiedName(UA_PortableQualifiedName *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_PortableQualifiedName_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "PortableQualifiedName_namespaceUri", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->namespaceUri, *svp);
+
+	svp = hv_fetchs(hv, "PortableQualifiedName_name", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->name, *svp);
+
+	return;
+}
+#endif
+
+/* PortableNodeId */
+#ifdef UA_TYPES_PORTABLENODEID
+static void pack_UA_PortableNodeId(SV *out, const UA_PortableNodeId *in);
+static void unpack_UA_PortableNodeId(UA_PortableNodeId *out, SV *in);
+
+static void
+pack_UA_PortableNodeId(SV *out, const UA_PortableNodeId *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "PortableNodeId_namespaceUri", sv);
+	pack_UA_String(sv, &in->namespaceUri);
+
+	sv = newSV(0);
+	hv_stores(hv, "PortableNodeId_identifier", sv);
+	pack_UA_NodeId(sv, &in->identifier);
+
+	return;
+}
+
+static void
+unpack_UA_PortableNodeId(UA_PortableNodeId *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_PortableNodeId_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "PortableNodeId_namespaceUri", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->namespaceUri, *svp);
+
+	svp = hv_fetchs(hv, "PortableNodeId_identifier", 0);
+	if (svp != NULL)
+		unpack_UA_NodeId(&out->identifier, *svp);
+
+	return;
+}
+#endif
+
+/* UnsignedRationalNumber */
+#ifdef UA_TYPES_UNSIGNEDRATIONALNUMBER
+static void pack_UA_UnsignedRationalNumber(SV *out, const UA_UnsignedRationalNumber *in);
+static void unpack_UA_UnsignedRationalNumber(UA_UnsignedRationalNumber *out, SV *in);
+
+static void
+pack_UA_UnsignedRationalNumber(SV *out, const UA_UnsignedRationalNumber *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "UnsignedRationalNumber_numerator", sv);
+	pack_UA_UInt32(sv, &in->numerator);
+
+	sv = newSV(0);
+	hv_stores(hv, "UnsignedRationalNumber_denominator", sv);
+	pack_UA_UInt32(sv, &in->denominator);
+
+	return;
+}
+
+static void
+unpack_UA_UnsignedRationalNumber(UA_UnsignedRationalNumber *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_UnsignedRationalNumber_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "UnsignedRationalNumber_numerator", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->numerator, *svp);
+
+	svp = hv_fetchs(hv, "UnsignedRationalNumber_denominator", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->denominator, *svp);
 
 	return;
 }
@@ -1555,6 +3080,179 @@ unpack_UA_PublishedDataItemsDataType(UA_PublishedDataItemsDataType *out, SV *in)
 }
 #endif
 
+/* PublishedDataSetCustomSourceDataType */
+#ifdef UA_TYPES_PUBLISHEDDATASETCUSTOMSOURCEDATATYPE
+static void pack_UA_PublishedDataSetCustomSourceDataType(SV *out, const UA_PublishedDataSetCustomSourceDataType *in);
+static void unpack_UA_PublishedDataSetCustomSourceDataType(UA_PublishedDataSetCustomSourceDataType *out, SV *in);
+
+static void
+pack_UA_PublishedDataSetCustomSourceDataType(SV *out, const UA_PublishedDataSetCustomSourceDataType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "PublishedDataSetCustomSourceDataType_cyclicDataSet", sv);
+	pack_UA_Boolean(sv, &in->cyclicDataSet);
+
+	return;
+}
+
+static void
+unpack_UA_PublishedDataSetCustomSourceDataType(UA_PublishedDataSetCustomSourceDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_PublishedDataSetCustomSourceDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "PublishedDataSetCustomSourceDataType_cyclicDataSet", 0);
+	if (svp != NULL)
+		unpack_UA_Boolean(&out->cyclicDataSet, *svp);
+
+	return;
+}
+#endif
+
+/* ActionTargetDataType */
+#ifdef UA_TYPES_ACTIONTARGETDATATYPE
+static void pack_UA_ActionTargetDataType(SV *out, const UA_ActionTargetDataType *in);
+static void unpack_UA_ActionTargetDataType(UA_ActionTargetDataType *out, SV *in);
+
+static void
+pack_UA_ActionTargetDataType(SV *out, const UA_ActionTargetDataType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "ActionTargetDataType_actionTargetId", sv);
+	pack_UA_UInt16(sv, &in->actionTargetId);
+
+	sv = newSV(0);
+	hv_stores(hv, "ActionTargetDataType_name", sv);
+	pack_UA_String(sv, &in->name);
+
+	sv = newSV(0);
+	hv_stores(hv, "ActionTargetDataType_description", sv);
+	pack_UA_LocalizedText(sv, &in->description);
+
+	return;
+}
+
+static void
+unpack_UA_ActionTargetDataType(UA_ActionTargetDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_ActionTargetDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "ActionTargetDataType_actionTargetId", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->actionTargetId, *svp);
+
+	svp = hv_fetchs(hv, "ActionTargetDataType_name", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->name, *svp);
+
+	svp = hv_fetchs(hv, "ActionTargetDataType_description", 0);
+	if (svp != NULL)
+		unpack_UA_LocalizedText(&out->description, *svp);
+
+	return;
+}
+#endif
+
+/* ActionState */
+#ifdef UA_TYPES_ACTIONSTATE
+static void pack_UA_ActionState(SV *out, const UA_ActionState *in);
+static void unpack_UA_ActionState(UA_ActionState *out, SV *in);
+
+static void
+pack_UA_ActionState(SV *out, const UA_ActionState *in)
+{
+	dTHX;
+	sv_setiv(out, *in);
+}
+
+static void
+unpack_UA_ActionState(UA_ActionState *out, SV *in)
+{
+	dTHX;
+	*out = SvIV(in);
+}
+#endif
+
+/* ActionMethodDataType */
+#ifdef UA_TYPES_ACTIONMETHODDATATYPE
+static void pack_UA_ActionMethodDataType(SV *out, const UA_ActionMethodDataType *in);
+static void unpack_UA_ActionMethodDataType(UA_ActionMethodDataType *out, SV *in);
+
+static void
+pack_UA_ActionMethodDataType(SV *out, const UA_ActionMethodDataType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "ActionMethodDataType_objectId", sv);
+	pack_UA_NodeId(sv, &in->objectId);
+
+	sv = newSV(0);
+	hv_stores(hv, "ActionMethodDataType_methodId", sv);
+	pack_UA_NodeId(sv, &in->methodId);
+
+	return;
+}
+
+static void
+unpack_UA_ActionMethodDataType(UA_ActionMethodDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_ActionMethodDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "ActionMethodDataType_objectId", 0);
+	if (svp != NULL)
+		unpack_UA_NodeId(&out->objectId, *svp);
+
+	svp = hv_fetchs(hv, "ActionMethodDataType_methodId", 0);
+	if (svp != NULL)
+		unpack_UA_NodeId(&out->methodId, *svp);
+
+	return;
+}
+#endif
+
 /* DataSetFieldContentMask */
 #ifdef UA_TYPES_DATASETFIELDCONTENTMASK
 static void pack_UA_DataSetFieldContentMask(SV *out, const UA_DataSetFieldContentMask *in);
@@ -1815,6 +3513,49 @@ unpack_UA_OverrideValueHandling(UA_OverrideValueHandling *out, SV *in)
 {
 	dTHX;
 	*out = SvIV(in);
+}
+#endif
+
+/* StandaloneSubscribedDataSetRefDataType */
+#ifdef UA_TYPES_STANDALONESUBSCRIBEDDATASETREFDATATYPE
+static void pack_UA_StandaloneSubscribedDataSetRefDataType(SV *out, const UA_StandaloneSubscribedDataSetRefDataType *in);
+static void unpack_UA_StandaloneSubscribedDataSetRefDataType(UA_StandaloneSubscribedDataSetRefDataType *out, SV *in);
+
+static void
+pack_UA_StandaloneSubscribedDataSetRefDataType(SV *out, const UA_StandaloneSubscribedDataSetRefDataType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "StandaloneSubscribedDataSetRefDataType_dataSetName", sv);
+	pack_UA_String(sv, &in->dataSetName);
+
+	return;
+}
+
+static void
+unpack_UA_StandaloneSubscribedDataSetRefDataType(UA_StandaloneSubscribedDataSetRefDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_StandaloneSubscribedDataSetRefDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "StandaloneSubscribedDataSetRefDataType_dataSetName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->dataSetName, *svp);
+
+	return;
 }
 #endif
 
@@ -2326,6 +4067,92 @@ unpack_UA_JsonDataSetReaderMessageDataType(UA_JsonDataSetReaderMessageDataType *
 }
 #endif
 
+/* TransmitQosPriorityDataType */
+#ifdef UA_TYPES_TRANSMITQOSPRIORITYDATATYPE
+static void pack_UA_TransmitQosPriorityDataType(SV *out, const UA_TransmitQosPriorityDataType *in);
+static void unpack_UA_TransmitQosPriorityDataType(UA_TransmitQosPriorityDataType *out, SV *in);
+
+static void
+pack_UA_TransmitQosPriorityDataType(SV *out, const UA_TransmitQosPriorityDataType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "TransmitQosPriorityDataType_priorityLabel", sv);
+	pack_UA_String(sv, &in->priorityLabel);
+
+	return;
+}
+
+static void
+unpack_UA_TransmitQosPriorityDataType(UA_TransmitQosPriorityDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_TransmitQosPriorityDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "TransmitQosPriorityDataType_priorityLabel", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->priorityLabel, *svp);
+
+	return;
+}
+#endif
+
+/* ReceiveQosPriorityDataType */
+#ifdef UA_TYPES_RECEIVEQOSPRIORITYDATATYPE
+static void pack_UA_ReceiveQosPriorityDataType(SV *out, const UA_ReceiveQosPriorityDataType *in);
+static void unpack_UA_ReceiveQosPriorityDataType(UA_ReceiveQosPriorityDataType *out, SV *in);
+
+static void
+pack_UA_ReceiveQosPriorityDataType(SV *out, const UA_ReceiveQosPriorityDataType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "ReceiveQosPriorityDataType_priorityLabel", sv);
+	pack_UA_String(sv, &in->priorityLabel);
+
+	return;
+}
+
+static void
+unpack_UA_ReceiveQosPriorityDataType(UA_ReceiveQosPriorityDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_ReceiveQosPriorityDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "ReceiveQosPriorityDataType_priorityLabel", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->priorityLabel, *svp);
+
+	return;
+}
+#endif
+
 /* DatagramConnectionTransportDataType */
 #ifdef UA_TYPES_DATAGRAMCONNECTIONTRANSPORTDATATYPE
 static void pack_UA_DatagramConnectionTransportDataType(SV *out, const UA_DatagramConnectionTransportDataType *in);
@@ -2364,6 +4191,103 @@ unpack_UA_DatagramConnectionTransportDataType(UA_DatagramConnectionTransportData
 	svp = hv_fetchs(hv, "DatagramConnectionTransportDataType_discoveryAddress", 0);
 	if (svp != NULL)
 		unpack_UA_ExtensionObject(&out->discoveryAddress, *svp);
+
+	return;
+}
+#endif
+
+/* DatagramConnectionTransport2DataType */
+#ifdef UA_TYPES_DATAGRAMCONNECTIONTRANSPORT2DATATYPE
+static void pack_UA_DatagramConnectionTransport2DataType(SV *out, const UA_DatagramConnectionTransport2DataType *in);
+static void unpack_UA_DatagramConnectionTransport2DataType(UA_DatagramConnectionTransport2DataType *out, SV *in);
+
+static void
+pack_UA_DatagramConnectionTransport2DataType(SV *out, const UA_DatagramConnectionTransport2DataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "DatagramConnectionTransport2DataType_discoveryAddress", sv);
+	pack_UA_ExtensionObject(sv, &in->discoveryAddress);
+
+	sv = newSV(0);
+	hv_stores(hv, "DatagramConnectionTransport2DataType_discoveryAnnounceRate", sv);
+	pack_UA_UInt32(sv, &in->discoveryAnnounceRate);
+
+	sv = newSV(0);
+	hv_stores(hv, "DatagramConnectionTransport2DataType_discoveryMaxMessageSize", sv);
+	pack_UA_UInt32(sv, &in->discoveryMaxMessageSize);
+
+	sv = newSV(0);
+	hv_stores(hv, "DatagramConnectionTransport2DataType_qosCategory", sv);
+	pack_UA_String(sv, &in->qosCategory);
+
+	av = newAV();
+	hv_stores(hv, "DatagramConnectionTransport2DataType_datagramQos", newRV_noinc((SV*)av));
+	av_extend(av, in->datagramQosSize);
+	for (i = 0; i < in->datagramQosSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_ExtensionObject(sv, &in->datagramQos[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_DatagramConnectionTransport2DataType(UA_DatagramConnectionTransport2DataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_DatagramConnectionTransport2DataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "DatagramConnectionTransport2DataType_discoveryAddress", 0);
+	if (svp != NULL)
+		unpack_UA_ExtensionObject(&out->discoveryAddress, *svp);
+
+	svp = hv_fetchs(hv, "DatagramConnectionTransport2DataType_discoveryAnnounceRate", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->discoveryAnnounceRate, *svp);
+
+	svp = hv_fetchs(hv, "DatagramConnectionTransport2DataType_discoveryMaxMessageSize", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->discoveryMaxMessageSize, *svp);
+
+	svp = hv_fetchs(hv, "DatagramConnectionTransport2DataType_qosCategory", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->qosCategory, *svp);
+
+	svp = hv_fetchs(hv, "DatagramConnectionTransport2DataType_datagramQos", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for DatagramConnectionTransport2DataType_datagramQos");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->datagramQos = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_EXTENSIONOBJECT]);
+		if (out->datagramQos == NULL)
+			CROAKE("UA_Array_new");
+		out->datagramQosSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_ExtensionObject(&out->datagramQos[i], *svp);
+		}
+	}
 
 	return;
 }
@@ -2415,6 +4339,305 @@ unpack_UA_DatagramWriterGroupTransportDataType(UA_DatagramWriterGroupTransportDa
 	svp = hv_fetchs(hv, "DatagramWriterGroupTransportDataType_messageRepeatDelay", 0);
 	if (svp != NULL)
 		unpack_UA_Double(&out->messageRepeatDelay, *svp);
+
+	return;
+}
+#endif
+
+/* DatagramWriterGroupTransport2DataType */
+#ifdef UA_TYPES_DATAGRAMWRITERGROUPTRANSPORT2DATATYPE
+static void pack_UA_DatagramWriterGroupTransport2DataType(SV *out, const UA_DatagramWriterGroupTransport2DataType *in);
+static void unpack_UA_DatagramWriterGroupTransport2DataType(UA_DatagramWriterGroupTransport2DataType *out, SV *in);
+
+static void
+pack_UA_DatagramWriterGroupTransport2DataType(SV *out, const UA_DatagramWriterGroupTransport2DataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "DatagramWriterGroupTransport2DataType_messageRepeatCount", sv);
+	pack_UA_Byte(sv, &in->messageRepeatCount);
+
+	sv = newSV(0);
+	hv_stores(hv, "DatagramWriterGroupTransport2DataType_messageRepeatDelay", sv);
+	pack_UA_Double(sv, &in->messageRepeatDelay);
+
+	sv = newSV(0);
+	hv_stores(hv, "DatagramWriterGroupTransport2DataType_address", sv);
+	pack_UA_ExtensionObject(sv, &in->address);
+
+	sv = newSV(0);
+	hv_stores(hv, "DatagramWriterGroupTransport2DataType_qosCategory", sv);
+	pack_UA_String(sv, &in->qosCategory);
+
+	av = newAV();
+	hv_stores(hv, "DatagramWriterGroupTransport2DataType_datagramQos", newRV_noinc((SV*)av));
+	av_extend(av, in->datagramQosSize);
+	for (i = 0; i < in->datagramQosSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_ExtensionObject(sv, &in->datagramQos[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "DatagramWriterGroupTransport2DataType_discoveryAnnounceRate", sv);
+	pack_UA_UInt32(sv, &in->discoveryAnnounceRate);
+
+	sv = newSV(0);
+	hv_stores(hv, "DatagramWriterGroupTransport2DataType_topic", sv);
+	pack_UA_String(sv, &in->topic);
+
+	return;
+}
+
+static void
+unpack_UA_DatagramWriterGroupTransport2DataType(UA_DatagramWriterGroupTransport2DataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_DatagramWriterGroupTransport2DataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "DatagramWriterGroupTransport2DataType_messageRepeatCount", 0);
+	if (svp != NULL)
+		unpack_UA_Byte(&out->messageRepeatCount, *svp);
+
+	svp = hv_fetchs(hv, "DatagramWriterGroupTransport2DataType_messageRepeatDelay", 0);
+	if (svp != NULL)
+		unpack_UA_Double(&out->messageRepeatDelay, *svp);
+
+	svp = hv_fetchs(hv, "DatagramWriterGroupTransport2DataType_address", 0);
+	if (svp != NULL)
+		unpack_UA_ExtensionObject(&out->address, *svp);
+
+	svp = hv_fetchs(hv, "DatagramWriterGroupTransport2DataType_qosCategory", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->qosCategory, *svp);
+
+	svp = hv_fetchs(hv, "DatagramWriterGroupTransport2DataType_datagramQos", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for DatagramWriterGroupTransport2DataType_datagramQos");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->datagramQos = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_EXTENSIONOBJECT]);
+		if (out->datagramQos == NULL)
+			CROAKE("UA_Array_new");
+		out->datagramQosSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_ExtensionObject(&out->datagramQos[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "DatagramWriterGroupTransport2DataType_discoveryAnnounceRate", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->discoveryAnnounceRate, *svp);
+
+	svp = hv_fetchs(hv, "DatagramWriterGroupTransport2DataType_topic", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->topic, *svp);
+
+	return;
+}
+#endif
+
+/* DatagramDataSetReaderTransportDataType */
+#ifdef UA_TYPES_DATAGRAMDATASETREADERTRANSPORTDATATYPE
+static void pack_UA_DatagramDataSetReaderTransportDataType(SV *out, const UA_DatagramDataSetReaderTransportDataType *in);
+static void unpack_UA_DatagramDataSetReaderTransportDataType(UA_DatagramDataSetReaderTransportDataType *out, SV *in);
+
+static void
+pack_UA_DatagramDataSetReaderTransportDataType(SV *out, const UA_DatagramDataSetReaderTransportDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "DatagramDataSetReaderTransportDataType_address", sv);
+	pack_UA_ExtensionObject(sv, &in->address);
+
+	sv = newSV(0);
+	hv_stores(hv, "DatagramDataSetReaderTransportDataType_qosCategory", sv);
+	pack_UA_String(sv, &in->qosCategory);
+
+	av = newAV();
+	hv_stores(hv, "DatagramDataSetReaderTransportDataType_datagramQos", newRV_noinc((SV*)av));
+	av_extend(av, in->datagramQosSize);
+	for (i = 0; i < in->datagramQosSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_ExtensionObject(sv, &in->datagramQos[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "DatagramDataSetReaderTransportDataType_topic", sv);
+	pack_UA_String(sv, &in->topic);
+
+	return;
+}
+
+static void
+unpack_UA_DatagramDataSetReaderTransportDataType(UA_DatagramDataSetReaderTransportDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_DatagramDataSetReaderTransportDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "DatagramDataSetReaderTransportDataType_address", 0);
+	if (svp != NULL)
+		unpack_UA_ExtensionObject(&out->address, *svp);
+
+	svp = hv_fetchs(hv, "DatagramDataSetReaderTransportDataType_qosCategory", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->qosCategory, *svp);
+
+	svp = hv_fetchs(hv, "DatagramDataSetReaderTransportDataType_datagramQos", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for DatagramDataSetReaderTransportDataType_datagramQos");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->datagramQos = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_EXTENSIONOBJECT]);
+		if (out->datagramQos == NULL)
+			CROAKE("UA_Array_new");
+		out->datagramQosSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_ExtensionObject(&out->datagramQos[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "DatagramDataSetReaderTransportDataType_topic", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->topic, *svp);
+
+	return;
+}
+#endif
+
+/* DtlsPubSubConnectionDataType */
+#ifdef UA_TYPES_DTLSPUBSUBCONNECTIONDATATYPE
+static void pack_UA_DtlsPubSubConnectionDataType(SV *out, const UA_DtlsPubSubConnectionDataType *in);
+static void unpack_UA_DtlsPubSubConnectionDataType(UA_DtlsPubSubConnectionDataType *out, SV *in);
+
+static void
+pack_UA_DtlsPubSubConnectionDataType(SV *out, const UA_DtlsPubSubConnectionDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "DtlsPubSubConnectionDataType_clientCipherSuite", sv);
+	pack_UA_String(sv, &in->clientCipherSuite);
+
+	av = newAV();
+	hv_stores(hv, "DtlsPubSubConnectionDataType_serverCipherSuites", newRV_noinc((SV*)av));
+	av_extend(av, in->serverCipherSuitesSize);
+	for (i = 0; i < in->serverCipherSuitesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_String(sv, &in->serverCipherSuites[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "DtlsPubSubConnectionDataType_zeroRTT", sv);
+	pack_UA_Boolean(sv, &in->zeroRTT);
+
+	sv = newSV(0);
+	hv_stores(hv, "DtlsPubSubConnectionDataType_certificateGroupId", sv);
+	pack_UA_NodeId(sv, &in->certificateGroupId);
+
+	sv = newSV(0);
+	hv_stores(hv, "DtlsPubSubConnectionDataType_verifyClientCertificate", sv);
+	pack_UA_Boolean(sv, &in->verifyClientCertificate);
+
+	return;
+}
+
+static void
+unpack_UA_DtlsPubSubConnectionDataType(UA_DtlsPubSubConnectionDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_DtlsPubSubConnectionDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "DtlsPubSubConnectionDataType_clientCipherSuite", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->clientCipherSuite, *svp);
+
+	svp = hv_fetchs(hv, "DtlsPubSubConnectionDataType_serverCipherSuites", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for DtlsPubSubConnectionDataType_serverCipherSuites");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->serverCipherSuites = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_STRING]);
+		if (out->serverCipherSuites == NULL)
+			CROAKE("UA_Array_new");
+		out->serverCipherSuitesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_String(&out->serverCipherSuites[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "DtlsPubSubConnectionDataType_zeroRTT", 0);
+	if (svp != NULL)
+		unpack_UA_Boolean(&out->zeroRTT, *svp);
+
+	svp = hv_fetchs(hv, "DtlsPubSubConnectionDataType_certificateGroupId", 0);
+	if (svp != NULL)
+		unpack_UA_NodeId(&out->certificateGroupId, *svp);
+
+	svp = hv_fetchs(hv, "DtlsPubSubConnectionDataType_verifyClientCertificate", 0);
+	if (svp != NULL)
+		unpack_UA_Boolean(&out->verifyClientCertificate, *svp);
 
 	return;
 }
@@ -2716,6 +4939,152 @@ unpack_UA_BrokerDataSetReaderTransportDataType(UA_BrokerDataSetReaderTransportDa
 }
 #endif
 
+/* PubSubConfigurationRefMask */
+#ifdef UA_TYPES_PUBSUBCONFIGURATIONREFMASK
+static void pack_UA_PubSubConfigurationRefMask(SV *out, const UA_PubSubConfigurationRefMask *in);
+static void unpack_UA_PubSubConfigurationRefMask(UA_PubSubConfigurationRefMask *out, SV *in);
+
+static void
+pack_UA_PubSubConfigurationRefMask(SV *out, const UA_PubSubConfigurationRefMask *in)
+{
+	dTHX;
+	sv_setiv(out, *in);
+}
+
+static void
+unpack_UA_PubSubConfigurationRefMask(UA_PubSubConfigurationRefMask *out, SV *in)
+{
+	dTHX;
+	*out = SvIV(in);
+}
+#endif
+
+/* PubSubConfigurationRefDataType */
+#ifdef UA_TYPES_PUBSUBCONFIGURATIONREFDATATYPE
+static void pack_UA_PubSubConfigurationRefDataType(SV *out, const UA_PubSubConfigurationRefDataType *in);
+static void unpack_UA_PubSubConfigurationRefDataType(UA_PubSubConfigurationRefDataType *out, SV *in);
+
+static void
+pack_UA_PubSubConfigurationRefDataType(SV *out, const UA_PubSubConfigurationRefDataType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "PubSubConfigurationRefDataType_configurationMask", sv);
+	pack_UA_PubSubConfigurationRefMask(sv, &in->configurationMask);
+
+	sv = newSV(0);
+	hv_stores(hv, "PubSubConfigurationRefDataType_elementIndex", sv);
+	pack_UA_UInt16(sv, &in->elementIndex);
+
+	sv = newSV(0);
+	hv_stores(hv, "PubSubConfigurationRefDataType_connectionIndex", sv);
+	pack_UA_UInt16(sv, &in->connectionIndex);
+
+	sv = newSV(0);
+	hv_stores(hv, "PubSubConfigurationRefDataType_groupIndex", sv);
+	pack_UA_UInt16(sv, &in->groupIndex);
+
+	return;
+}
+
+static void
+unpack_UA_PubSubConfigurationRefDataType(UA_PubSubConfigurationRefDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_PubSubConfigurationRefDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "PubSubConfigurationRefDataType_configurationMask", 0);
+	if (svp != NULL)
+		unpack_UA_PubSubConfigurationRefMask(&out->configurationMask, *svp);
+
+	svp = hv_fetchs(hv, "PubSubConfigurationRefDataType_elementIndex", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->elementIndex, *svp);
+
+	svp = hv_fetchs(hv, "PubSubConfigurationRefDataType_connectionIndex", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->connectionIndex, *svp);
+
+	svp = hv_fetchs(hv, "PubSubConfigurationRefDataType_groupIndex", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->groupIndex, *svp);
+
+	return;
+}
+#endif
+
+/* PubSubConfigurationValueDataType */
+#ifdef UA_TYPES_PUBSUBCONFIGURATIONVALUEDATATYPE
+static void pack_UA_PubSubConfigurationValueDataType(SV *out, const UA_PubSubConfigurationValueDataType *in);
+static void unpack_UA_PubSubConfigurationValueDataType(UA_PubSubConfigurationValueDataType *out, SV *in);
+
+static void
+pack_UA_PubSubConfigurationValueDataType(SV *out, const UA_PubSubConfigurationValueDataType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "PubSubConfigurationValueDataType_configurationElement", sv);
+	pack_UA_PubSubConfigurationRefDataType(sv, &in->configurationElement);
+
+	sv = newSV(0);
+	hv_stores(hv, "PubSubConfigurationValueDataType_name", sv);
+	pack_UA_String(sv, &in->name);
+
+	sv = newSV(0);
+	hv_stores(hv, "PubSubConfigurationValueDataType_identifier", sv);
+	pack_UA_Variant(sv, &in->identifier);
+
+	return;
+}
+
+static void
+unpack_UA_PubSubConfigurationValueDataType(UA_PubSubConfigurationValueDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_PubSubConfigurationValueDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "PubSubConfigurationValueDataType_configurationElement", 0);
+	if (svp != NULL)
+		unpack_UA_PubSubConfigurationRefDataType(&out->configurationElement, *svp);
+
+	svp = hv_fetchs(hv, "PubSubConfigurationValueDataType_name", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->name, *svp);
+
+	svp = hv_fetchs(hv, "PubSubConfigurationValueDataType_identifier", 0);
+	if (svp != NULL)
+		unpack_UA_Variant(&out->identifier, *svp);
+
+	return;
+}
+#endif
+
 /* DiagnosticsLevel */
 #ifdef UA_TYPES_DIAGNOSTICSLEVEL
 static void pack_UA_DiagnosticsLevel(SV *out, const UA_DiagnosticsLevel *in);
@@ -2753,6 +5122,708 @@ unpack_UA_PubSubDiagnosticsCounterClassification(UA_PubSubDiagnosticsCounterClas
 {
 	dTHX;
 	*out = SvIV(in);
+}
+#endif
+
+/* JsonNetworkMessage */
+#ifdef UA_TYPES_JSONNETWORKMESSAGE
+static void pack_UA_JsonNetworkMessage(SV *out, const UA_JsonNetworkMessage *in);
+static void unpack_UA_JsonNetworkMessage(UA_JsonNetworkMessage *out, SV *in);
+
+static void
+pack_UA_JsonNetworkMessage(SV *out, const UA_JsonNetworkMessage *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonNetworkMessage_messageId", sv);
+	pack_UA_String(sv, &in->messageId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonNetworkMessage_messageType", sv);
+	pack_UA_String(sv, &in->messageType);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonNetworkMessage_publisherId", sv);
+	pack_UA_String(sv, &in->publisherId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonNetworkMessage_writerGroupName", sv);
+	pack_UA_String(sv, &in->writerGroupName);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonNetworkMessage_dataSetClassId", sv);
+	pack_UA_String(sv, &in->dataSetClassId);
+
+	av = newAV();
+	hv_stores(hv, "JsonNetworkMessage_messages", newRV_noinc((SV*)av));
+	av_extend(av, in->messagesSize);
+	for (i = 0; i < in->messagesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_ExtensionObject(sv, &in->messages[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_JsonNetworkMessage(UA_JsonNetworkMessage *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_JsonNetworkMessage_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "JsonNetworkMessage_messageId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageId, *svp);
+
+	svp = hv_fetchs(hv, "JsonNetworkMessage_messageType", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageType, *svp);
+
+	svp = hv_fetchs(hv, "JsonNetworkMessage_publisherId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->publisherId, *svp);
+
+	svp = hv_fetchs(hv, "JsonNetworkMessage_writerGroupName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->writerGroupName, *svp);
+
+	svp = hv_fetchs(hv, "JsonNetworkMessage_dataSetClassId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->dataSetClassId, *svp);
+
+	svp = hv_fetchs(hv, "JsonNetworkMessage_messages", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for JsonNetworkMessage_messages");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->messages = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_EXTENSIONOBJECT]);
+		if (out->messages == NULL)
+			CROAKE("UA_Array_new");
+		out->messagesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_ExtensionObject(&out->messages[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
+/* JsonDataSetMessage */
+#ifdef UA_TYPES_JSONDATASETMESSAGE
+static void pack_UA_JsonDataSetMessage(SV *out, const UA_JsonDataSetMessage *in);
+static void unpack_UA_JsonDataSetMessage(UA_JsonDataSetMessage *out, SV *in);
+
+static void
+pack_UA_JsonDataSetMessage(SV *out, const UA_JsonDataSetMessage *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMessage_dataSetWriterId", sv);
+	pack_UA_UInt16(sv, &in->dataSetWriterId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMessage_dataSetWriterName", sv);
+	pack_UA_String(sv, &in->dataSetWriterName);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMessage_publisherId", sv);
+	pack_UA_String(sv, &in->publisherId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMessage_writerGroupName", sv);
+	pack_UA_String(sv, &in->writerGroupName);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMessage_sequenceNumber", sv);
+	pack_UA_UInt32(sv, &in->sequenceNumber);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMessage_metaDataVersion", sv);
+	pack_UA_ConfigurationVersionDataType(sv, &in->metaDataVersion);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMessage_minorVersion", sv);
+	pack_UA_UInt32(sv, &in->minorVersion);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMessage_timestamp", sv);
+	pack_UA_DateTime(sv, &in->timestamp);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMessage_status", sv);
+	pack_UA_StatusCode(sv, &in->status);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMessage_messageType", sv);
+	pack_UA_String(sv, &in->messageType);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMessage_payload", sv);
+	pack_UA_ExtensionObject(sv, &in->payload);
+
+	return;
+}
+
+static void
+unpack_UA_JsonDataSetMessage(UA_JsonDataSetMessage *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_JsonDataSetMessage_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "JsonDataSetMessage_dataSetWriterId", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->dataSetWriterId, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMessage_dataSetWriterName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->dataSetWriterName, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMessage_publisherId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->publisherId, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMessage_writerGroupName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->writerGroupName, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMessage_sequenceNumber", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->sequenceNumber, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMessage_metaDataVersion", 0);
+	if (svp != NULL)
+		unpack_UA_ConfigurationVersionDataType(&out->metaDataVersion, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMessage_minorVersion", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->minorVersion, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMessage_timestamp", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->timestamp, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMessage_status", 0);
+	if (svp != NULL)
+		unpack_UA_StatusCode(&out->status, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMessage_messageType", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageType, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMessage_payload", 0);
+	if (svp != NULL)
+		unpack_UA_ExtensionObject(&out->payload, *svp);
+
+	return;
+}
+#endif
+
+/* JsonStatusMessage */
+#ifdef UA_TYPES_JSONSTATUSMESSAGE
+static void pack_UA_JsonStatusMessage(SV *out, const UA_JsonStatusMessage *in);
+static void unpack_UA_JsonStatusMessage(UA_JsonStatusMessage *out, SV *in);
+
+static void
+pack_UA_JsonStatusMessage(SV *out, const UA_JsonStatusMessage *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonStatusMessage_messageId", sv);
+	pack_UA_String(sv, &in->messageId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonStatusMessage_messageType", sv);
+	pack_UA_String(sv, &in->messageType);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonStatusMessage_publisherId", sv);
+	pack_UA_String(sv, &in->publisherId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonStatusMessage_timestamp", sv);
+	pack_UA_DateTime(sv, &in->timestamp);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonStatusMessage_isCyclic", sv);
+	pack_UA_Boolean(sv, &in->isCyclic);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonStatusMessage_status", sv);
+	pack_UA_PubSubState(sv, &in->status);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonStatusMessage_nextReportTime", sv);
+	pack_UA_DateTime(sv, &in->nextReportTime);
+
+	return;
+}
+
+static void
+unpack_UA_JsonStatusMessage(UA_JsonStatusMessage *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_JsonStatusMessage_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "JsonStatusMessage_messageId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageId, *svp);
+
+	svp = hv_fetchs(hv, "JsonStatusMessage_messageType", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageType, *svp);
+
+	svp = hv_fetchs(hv, "JsonStatusMessage_publisherId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->publisherId, *svp);
+
+	svp = hv_fetchs(hv, "JsonStatusMessage_timestamp", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->timestamp, *svp);
+
+	svp = hv_fetchs(hv, "JsonStatusMessage_isCyclic", 0);
+	if (svp != NULL)
+		unpack_UA_Boolean(&out->isCyclic, *svp);
+
+	svp = hv_fetchs(hv, "JsonStatusMessage_status", 0);
+	if (svp != NULL)
+		unpack_UA_PubSubState(&out->status, *svp);
+
+	svp = hv_fetchs(hv, "JsonStatusMessage_nextReportTime", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->nextReportTime, *svp);
+
+	return;
+}
+#endif
+
+/* JsonActionNetworkMessage */
+#ifdef UA_TYPES_JSONACTIONNETWORKMESSAGE
+static void pack_UA_JsonActionNetworkMessage(SV *out, const UA_JsonActionNetworkMessage *in);
+static void unpack_UA_JsonActionNetworkMessage(UA_JsonActionNetworkMessage *out, SV *in);
+
+static void
+pack_UA_JsonActionNetworkMessage(SV *out, const UA_JsonActionNetworkMessage *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionNetworkMessage_messageId", sv);
+	pack_UA_String(sv, &in->messageId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionNetworkMessage_messageType", sv);
+	pack_UA_String(sv, &in->messageType);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionNetworkMessage_publisherId", sv);
+	pack_UA_String(sv, &in->publisherId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionNetworkMessage_timestamp", sv);
+	pack_UA_DateTime(sv, &in->timestamp);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionNetworkMessage_responseAddress", sv);
+	pack_UA_String(sv, &in->responseAddress);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionNetworkMessage_correlationData", sv);
+	pack_UA_ByteString(sv, &in->correlationData);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionNetworkMessage_requestorId", sv);
+	pack_UA_String(sv, &in->requestorId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionNetworkMessage_timeoutHint", sv);
+	pack_UA_Double(sv, &in->timeoutHint);
+
+	av = newAV();
+	hv_stores(hv, "JsonActionNetworkMessage_messages", newRV_noinc((SV*)av));
+	av_extend(av, in->messagesSize);
+	for (i = 0; i < in->messagesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_ExtensionObject(sv, &in->messages[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_JsonActionNetworkMessage(UA_JsonActionNetworkMessage *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_JsonActionNetworkMessage_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "JsonActionNetworkMessage_messageId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageId, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionNetworkMessage_messageType", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageType, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionNetworkMessage_publisherId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->publisherId, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionNetworkMessage_timestamp", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->timestamp, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionNetworkMessage_responseAddress", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->responseAddress, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionNetworkMessage_correlationData", 0);
+	if (svp != NULL)
+		unpack_UA_ByteString(&out->correlationData, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionNetworkMessage_requestorId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->requestorId, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionNetworkMessage_timeoutHint", 0);
+	if (svp != NULL)
+		unpack_UA_Double(&out->timeoutHint, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionNetworkMessage_messages", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for JsonActionNetworkMessage_messages");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->messages = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_EXTENSIONOBJECT]);
+		if (out->messages == NULL)
+			CROAKE("UA_Array_new");
+		out->messagesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_ExtensionObject(&out->messages[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
+/* JsonActionRequestMessage */
+#ifdef UA_TYPES_JSONACTIONREQUESTMESSAGE
+static void pack_UA_JsonActionRequestMessage(SV *out, const UA_JsonActionRequestMessage *in);
+static void unpack_UA_JsonActionRequestMessage(UA_JsonActionRequestMessage *out, SV *in);
+
+static void
+pack_UA_JsonActionRequestMessage(SV *out, const UA_JsonActionRequestMessage *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionRequestMessage_dataSetWriterId", sv);
+	pack_UA_UInt16(sv, &in->dataSetWriterId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionRequestMessage_actionTargetId", sv);
+	pack_UA_UInt16(sv, &in->actionTargetId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionRequestMessage_dataSetWriterName", sv);
+	pack_UA_String(sv, &in->dataSetWriterName);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionRequestMessage_writerGroupName", sv);
+	pack_UA_String(sv, &in->writerGroupName);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionRequestMessage_metaDataVersion", sv);
+	pack_UA_ConfigurationVersionDataType(sv, &in->metaDataVersion);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionRequestMessage_minorVersion", sv);
+	pack_UA_UInt32(sv, &in->minorVersion);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionRequestMessage_timestamp", sv);
+	pack_UA_DateTime(sv, &in->timestamp);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionRequestMessage_messageType", sv);
+	pack_UA_String(sv, &in->messageType);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionRequestMessage_requestId", sv);
+	pack_UA_UInt16(sv, &in->requestId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionRequestMessage_actionState", sv);
+	pack_UA_ActionState(sv, &in->actionState);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionRequestMessage_payload", sv);
+	pack_UA_ExtensionObject(sv, &in->payload);
+
+	return;
+}
+
+static void
+unpack_UA_JsonActionRequestMessage(UA_JsonActionRequestMessage *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_JsonActionRequestMessage_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "JsonActionRequestMessage_dataSetWriterId", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->dataSetWriterId, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionRequestMessage_actionTargetId", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->actionTargetId, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionRequestMessage_dataSetWriterName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->dataSetWriterName, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionRequestMessage_writerGroupName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->writerGroupName, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionRequestMessage_metaDataVersion", 0);
+	if (svp != NULL)
+		unpack_UA_ConfigurationVersionDataType(&out->metaDataVersion, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionRequestMessage_minorVersion", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->minorVersion, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionRequestMessage_timestamp", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->timestamp, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionRequestMessage_messageType", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageType, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionRequestMessage_requestId", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->requestId, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionRequestMessage_actionState", 0);
+	if (svp != NULL)
+		unpack_UA_ActionState(&out->actionState, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionRequestMessage_payload", 0);
+	if (svp != NULL)
+		unpack_UA_ExtensionObject(&out->payload, *svp);
+
+	return;
+}
+#endif
+
+/* JsonActionResponseMessage */
+#ifdef UA_TYPES_JSONACTIONRESPONSEMESSAGE
+static void pack_UA_JsonActionResponseMessage(SV *out, const UA_JsonActionResponseMessage *in);
+static void unpack_UA_JsonActionResponseMessage(UA_JsonActionResponseMessage *out, SV *in);
+
+static void
+pack_UA_JsonActionResponseMessage(SV *out, const UA_JsonActionResponseMessage *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponseMessage_dataSetWriterId", sv);
+	pack_UA_UInt16(sv, &in->dataSetWriterId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponseMessage_actionTargetId", sv);
+	pack_UA_UInt16(sv, &in->actionTargetId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponseMessage_dataSetWriterName", sv);
+	pack_UA_String(sv, &in->dataSetWriterName);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponseMessage_writerGroupName", sv);
+	pack_UA_String(sv, &in->writerGroupName);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponseMessage_metaDataVersion", sv);
+	pack_UA_ConfigurationVersionDataType(sv, &in->metaDataVersion);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponseMessage_minorVersion", sv);
+	pack_UA_UInt32(sv, &in->minorVersion);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponseMessage_timestamp", sv);
+	pack_UA_DateTime(sv, &in->timestamp);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponseMessage_status", sv);
+	pack_UA_StatusCode(sv, &in->status);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponseMessage_messageType", sv);
+	pack_UA_String(sv, &in->messageType);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponseMessage_requestId", sv);
+	pack_UA_UInt16(sv, &in->requestId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponseMessage_actionState", sv);
+	pack_UA_ActionState(sv, &in->actionState);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponseMessage_payload", sv);
+	pack_UA_ExtensionObject(sv, &in->payload);
+
+	return;
+}
+
+static void
+unpack_UA_JsonActionResponseMessage(UA_JsonActionResponseMessage *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_JsonActionResponseMessage_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "JsonActionResponseMessage_dataSetWriterId", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->dataSetWriterId, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionResponseMessage_actionTargetId", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->actionTargetId, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionResponseMessage_dataSetWriterName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->dataSetWriterName, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionResponseMessage_writerGroupName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->writerGroupName, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionResponseMessage_metaDataVersion", 0);
+	if (svp != NULL)
+		unpack_UA_ConfigurationVersionDataType(&out->metaDataVersion, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionResponseMessage_minorVersion", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->minorVersion, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionResponseMessage_timestamp", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->timestamp, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionResponseMessage_status", 0);
+	if (svp != NULL)
+		unpack_UA_StatusCode(&out->status, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionResponseMessage_messageType", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageType, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionResponseMessage_requestId", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->requestId, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionResponseMessage_actionState", 0);
+	if (svp != NULL)
+		unpack_UA_ActionState(&out->actionState, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionResponseMessage_payload", 0);
+	if (svp != NULL)
+		unpack_UA_ExtensionObject(&out->payload, *svp);
+
+	return;
 }
 #endif
 
@@ -2826,6 +5897,125 @@ unpack_UA_AliasNameDataType(UA_AliasNameDataType *out, SV *in)
 	}
 
 	return;
+}
+#endif
+
+/* PasswordOptionsMask */
+#ifdef UA_TYPES_PASSWORDOPTIONSMASK
+static void pack_UA_PasswordOptionsMask(SV *out, const UA_PasswordOptionsMask *in);
+static void unpack_UA_PasswordOptionsMask(UA_PasswordOptionsMask *out, SV *in);
+
+static void
+pack_UA_PasswordOptionsMask(SV *out, const UA_PasswordOptionsMask *in)
+{
+	dTHX;
+	sv_setiv(out, *in);
+}
+
+static void
+unpack_UA_PasswordOptionsMask(UA_PasswordOptionsMask *out, SV *in)
+{
+	dTHX;
+	*out = SvIV(in);
+}
+#endif
+
+/* UserConfigurationMask */
+#ifdef UA_TYPES_USERCONFIGURATIONMASK
+static void pack_UA_UserConfigurationMask(SV *out, const UA_UserConfigurationMask *in);
+static void unpack_UA_UserConfigurationMask(UA_UserConfigurationMask *out, SV *in);
+
+static void
+pack_UA_UserConfigurationMask(SV *out, const UA_UserConfigurationMask *in)
+{
+	dTHX;
+	sv_setiv(out, *in);
+}
+
+static void
+unpack_UA_UserConfigurationMask(UA_UserConfigurationMask *out, SV *in)
+{
+	dTHX;
+	*out = SvIV(in);
+}
+#endif
+
+/* UserManagementDataType */
+#ifdef UA_TYPES_USERMANAGEMENTDATATYPE
+static void pack_UA_UserManagementDataType(SV *out, const UA_UserManagementDataType *in);
+static void unpack_UA_UserManagementDataType(UA_UserManagementDataType *out, SV *in);
+
+static void
+pack_UA_UserManagementDataType(SV *out, const UA_UserManagementDataType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "UserManagementDataType_userName", sv);
+	pack_UA_String(sv, &in->userName);
+
+	sv = newSV(0);
+	hv_stores(hv, "UserManagementDataType_userConfiguration", sv);
+	pack_UA_UserConfigurationMask(sv, &in->userConfiguration);
+
+	sv = newSV(0);
+	hv_stores(hv, "UserManagementDataType_description", sv);
+	pack_UA_String(sv, &in->description);
+
+	return;
+}
+
+static void
+unpack_UA_UserManagementDataType(UA_UserManagementDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_UserManagementDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "UserManagementDataType_userName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->userName, *svp);
+
+	svp = hv_fetchs(hv, "UserManagementDataType_userConfiguration", 0);
+	if (svp != NULL)
+		unpack_UA_UserConfigurationMask(&out->userConfiguration, *svp);
+
+	svp = hv_fetchs(hv, "UserManagementDataType_description", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->description, *svp);
+
+	return;
+}
+#endif
+
+/* EncodedTicket */
+#ifdef UA_TYPES_ENCODEDTICKET
+static void pack_UA_EncodedTicket(SV *out, const UA_EncodedTicket *in);
+static void unpack_UA_EncodedTicket(UA_EncodedTicket *out, SV *in);
+
+static void
+pack_UA_EncodedTicket(SV *out, const UA_EncodedTicket *in)
+{
+	dTHX;
+	pack_UA_ByteString(out, in);
+}
+
+static void
+unpack_UA_EncodedTicket(UA_EncodedTicket *out, SV *in)
+{
+	dTHX;
+	unpack_UA_ByteString(out, in);
 }
 #endif
 
@@ -2989,13 +6179,73 @@ unpack_UA_TsnListenerStatus(UA_TsnListenerStatus *out, SV *in)
 }
 #endif
 
-/* UnsignedRationalNumber */
-#ifdef UA_TYPES_UNSIGNEDRATIONALNUMBER
-static void pack_UA_UnsignedRationalNumber(SV *out, const UA_UnsignedRationalNumber *in);
-static void unpack_UA_UnsignedRationalNumber(UA_UnsignedRationalNumber *out, SV *in);
+/* ChassisIdSubtype */
+#ifdef UA_TYPES_CHASSISIDSUBTYPE
+static void pack_UA_ChassisIdSubtype(SV *out, const UA_ChassisIdSubtype *in);
+static void unpack_UA_ChassisIdSubtype(UA_ChassisIdSubtype *out, SV *in);
 
 static void
-pack_UA_UnsignedRationalNumber(SV *out, const UA_UnsignedRationalNumber *in)
+pack_UA_ChassisIdSubtype(SV *out, const UA_ChassisIdSubtype *in)
+{
+	dTHX;
+	sv_setiv(out, *in);
+}
+
+static void
+unpack_UA_ChassisIdSubtype(UA_ChassisIdSubtype *out, SV *in)
+{
+	dTHX;
+	*out = SvIV(in);
+}
+#endif
+
+/* PortIdSubtype */
+#ifdef UA_TYPES_PORTIDSUBTYPE
+static void pack_UA_PortIdSubtype(SV *out, const UA_PortIdSubtype *in);
+static void unpack_UA_PortIdSubtype(UA_PortIdSubtype *out, SV *in);
+
+static void
+pack_UA_PortIdSubtype(SV *out, const UA_PortIdSubtype *in)
+{
+	dTHX;
+	sv_setiv(out, *in);
+}
+
+static void
+unpack_UA_PortIdSubtype(UA_PortIdSubtype *out, SV *in)
+{
+	dTHX;
+	*out = SvIV(in);
+}
+#endif
+
+/* ManAddrIfSubtype */
+#ifdef UA_TYPES_MANADDRIFSUBTYPE
+static void pack_UA_ManAddrIfSubtype(SV *out, const UA_ManAddrIfSubtype *in);
+static void unpack_UA_ManAddrIfSubtype(UA_ManAddrIfSubtype *out, SV *in);
+
+static void
+pack_UA_ManAddrIfSubtype(SV *out, const UA_ManAddrIfSubtype *in)
+{
+	dTHX;
+	sv_setiv(out, *in);
+}
+
+static void
+unpack_UA_ManAddrIfSubtype(UA_ManAddrIfSubtype *out, SV *in)
+{
+	dTHX;
+	*out = SvIV(in);
+}
+#endif
+
+/* PriorityMappingEntryType */
+#ifdef UA_TYPES_PRIORITYMAPPINGENTRYTYPE
+static void pack_UA_PriorityMappingEntryType(SV *out, const UA_PriorityMappingEntryType *in);
+static void unpack_UA_PriorityMappingEntryType(UA_PriorityMappingEntryType *out, SV *in);
+
+static void
+pack_UA_PriorityMappingEntryType(SV *out, const UA_PriorityMappingEntryType *in)
 {
 	dTHX;
 	SV *sv;
@@ -3005,18 +6255,26 @@ pack_UA_UnsignedRationalNumber(SV *out, const UA_UnsignedRationalNumber *in)
 	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
 
 	sv = newSV(0);
-	hv_stores(hv, "UnsignedRationalNumber_numerator", sv);
-	pack_UA_UInt32(sv, &in->numerator);
+	hv_stores(hv, "PriorityMappingEntryType_mappingUri", sv);
+	pack_UA_String(sv, &in->mappingUri);
 
 	sv = newSV(0);
-	hv_stores(hv, "UnsignedRationalNumber_denominator", sv);
-	pack_UA_UInt32(sv, &in->denominator);
+	hv_stores(hv, "PriorityMappingEntryType_priorityLabel", sv);
+	pack_UA_String(sv, &in->priorityLabel);
+
+	sv = newSV(0);
+	hv_stores(hv, "PriorityMappingEntryType_priorityValue_PCP", sv);
+	pack_UA_Byte(sv, &in->priorityValue_PCP);
+
+	sv = newSV(0);
+	hv_stores(hv, "PriorityMappingEntryType_priorityValue_DSCP", sv);
+	pack_UA_UInt32(sv, &in->priorityValue_DSCP);
 
 	return;
 }
 
 static void
-unpack_UA_UnsignedRationalNumber(UA_UnsignedRationalNumber *out, SV *in)
+unpack_UA_PriorityMappingEntryType(UA_PriorityMappingEntryType *out, SV *in)
 {
 	dTHX;
 	SV **svp;
@@ -3025,18 +6283,562 @@ unpack_UA_UnsignedRationalNumber(UA_UnsignedRationalNumber *out, SV *in)
 	SvGETMAGIC(in);
 	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
 		CROAK("Not a HASH reference");
-	UA_UnsignedRationalNumber_init(out);
+	UA_PriorityMappingEntryType_init(out);
 	hv = (HV*)SvRV(in);
 
-	svp = hv_fetchs(hv, "UnsignedRationalNumber_numerator", 0);
+	svp = hv_fetchs(hv, "PriorityMappingEntryType_mappingUri", 0);
 	if (svp != NULL)
-		unpack_UA_UInt32(&out->numerator, *svp);
+		unpack_UA_String(&out->mappingUri, *svp);
 
-	svp = hv_fetchs(hv, "UnsignedRationalNumber_denominator", 0);
+	svp = hv_fetchs(hv, "PriorityMappingEntryType_priorityLabel", 0);
 	if (svp != NULL)
-		unpack_UA_UInt32(&out->denominator, *svp);
+		unpack_UA_String(&out->priorityLabel, *svp);
+
+	svp = hv_fetchs(hv, "PriorityMappingEntryType_priorityValue_PCP", 0);
+	if (svp != NULL)
+		unpack_UA_Byte(&out->priorityValue_PCP, *svp);
+
+	svp = hv_fetchs(hv, "PriorityMappingEntryType_priorityValue_DSCP", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->priorityValue_DSCP, *svp);
 
 	return;
+}
+#endif
+
+/* LldpManagementAddressTxPortType */
+#ifdef UA_TYPES_LLDPMANAGEMENTADDRESSTXPORTTYPE
+static void pack_UA_LldpManagementAddressTxPortType(SV *out, const UA_LldpManagementAddressTxPortType *in);
+static void unpack_UA_LldpManagementAddressTxPortType(UA_LldpManagementAddressTxPortType *out, SV *in);
+
+static void
+pack_UA_LldpManagementAddressTxPortType(SV *out, const UA_LldpManagementAddressTxPortType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "LldpManagementAddressTxPortType_addressSubtype", sv);
+	pack_UA_UInt32(sv, &in->addressSubtype);
+
+	sv = newSV(0);
+	hv_stores(hv, "LldpManagementAddressTxPortType_manAddress", sv);
+	pack_UA_String(sv, &in->manAddress);
+
+	sv = newSV(0);
+	hv_stores(hv, "LldpManagementAddressTxPortType_txEnable", sv);
+	pack_UA_Boolean(sv, &in->txEnable);
+
+	sv = newSV(0);
+	hv_stores(hv, "LldpManagementAddressTxPortType_addrLen", sv);
+	pack_UA_UInt32(sv, &in->addrLen);
+
+	sv = newSV(0);
+	hv_stores(hv, "LldpManagementAddressTxPortType_ifSubtype", sv);
+	pack_UA_ManAddrIfSubtype(sv, &in->ifSubtype);
+
+	sv = newSV(0);
+	hv_stores(hv, "LldpManagementAddressTxPortType_ifId", sv);
+	pack_UA_UInt32(sv, &in->ifId);
+
+	return;
+}
+
+static void
+unpack_UA_LldpManagementAddressTxPortType(UA_LldpManagementAddressTxPortType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_LldpManagementAddressTxPortType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "LldpManagementAddressTxPortType_addressSubtype", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->addressSubtype, *svp);
+
+	svp = hv_fetchs(hv, "LldpManagementAddressTxPortType_manAddress", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->manAddress, *svp);
+
+	svp = hv_fetchs(hv, "LldpManagementAddressTxPortType_txEnable", 0);
+	if (svp != NULL)
+		unpack_UA_Boolean(&out->txEnable, *svp);
+
+	svp = hv_fetchs(hv, "LldpManagementAddressTxPortType_addrLen", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->addrLen, *svp);
+
+	svp = hv_fetchs(hv, "LldpManagementAddressTxPortType_ifSubtype", 0);
+	if (svp != NULL)
+		unpack_UA_ManAddrIfSubtype(&out->ifSubtype, *svp);
+
+	svp = hv_fetchs(hv, "LldpManagementAddressTxPortType_ifId", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->ifId, *svp);
+
+	return;
+}
+#endif
+
+/* LldpManagementAddressType */
+#ifdef UA_TYPES_LLDPMANAGEMENTADDRESSTYPE
+static void pack_UA_LldpManagementAddressType(SV *out, const UA_LldpManagementAddressType *in);
+static void unpack_UA_LldpManagementAddressType(UA_LldpManagementAddressType *out, SV *in);
+
+static void
+pack_UA_LldpManagementAddressType(SV *out, const UA_LldpManagementAddressType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "LldpManagementAddressType_addressSubtype", sv);
+	pack_UA_UInt32(sv, &in->addressSubtype);
+
+	sv = newSV(0);
+	hv_stores(hv, "LldpManagementAddressType_address", sv);
+	pack_UA_String(sv, &in->address);
+
+	sv = newSV(0);
+	hv_stores(hv, "LldpManagementAddressType_ifSubtype", sv);
+	pack_UA_ManAddrIfSubtype(sv, &in->ifSubtype);
+
+	sv = newSV(0);
+	hv_stores(hv, "LldpManagementAddressType_ifId", sv);
+	pack_UA_UInt32(sv, &in->ifId);
+
+	return;
+}
+
+static void
+unpack_UA_LldpManagementAddressType(UA_LldpManagementAddressType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_LldpManagementAddressType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "LldpManagementAddressType_addressSubtype", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->addressSubtype, *svp);
+
+	svp = hv_fetchs(hv, "LldpManagementAddressType_address", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->address, *svp);
+
+	svp = hv_fetchs(hv, "LldpManagementAddressType_ifSubtype", 0);
+	if (svp != NULL)
+		unpack_UA_ManAddrIfSubtype(&out->ifSubtype, *svp);
+
+	svp = hv_fetchs(hv, "LldpManagementAddressType_ifId", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->ifId, *svp);
+
+	return;
+}
+#endif
+
+/* LldpTlvType */
+#ifdef UA_TYPES_LLDPTLVTYPE
+static void pack_UA_LldpTlvType(SV *out, const UA_LldpTlvType *in);
+static void unpack_UA_LldpTlvType(UA_LldpTlvType *out, SV *in);
+
+static void
+pack_UA_LldpTlvType(SV *out, const UA_LldpTlvType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "LldpTlvType_tlvType", sv);
+	pack_UA_UInt32(sv, &in->tlvType);
+
+	sv = newSV(0);
+	hv_stores(hv, "LldpTlvType_tlvInfo", sv);
+	pack_UA_ByteString(sv, &in->tlvInfo);
+
+	return;
+}
+
+static void
+unpack_UA_LldpTlvType(UA_LldpTlvType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_LldpTlvType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "LldpTlvType_tlvType", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->tlvType, *svp);
+
+	svp = hv_fetchs(hv, "LldpTlvType_tlvInfo", 0);
+	if (svp != NULL)
+		unpack_UA_ByteString(&out->tlvInfo, *svp);
+
+	return;
+}
+#endif
+
+/* LldpSystemCapabilitiesMap */
+#ifdef UA_TYPES_LLDPSYSTEMCAPABILITIESMAP
+static void pack_UA_LldpSystemCapabilitiesMap(SV *out, const UA_LldpSystemCapabilitiesMap *in);
+static void unpack_UA_LldpSystemCapabilitiesMap(UA_LldpSystemCapabilitiesMap *out, SV *in);
+
+static void
+pack_UA_LldpSystemCapabilitiesMap(SV *out, const UA_LldpSystemCapabilitiesMap *in)
+{
+	dTHX;
+	sv_setiv(out, *in);
+}
+
+static void
+unpack_UA_LldpSystemCapabilitiesMap(UA_LldpSystemCapabilitiesMap *out, SV *in)
+{
+	dTHX;
+	*out = SvIV(in);
+}
+#endif
+
+/* ReferenceDescriptionDataType */
+#ifdef UA_TYPES_REFERENCEDESCRIPTIONDATATYPE
+static void pack_UA_ReferenceDescriptionDataType(SV *out, const UA_ReferenceDescriptionDataType *in);
+static void unpack_UA_ReferenceDescriptionDataType(UA_ReferenceDescriptionDataType *out, SV *in);
+
+static void
+pack_UA_ReferenceDescriptionDataType(SV *out, const UA_ReferenceDescriptionDataType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "ReferenceDescriptionDataType_sourceNode", sv);
+	pack_UA_NodeId(sv, &in->sourceNode);
+
+	sv = newSV(0);
+	hv_stores(hv, "ReferenceDescriptionDataType_referenceType", sv);
+	pack_UA_NodeId(sv, &in->referenceType);
+
+	sv = newSV(0);
+	hv_stores(hv, "ReferenceDescriptionDataType_isForward", sv);
+	pack_UA_Boolean(sv, &in->isForward);
+
+	sv = newSV(0);
+	hv_stores(hv, "ReferenceDescriptionDataType_targetNode", sv);
+	pack_UA_ExpandedNodeId(sv, &in->targetNode);
+
+	return;
+}
+
+static void
+unpack_UA_ReferenceDescriptionDataType(UA_ReferenceDescriptionDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_ReferenceDescriptionDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "ReferenceDescriptionDataType_sourceNode", 0);
+	if (svp != NULL)
+		unpack_UA_NodeId(&out->sourceNode, *svp);
+
+	svp = hv_fetchs(hv, "ReferenceDescriptionDataType_referenceType", 0);
+	if (svp != NULL)
+		unpack_UA_NodeId(&out->referenceType, *svp);
+
+	svp = hv_fetchs(hv, "ReferenceDescriptionDataType_isForward", 0);
+	if (svp != NULL)
+		unpack_UA_Boolean(&out->isForward, *svp);
+
+	svp = hv_fetchs(hv, "ReferenceDescriptionDataType_targetNode", 0);
+	if (svp != NULL)
+		unpack_UA_ExpandedNodeId(&out->targetNode, *svp);
+
+	return;
+}
+#endif
+
+/* ReferenceListEntryDataType */
+#ifdef UA_TYPES_REFERENCELISTENTRYDATATYPE
+static void pack_UA_ReferenceListEntryDataType(SV *out, const UA_ReferenceListEntryDataType *in);
+static void unpack_UA_ReferenceListEntryDataType(UA_ReferenceListEntryDataType *out, SV *in);
+
+static void
+pack_UA_ReferenceListEntryDataType(SV *out, const UA_ReferenceListEntryDataType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "ReferenceListEntryDataType_referenceType", sv);
+	pack_UA_NodeId(sv, &in->referenceType);
+
+	sv = newSV(0);
+	hv_stores(hv, "ReferenceListEntryDataType_isForward", sv);
+	pack_UA_Boolean(sv, &in->isForward);
+
+	sv = newSV(0);
+	hv_stores(hv, "ReferenceListEntryDataType_targetNode", sv);
+	pack_UA_ExpandedNodeId(sv, &in->targetNode);
+
+	return;
+}
+
+static void
+unpack_UA_ReferenceListEntryDataType(UA_ReferenceListEntryDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_ReferenceListEntryDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "ReferenceListEntryDataType_referenceType", 0);
+	if (svp != NULL)
+		unpack_UA_NodeId(&out->referenceType, *svp);
+
+	svp = hv_fetchs(hv, "ReferenceListEntryDataType_isForward", 0);
+	if (svp != NULL)
+		unpack_UA_Boolean(&out->isForward, *svp);
+
+	svp = hv_fetchs(hv, "ReferenceListEntryDataType_targetNode", 0);
+	if (svp != NULL)
+		unpack_UA_ExpandedNodeId(&out->targetNode, *svp);
+
+	return;
+}
+#endif
+
+/* SpanContextDataType */
+#ifdef UA_TYPES_SPANCONTEXTDATATYPE
+static void pack_UA_SpanContextDataType(SV *out, const UA_SpanContextDataType *in);
+static void unpack_UA_SpanContextDataType(UA_SpanContextDataType *out, SV *in);
+
+static void
+pack_UA_SpanContextDataType(SV *out, const UA_SpanContextDataType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "SpanContextDataType_traceId", sv);
+	pack_UA_Guid(sv, &in->traceId);
+
+	sv = newSV(0);
+	hv_stores(hv, "SpanContextDataType_spanId", sv);
+	pack_UA_UInt64(sv, &in->spanId);
+
+	return;
+}
+
+static void
+unpack_UA_SpanContextDataType(UA_SpanContextDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_SpanContextDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "SpanContextDataType_traceId", 0);
+	if (svp != NULL)
+		unpack_UA_Guid(&out->traceId, *svp);
+
+	svp = hv_fetchs(hv, "SpanContextDataType_spanId", 0);
+	if (svp != NULL)
+		unpack_UA_UInt64(&out->spanId, *svp);
+
+	return;
+}
+#endif
+
+/* TraceContextDataType */
+#ifdef UA_TYPES_TRACECONTEXTDATATYPE
+static void pack_UA_TraceContextDataType(SV *out, const UA_TraceContextDataType *in);
+static void unpack_UA_TraceContextDataType(UA_TraceContextDataType *out, SV *in);
+
+static void
+pack_UA_TraceContextDataType(SV *out, const UA_TraceContextDataType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "TraceContextDataType_traceId", sv);
+	pack_UA_Guid(sv, &in->traceId);
+
+	sv = newSV(0);
+	hv_stores(hv, "TraceContextDataType_spanId", sv);
+	pack_UA_UInt64(sv, &in->spanId);
+
+	sv = newSV(0);
+	hv_stores(hv, "TraceContextDataType_parentSpanId", sv);
+	pack_UA_UInt64(sv, &in->parentSpanId);
+
+	sv = newSV(0);
+	hv_stores(hv, "TraceContextDataType_parentIdentifier", sv);
+	pack_UA_String(sv, &in->parentIdentifier);
+
+	return;
+}
+
+static void
+unpack_UA_TraceContextDataType(UA_TraceContextDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_TraceContextDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "TraceContextDataType_traceId", 0);
+	if (svp != NULL)
+		unpack_UA_Guid(&out->traceId, *svp);
+
+	svp = hv_fetchs(hv, "TraceContextDataType_spanId", 0);
+	if (svp != NULL)
+		unpack_UA_UInt64(&out->spanId, *svp);
+
+	svp = hv_fetchs(hv, "TraceContextDataType_parentSpanId", 0);
+	if (svp != NULL)
+		unpack_UA_UInt64(&out->parentSpanId, *svp);
+
+	svp = hv_fetchs(hv, "TraceContextDataType_parentIdentifier", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->parentIdentifier, *svp);
+
+	return;
+}
+#endif
+
+/* NameValuePair */
+#ifdef UA_TYPES_NAMEVALUEPAIR
+static void pack_UA_NameValuePair(SV *out, const UA_NameValuePair *in);
+static void unpack_UA_NameValuePair(UA_NameValuePair *out, SV *in);
+
+static void
+pack_UA_NameValuePair(SV *out, const UA_NameValuePair *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "NameValuePair_name", sv);
+	pack_UA_String(sv, &in->name);
+
+	sv = newSV(0);
+	hv_stores(hv, "NameValuePair_value", sv);
+	pack_UA_Variant(sv, &in->value);
+
+	return;
+}
+
+static void
+unpack_UA_NameValuePair(UA_NameValuePair *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_NameValuePair_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "NameValuePair_name", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->name, *svp);
+
+	svp = hv_fetchs(hv, "NameValuePair_value", 0);
+	if (svp != NULL)
+		unpack_UA_Variant(&out->value, *svp);
+
+	return;
+}
+#endif
+
+/* LogRecordMask */
+#ifdef UA_TYPES_LOGRECORDMASK
+static void pack_UA_LogRecordMask(SV *out, const UA_LogRecordMask *in);
+static void unpack_UA_LogRecordMask(UA_LogRecordMask *out, SV *in);
+
+static void
+pack_UA_LogRecordMask(SV *out, const UA_LogRecordMask *in)
+{
+	dTHX;
+	sv_setiv(out, *in);
+}
+
+static void
+unpack_UA_LogRecordMask(UA_LogRecordMask *out, SV *in)
+{
+	dTHX;
+	*out = SvIV(in);
 }
 #endif
 
@@ -13060,6 +16862,77 @@ unpack_UA_HistoryReadResult(UA_HistoryReadResult *out, SV *in)
 }
 #endif
 
+/* SortOrderType */
+#ifdef UA_TYPES_SORTORDERTYPE
+static void pack_UA_SortOrderType(SV *out, const UA_SortOrderType *in);
+static void unpack_UA_SortOrderType(UA_SortOrderType *out, SV *in);
+
+static void
+pack_UA_SortOrderType(SV *out, const UA_SortOrderType *in)
+{
+	dTHX;
+	sv_setiv(out, *in);
+}
+
+static void
+unpack_UA_SortOrderType(UA_SortOrderType *out, SV *in)
+{
+	dTHX;
+	*out = SvIV(in);
+}
+#endif
+
+/* SortRuleElement */
+#ifdef UA_TYPES_SORTRULEELEMENT
+static void pack_UA_SortRuleElement(SV *out, const UA_SortRuleElement *in);
+static void unpack_UA_SortRuleElement(UA_SortRuleElement *out, SV *in);
+
+static void
+pack_UA_SortRuleElement(SV *out, const UA_SortRuleElement *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "SortRuleElement_sortOrder", sv);
+	pack_UA_SortOrderType(sv, &in->sortOrder);
+
+	sv = newSV(0);
+	hv_stores(hv, "SortRuleElement_eventField", sv);
+	pack_UA_SimpleAttributeOperand(sv, &in->eventField);
+
+	return;
+}
+
+static void
+unpack_UA_SortRuleElement(UA_SortRuleElement *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_SortRuleElement_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "SortRuleElement_sortOrder", 0);
+	if (svp != NULL)
+		unpack_UA_SortOrderType(&out->sortOrder, *svp);
+
+	svp = hv_fetchs(hv, "SortRuleElement_eventField", 0);
+	if (svp != NULL)
+		unpack_UA_SimpleAttributeOperand(&out->eventField, *svp);
+
+	return;
+}
+#endif
+
 /* ReadRawModifiedDetails */
 #ifdef UA_TYPES_READRAWMODIFIEDDETAILS
 static void pack_UA_ReadRawModifiedDetails(SV *out, const UA_ReadRawModifiedDetails *in);
@@ -19310,8 +23183,8 @@ pack_UA_SubscriptionDiagnosticsDataType(SV *out, const UA_SubscriptionDiagnostic
 	pack_UA_UInt32(sv, &in->nextSequenceNumber);
 
 	sv = newSV(0);
-	hv_stores(hv, "SubscriptionDiagnosticsDataType_eventQueueOverFlowCount", sv);
-	pack_UA_UInt32(sv, &in->eventQueueOverFlowCount);
+	hv_stores(hv, "SubscriptionDiagnosticsDataType_eventQueueOverflowCount", sv);
+	pack_UA_UInt32(sv, &in->eventQueueOverflowCount);
 
 	return;
 }
@@ -19449,9 +23322,9 @@ unpack_UA_SubscriptionDiagnosticsDataType(UA_SubscriptionDiagnosticsDataType *ou
 	if (svp != NULL)
 		unpack_UA_UInt32(&out->nextSequenceNumber, *svp);
 
-	svp = hv_fetchs(hv, "SubscriptionDiagnosticsDataType_eventQueueOverFlowCount", 0);
+	svp = hv_fetchs(hv, "SubscriptionDiagnosticsDataType_eventQueueOverflowCount", 0);
 	if (svp != NULL)
-		unpack_UA_UInt32(&out->eventQueueOverFlowCount, *svp);
+		unpack_UA_UInt32(&out->eventQueueOverflowCount, *svp);
 
 	return;
 }
@@ -20483,6 +24356,444 @@ unpack_UA_EndpointType(UA_EndpointType *out, SV *in)
 }
 #endif
 
+/* ConfigurationUpdateTargetType */
+#ifdef UA_TYPES_CONFIGURATIONUPDATETARGETTYPE
+static void pack_UA_ConfigurationUpdateTargetType(SV *out, const UA_ConfigurationUpdateTargetType *in);
+static void unpack_UA_ConfigurationUpdateTargetType(UA_ConfigurationUpdateTargetType *out, SV *in);
+
+static void
+pack_UA_ConfigurationUpdateTargetType(SV *out, const UA_ConfigurationUpdateTargetType *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "ConfigurationUpdateTargetType_path", sv);
+	pack_UA_String(sv, &in->path);
+
+	sv = newSV(0);
+	hv_stores(hv, "ConfigurationUpdateTargetType_updateType", sv);
+	pack_UA_ConfigurationUpdateType(sv, &in->updateType);
+
+	return;
+}
+
+static void
+unpack_UA_ConfigurationUpdateTargetType(UA_ConfigurationUpdateTargetType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_ConfigurationUpdateTargetType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "ConfigurationUpdateTargetType_path", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->path, *svp);
+
+	svp = hv_fetchs(hv, "ConfigurationUpdateTargetType_updateType", 0);
+	if (svp != NULL)
+		unpack_UA_ConfigurationUpdateType(&out->updateType, *svp);
+
+	return;
+}
+#endif
+
+/* ApplicationIdentityDataType */
+#ifdef UA_TYPES_APPLICATIONIDENTITYDATATYPE
+static void pack_UA_ApplicationIdentityDataType(SV *out, const UA_ApplicationIdentityDataType *in);
+static void unpack_UA_ApplicationIdentityDataType(UA_ApplicationIdentityDataType *out, SV *in);
+
+static void
+pack_UA_ApplicationIdentityDataType(SV *out, const UA_ApplicationIdentityDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "ApplicationIdentityDataType_name", sv);
+	pack_UA_String(sv, &in->name);
+
+	av = newAV();
+	hv_stores(hv, "ApplicationIdentityDataType_recordProperties", newRV_noinc((SV*)av));
+	av_extend(av, in->recordPropertiesSize);
+	for (i = 0; i < in->recordPropertiesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_KeyValuePair(sv, &in->recordProperties[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "ApplicationIdentityDataType_applicationUri", sv);
+	pack_UA_String(sv, &in->applicationUri);
+
+	av = newAV();
+	hv_stores(hv, "ApplicationIdentityDataType_applicationNames", newRV_noinc((SV*)av));
+	av_extend(av, in->applicationNamesSize);
+	for (i = 0; i < in->applicationNamesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_LocalizedText(sv, &in->applicationNames[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "ApplicationIdentityDataType_additionalServers", newRV_noinc((SV*)av));
+	av_extend(av, in->additionalServersSize);
+	for (i = 0; i < in->additionalServersSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_ApplicationDescription(sv, &in->additionalServers[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_ApplicationIdentityDataType(UA_ApplicationIdentityDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_ApplicationIdentityDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "ApplicationIdentityDataType_name", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->name, *svp);
+
+	svp = hv_fetchs(hv, "ApplicationIdentityDataType_recordProperties", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ApplicationIdentityDataType_recordProperties");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->recordProperties = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_KEYVALUEPAIR]);
+		if (out->recordProperties == NULL)
+			CROAKE("UA_Array_new");
+		out->recordPropertiesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_KeyValuePair(&out->recordProperties[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "ApplicationIdentityDataType_applicationUri", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->applicationUri, *svp);
+
+	svp = hv_fetchs(hv, "ApplicationIdentityDataType_applicationNames", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ApplicationIdentityDataType_applicationNames");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->applicationNames = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_LOCALIZEDTEXT]);
+		if (out->applicationNames == NULL)
+			CROAKE("UA_Array_new");
+		out->applicationNamesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_LocalizedText(&out->applicationNames[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "ApplicationIdentityDataType_additionalServers", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ApplicationIdentityDataType_additionalServers");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->additionalServers = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_APPLICATIONDESCRIPTION]);
+		if (out->additionalServers == NULL)
+			CROAKE("UA_Array_new");
+		out->additionalServersSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_ApplicationDescription(&out->additionalServers[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
+/* SecuritySettingsDataType */
+#ifdef UA_TYPES_SECURITYSETTINGSDATATYPE
+static void pack_UA_SecuritySettingsDataType(SV *out, const UA_SecuritySettingsDataType *in);
+static void unpack_UA_SecuritySettingsDataType(UA_SecuritySettingsDataType *out, SV *in);
+
+static void
+pack_UA_SecuritySettingsDataType(SV *out, const UA_SecuritySettingsDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "SecuritySettingsDataType_name", sv);
+	pack_UA_String(sv, &in->name);
+
+	av = newAV();
+	hv_stores(hv, "SecuritySettingsDataType_recordProperties", newRV_noinc((SV*)av));
+	av_extend(av, in->recordPropertiesSize);
+	for (i = 0; i < in->recordPropertiesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_KeyValuePair(sv, &in->recordProperties[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "SecuritySettingsDataType_securityModes", newRV_noinc((SV*)av));
+	av_extend(av, in->securityModesSize);
+	for (i = 0; i < in->securityModesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_MessageSecurityMode(sv, &in->securityModes[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "SecuritySettingsDataType_securityPolicyUris", newRV_noinc((SV*)av));
+	av_extend(av, in->securityPolicyUrisSize);
+	for (i = 0; i < in->securityPolicyUrisSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_String(sv, &in->securityPolicyUris[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "SecuritySettingsDataType_certificateGroupName", sv);
+	pack_UA_String(sv, &in->certificateGroupName);
+
+	return;
+}
+
+static void
+unpack_UA_SecuritySettingsDataType(UA_SecuritySettingsDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_SecuritySettingsDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "SecuritySettingsDataType_name", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->name, *svp);
+
+	svp = hv_fetchs(hv, "SecuritySettingsDataType_recordProperties", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for SecuritySettingsDataType_recordProperties");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->recordProperties = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_KEYVALUEPAIR]);
+		if (out->recordProperties == NULL)
+			CROAKE("UA_Array_new");
+		out->recordPropertiesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_KeyValuePair(&out->recordProperties[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "SecuritySettingsDataType_securityModes", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for SecuritySettingsDataType_securityModes");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->securityModes = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_MESSAGESECURITYMODE]);
+		if (out->securityModes == NULL)
+			CROAKE("UA_Array_new");
+		out->securityModesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_MessageSecurityMode(&out->securityModes[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "SecuritySettingsDataType_securityPolicyUris", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for SecuritySettingsDataType_securityPolicyUris");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->securityPolicyUris = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_STRING]);
+		if (out->securityPolicyUris == NULL)
+			CROAKE("UA_Array_new");
+		out->securityPolicyUrisSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_String(&out->securityPolicyUris[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "SecuritySettingsDataType_certificateGroupName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->certificateGroupName, *svp);
+
+	return;
+}
+#endif
+
+/* UserTokenSettingsDataType */
+#ifdef UA_TYPES_USERTOKENSETTINGSDATATYPE
+static void pack_UA_UserTokenSettingsDataType(SV *out, const UA_UserTokenSettingsDataType *in);
+static void unpack_UA_UserTokenSettingsDataType(UA_UserTokenSettingsDataType *out, SV *in);
+
+static void
+pack_UA_UserTokenSettingsDataType(SV *out, const UA_UserTokenSettingsDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "UserTokenSettingsDataType_name", sv);
+	pack_UA_String(sv, &in->name);
+
+	av = newAV();
+	hv_stores(hv, "UserTokenSettingsDataType_recordProperties", newRV_noinc((SV*)av));
+	av_extend(av, in->recordPropertiesSize);
+	for (i = 0; i < in->recordPropertiesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_KeyValuePair(sv, &in->recordProperties[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "UserTokenSettingsDataType_tokenType", sv);
+	pack_UA_UserTokenType(sv, &in->tokenType);
+
+	sv = newSV(0);
+	hv_stores(hv, "UserTokenSettingsDataType_issuedTokenType", sv);
+	pack_UA_String(sv, &in->issuedTokenType);
+
+	sv = newSV(0);
+	hv_stores(hv, "UserTokenSettingsDataType_issuerEndpointUrl", sv);
+	pack_UA_String(sv, &in->issuerEndpointUrl);
+
+	sv = newSV(0);
+	hv_stores(hv, "UserTokenSettingsDataType_securityPolicyUri", sv);
+	pack_UA_String(sv, &in->securityPolicyUri);
+
+	sv = newSV(0);
+	hv_stores(hv, "UserTokenSettingsDataType_certificateGroupName", sv);
+	pack_UA_String(sv, &in->certificateGroupName);
+
+	sv = newSV(0);
+	hv_stores(hv, "UserTokenSettingsDataType_authorizationServiceName", sv);
+	pack_UA_String(sv, &in->authorizationServiceName);
+
+	return;
+}
+
+static void
+unpack_UA_UserTokenSettingsDataType(UA_UserTokenSettingsDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_UserTokenSettingsDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "UserTokenSettingsDataType_name", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->name, *svp);
+
+	svp = hv_fetchs(hv, "UserTokenSettingsDataType_recordProperties", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for UserTokenSettingsDataType_recordProperties");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->recordProperties = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_KEYVALUEPAIR]);
+		if (out->recordProperties == NULL)
+			CROAKE("UA_Array_new");
+		out->recordPropertiesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_KeyValuePair(&out->recordProperties[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "UserTokenSettingsDataType_tokenType", 0);
+	if (svp != NULL)
+		unpack_UA_UserTokenType(&out->tokenType, *svp);
+
+	svp = hv_fetchs(hv, "UserTokenSettingsDataType_issuedTokenType", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->issuedTokenType, *svp);
+
+	svp = hv_fetchs(hv, "UserTokenSettingsDataType_issuerEndpointUrl", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->issuerEndpointUrl, *svp);
+
+	svp = hv_fetchs(hv, "UserTokenSettingsDataType_securityPolicyUri", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->securityPolicyUri, *svp);
+
+	svp = hv_fetchs(hv, "UserTokenSettingsDataType_certificateGroupName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->certificateGroupName, *svp);
+
+	svp = hv_fetchs(hv, "UserTokenSettingsDataType_authorizationServiceName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->authorizationServiceName, *svp);
+
+	return;
+}
+#endif
+
 /* StructureDescription */
 #ifdef UA_TYPES_STRUCTUREDESCRIPTION
 static void pack_UA_StructureDescription(SV *out, const UA_StructureDescription *in);
@@ -21312,6 +25623,732 @@ unpack_UA_SubscribedDataSetMirrorDataType(UA_SubscribedDataSetMirrorDataType *ou
 }
 #endif
 
+/* SecurityGroupDataType */
+#ifdef UA_TYPES_SECURITYGROUPDATATYPE
+static void pack_UA_SecurityGroupDataType(SV *out, const UA_SecurityGroupDataType *in);
+static void unpack_UA_SecurityGroupDataType(UA_SecurityGroupDataType *out, SV *in);
+
+static void
+pack_UA_SecurityGroupDataType(SV *out, const UA_SecurityGroupDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "SecurityGroupDataType_name", sv);
+	pack_UA_String(sv, &in->name);
+
+	av = newAV();
+	hv_stores(hv, "SecurityGroupDataType_securityGroupFolder", newRV_noinc((SV*)av));
+	av_extend(av, in->securityGroupFolderSize);
+	for (i = 0; i < in->securityGroupFolderSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_String(sv, &in->securityGroupFolder[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "SecurityGroupDataType_keyLifetime", sv);
+	pack_UA_Double(sv, &in->keyLifetime);
+
+	sv = newSV(0);
+	hv_stores(hv, "SecurityGroupDataType_securityPolicyUri", sv);
+	pack_UA_String(sv, &in->securityPolicyUri);
+
+	sv = newSV(0);
+	hv_stores(hv, "SecurityGroupDataType_maxFutureKeyCount", sv);
+	pack_UA_UInt32(sv, &in->maxFutureKeyCount);
+
+	sv = newSV(0);
+	hv_stores(hv, "SecurityGroupDataType_maxPastKeyCount", sv);
+	pack_UA_UInt32(sv, &in->maxPastKeyCount);
+
+	sv = newSV(0);
+	hv_stores(hv, "SecurityGroupDataType_securityGroupId", sv);
+	pack_UA_String(sv, &in->securityGroupId);
+
+	av = newAV();
+	hv_stores(hv, "SecurityGroupDataType_rolePermissions", newRV_noinc((SV*)av));
+	av_extend(av, in->rolePermissionsSize);
+	for (i = 0; i < in->rolePermissionsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_RolePermissionType(sv, &in->rolePermissions[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "SecurityGroupDataType_groupProperties", newRV_noinc((SV*)av));
+	av_extend(av, in->groupPropertiesSize);
+	for (i = 0; i < in->groupPropertiesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_KeyValuePair(sv, &in->groupProperties[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_SecurityGroupDataType(UA_SecurityGroupDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_SecurityGroupDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "SecurityGroupDataType_name", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->name, *svp);
+
+	svp = hv_fetchs(hv, "SecurityGroupDataType_securityGroupFolder", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for SecurityGroupDataType_securityGroupFolder");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->securityGroupFolder = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_STRING]);
+		if (out->securityGroupFolder == NULL)
+			CROAKE("UA_Array_new");
+		out->securityGroupFolderSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_String(&out->securityGroupFolder[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "SecurityGroupDataType_keyLifetime", 0);
+	if (svp != NULL)
+		unpack_UA_Double(&out->keyLifetime, *svp);
+
+	svp = hv_fetchs(hv, "SecurityGroupDataType_securityPolicyUri", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->securityPolicyUri, *svp);
+
+	svp = hv_fetchs(hv, "SecurityGroupDataType_maxFutureKeyCount", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->maxFutureKeyCount, *svp);
+
+	svp = hv_fetchs(hv, "SecurityGroupDataType_maxPastKeyCount", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->maxPastKeyCount, *svp);
+
+	svp = hv_fetchs(hv, "SecurityGroupDataType_securityGroupId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->securityGroupId, *svp);
+
+	svp = hv_fetchs(hv, "SecurityGroupDataType_rolePermissions", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for SecurityGroupDataType_rolePermissions");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->rolePermissions = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_ROLEPERMISSIONTYPE]);
+		if (out->rolePermissions == NULL)
+			CROAKE("UA_Array_new");
+		out->rolePermissionsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_RolePermissionType(&out->rolePermissions[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "SecurityGroupDataType_groupProperties", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for SecurityGroupDataType_groupProperties");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->groupProperties = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_KEYVALUEPAIR]);
+		if (out->groupProperties == NULL)
+			CROAKE("UA_Array_new");
+		out->groupPropertiesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_KeyValuePair(&out->groupProperties[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
+/* PubSubKeyPushTargetDataType */
+#ifdef UA_TYPES_PUBSUBKEYPUSHTARGETDATATYPE
+static void pack_UA_PubSubKeyPushTargetDataType(SV *out, const UA_PubSubKeyPushTargetDataType *in);
+static void unpack_UA_PubSubKeyPushTargetDataType(UA_PubSubKeyPushTargetDataType *out, SV *in);
+
+static void
+pack_UA_PubSubKeyPushTargetDataType(SV *out, const UA_PubSubKeyPushTargetDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "PubSubKeyPushTargetDataType_applicationUri", sv);
+	pack_UA_String(sv, &in->applicationUri);
+
+	av = newAV();
+	hv_stores(hv, "PubSubKeyPushTargetDataType_pushTargetFolder", newRV_noinc((SV*)av));
+	av_extend(av, in->pushTargetFolderSize);
+	for (i = 0; i < in->pushTargetFolderSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_String(sv, &in->pushTargetFolder[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "PubSubKeyPushTargetDataType_endpointUrl", sv);
+	pack_UA_String(sv, &in->endpointUrl);
+
+	sv = newSV(0);
+	hv_stores(hv, "PubSubKeyPushTargetDataType_securityPolicyUri", sv);
+	pack_UA_String(sv, &in->securityPolicyUri);
+
+	sv = newSV(0);
+	hv_stores(hv, "PubSubKeyPushTargetDataType_userTokenType", sv);
+	pack_UA_UserTokenPolicy(sv, &in->userTokenType);
+
+	sv = newSV(0);
+	hv_stores(hv, "PubSubKeyPushTargetDataType_requestedKeyCount", sv);
+	pack_UA_UInt16(sv, &in->requestedKeyCount);
+
+	sv = newSV(0);
+	hv_stores(hv, "PubSubKeyPushTargetDataType_retryInterval", sv);
+	pack_UA_Double(sv, &in->retryInterval);
+
+	av = newAV();
+	hv_stores(hv, "PubSubKeyPushTargetDataType_pushTargetProperties", newRV_noinc((SV*)av));
+	av_extend(av, in->pushTargetPropertiesSize);
+	for (i = 0; i < in->pushTargetPropertiesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_KeyValuePair(sv, &in->pushTargetProperties[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "PubSubKeyPushTargetDataType_securityGroups", newRV_noinc((SV*)av));
+	av_extend(av, in->securityGroupsSize);
+	for (i = 0; i < in->securityGroupsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_String(sv, &in->securityGroups[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_PubSubKeyPushTargetDataType(UA_PubSubKeyPushTargetDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_PubSubKeyPushTargetDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "PubSubKeyPushTargetDataType_applicationUri", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->applicationUri, *svp);
+
+	svp = hv_fetchs(hv, "PubSubKeyPushTargetDataType_pushTargetFolder", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for PubSubKeyPushTargetDataType_pushTargetFolder");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->pushTargetFolder = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_STRING]);
+		if (out->pushTargetFolder == NULL)
+			CROAKE("UA_Array_new");
+		out->pushTargetFolderSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_String(&out->pushTargetFolder[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "PubSubKeyPushTargetDataType_endpointUrl", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->endpointUrl, *svp);
+
+	svp = hv_fetchs(hv, "PubSubKeyPushTargetDataType_securityPolicyUri", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->securityPolicyUri, *svp);
+
+	svp = hv_fetchs(hv, "PubSubKeyPushTargetDataType_userTokenType", 0);
+	if (svp != NULL)
+		unpack_UA_UserTokenPolicy(&out->userTokenType, *svp);
+
+	svp = hv_fetchs(hv, "PubSubKeyPushTargetDataType_requestedKeyCount", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->requestedKeyCount, *svp);
+
+	svp = hv_fetchs(hv, "PubSubKeyPushTargetDataType_retryInterval", 0);
+	if (svp != NULL)
+		unpack_UA_Double(&out->retryInterval, *svp);
+
+	svp = hv_fetchs(hv, "PubSubKeyPushTargetDataType_pushTargetProperties", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for PubSubKeyPushTargetDataType_pushTargetProperties");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->pushTargetProperties = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_KEYVALUEPAIR]);
+		if (out->pushTargetProperties == NULL)
+			CROAKE("UA_Array_new");
+		out->pushTargetPropertiesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_KeyValuePair(&out->pushTargetProperties[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "PubSubKeyPushTargetDataType_securityGroups", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for PubSubKeyPushTargetDataType_securityGroups");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->securityGroups = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_STRING]);
+		if (out->securityGroups == NULL)
+			CROAKE("UA_Array_new");
+		out->securityGroupsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_String(&out->securityGroups[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
+/* JsonApplicationDescriptionMessage */
+#ifdef UA_TYPES_JSONAPPLICATIONDESCRIPTIONMESSAGE
+static void pack_UA_JsonApplicationDescriptionMessage(SV *out, const UA_JsonApplicationDescriptionMessage *in);
+static void unpack_UA_JsonApplicationDescriptionMessage(UA_JsonApplicationDescriptionMessage *out, SV *in);
+
+static void
+pack_UA_JsonApplicationDescriptionMessage(SV *out, const UA_JsonApplicationDescriptionMessage *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonApplicationDescriptionMessage_messageId", sv);
+	pack_UA_String(sv, &in->messageId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonApplicationDescriptionMessage_messageType", sv);
+	pack_UA_String(sv, &in->messageType);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonApplicationDescriptionMessage_publisherId", sv);
+	pack_UA_String(sv, &in->publisherId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonApplicationDescriptionMessage_timestamp", sv);
+	pack_UA_DateTime(sv, &in->timestamp);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonApplicationDescriptionMessage_description", sv);
+	pack_UA_ApplicationDescription(sv, &in->description);
+
+	av = newAV();
+	hv_stores(hv, "JsonApplicationDescriptionMessage_serverCapabilities", newRV_noinc((SV*)av));
+	av_extend(av, in->serverCapabilitiesSize);
+	for (i = 0; i < in->serverCapabilitiesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_String(sv, &in->serverCapabilities[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_JsonApplicationDescriptionMessage(UA_JsonApplicationDescriptionMessage *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_JsonApplicationDescriptionMessage_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "JsonApplicationDescriptionMessage_messageId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageId, *svp);
+
+	svp = hv_fetchs(hv, "JsonApplicationDescriptionMessage_messageType", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageType, *svp);
+
+	svp = hv_fetchs(hv, "JsonApplicationDescriptionMessage_publisherId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->publisherId, *svp);
+
+	svp = hv_fetchs(hv, "JsonApplicationDescriptionMessage_timestamp", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->timestamp, *svp);
+
+	svp = hv_fetchs(hv, "JsonApplicationDescriptionMessage_description", 0);
+	if (svp != NULL)
+		unpack_UA_ApplicationDescription(&out->description, *svp);
+
+	svp = hv_fetchs(hv, "JsonApplicationDescriptionMessage_serverCapabilities", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for JsonApplicationDescriptionMessage_serverCapabilities");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->serverCapabilities = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_STRING]);
+		if (out->serverCapabilities == NULL)
+			CROAKE("UA_Array_new");
+		out->serverCapabilitiesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_String(&out->serverCapabilities[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
+/* JsonServerEndpointsMessage */
+#ifdef UA_TYPES_JSONSERVERENDPOINTSMESSAGE
+static void pack_UA_JsonServerEndpointsMessage(SV *out, const UA_JsonServerEndpointsMessage *in);
+static void unpack_UA_JsonServerEndpointsMessage(UA_JsonServerEndpointsMessage *out, SV *in);
+
+static void
+pack_UA_JsonServerEndpointsMessage(SV *out, const UA_JsonServerEndpointsMessage *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonServerEndpointsMessage_messageId", sv);
+	pack_UA_String(sv, &in->messageId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonServerEndpointsMessage_messageType", sv);
+	pack_UA_String(sv, &in->messageType);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonServerEndpointsMessage_publisherId", sv);
+	pack_UA_String(sv, &in->publisherId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonServerEndpointsMessage_timestamp", sv);
+	pack_UA_DateTime(sv, &in->timestamp);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonServerEndpointsMessage_description", sv);
+	pack_UA_ApplicationDescription(sv, &in->description);
+
+	av = newAV();
+	hv_stores(hv, "JsonServerEndpointsMessage_endpoints", newRV_noinc((SV*)av));
+	av_extend(av, in->endpointsSize);
+	for (i = 0; i < in->endpointsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_EndpointDescription(sv, &in->endpoints[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_JsonServerEndpointsMessage(UA_JsonServerEndpointsMessage *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_JsonServerEndpointsMessage_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "JsonServerEndpointsMessage_messageId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageId, *svp);
+
+	svp = hv_fetchs(hv, "JsonServerEndpointsMessage_messageType", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageType, *svp);
+
+	svp = hv_fetchs(hv, "JsonServerEndpointsMessage_publisherId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->publisherId, *svp);
+
+	svp = hv_fetchs(hv, "JsonServerEndpointsMessage_timestamp", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->timestamp, *svp);
+
+	svp = hv_fetchs(hv, "JsonServerEndpointsMessage_description", 0);
+	if (svp != NULL)
+		unpack_UA_ApplicationDescription(&out->description, *svp);
+
+	svp = hv_fetchs(hv, "JsonServerEndpointsMessage_endpoints", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for JsonServerEndpointsMessage_endpoints");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->endpoints = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_ENDPOINTDESCRIPTION]);
+		if (out->endpoints == NULL)
+			CROAKE("UA_Array_new");
+		out->endpointsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_EndpointDescription(&out->endpoints[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
+/* LogRecord */
+#ifdef UA_TYPES_LOGRECORD
+static void pack_UA_LogRecord(SV *out, const UA_LogRecord *in);
+static void unpack_UA_LogRecord(UA_LogRecord *out, SV *in);
+
+static void
+pack_UA_LogRecord(SV *out, const UA_LogRecord *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "LogRecord_time", sv);
+	pack_UA_DateTime(sv, &in->time);
+
+	sv = newSV(0);
+	hv_stores(hv, "LogRecord_severity", sv);
+	pack_UA_UInt16(sv, &in->severity);
+
+	sv = newSV(0);
+	hv_stores(hv, "LogRecord_eventType", sv);
+	pack_UA_NodeId(sv, &in->eventType);
+
+	sv = newSV(0);
+	hv_stores(hv, "LogRecord_sourceNode", sv);
+	pack_UA_NodeId(sv, &in->sourceNode);
+
+	sv = newSV(0);
+	hv_stores(hv, "LogRecord_sourceName", sv);
+	pack_UA_String(sv, &in->sourceName);
+
+	sv = newSV(0);
+	hv_stores(hv, "LogRecord_message", sv);
+	pack_UA_LocalizedText(sv, &in->message);
+
+	sv = newSV(0);
+	hv_stores(hv, "LogRecord_traceContext", sv);
+	pack_UA_TraceContextDataType(sv, &in->traceContext);
+
+	av = newAV();
+	hv_stores(hv, "LogRecord_additionalData", newRV_noinc((SV*)av));
+	av_extend(av, in->additionalDataSize);
+	for (i = 0; i < in->additionalDataSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_NameValuePair(sv, &in->additionalData[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_LogRecord(UA_LogRecord *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_LogRecord_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "LogRecord_time", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->time, *svp);
+
+	svp = hv_fetchs(hv, "LogRecord_severity", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->severity, *svp);
+
+	svp = hv_fetchs(hv, "LogRecord_eventType", 0);
+	if (svp != NULL)
+		unpack_UA_NodeId(&out->eventType, *svp);
+
+	svp = hv_fetchs(hv, "LogRecord_sourceNode", 0);
+	if (svp != NULL)
+		unpack_UA_NodeId(&out->sourceNode, *svp);
+
+	svp = hv_fetchs(hv, "LogRecord_sourceName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->sourceName, *svp);
+
+	svp = hv_fetchs(hv, "LogRecord_message", 0);
+	if (svp != NULL)
+		unpack_UA_LocalizedText(&out->message, *svp);
+
+	svp = hv_fetchs(hv, "LogRecord_traceContext", 0);
+	if (svp != NULL)
+		unpack_UA_TraceContextDataType(&out->traceContext, *svp);
+
+	svp = hv_fetchs(hv, "LogRecord_additionalData", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for LogRecord_additionalData");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->additionalData = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_NAMEVALUEPAIR]);
+		if (out->additionalData == NULL)
+			CROAKE("UA_Array_new");
+		out->additionalDataSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_NameValuePair(&out->additionalData[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
+/* LogRecordsDataType */
+#ifdef UA_TYPES_LOGRECORDSDATATYPE
+static void pack_UA_LogRecordsDataType(SV *out, const UA_LogRecordsDataType *in);
+static void unpack_UA_LogRecordsDataType(UA_LogRecordsDataType *out, SV *in);
+
+static void
+pack_UA_LogRecordsDataType(SV *out, const UA_LogRecordsDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	av = newAV();
+	hv_stores(hv, "LogRecordsDataType_logRecordArray", newRV_noinc((SV*)av));
+	av_extend(av, in->logRecordArraySize);
+	for (i = 0; i < in->logRecordArraySize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_LogRecord(sv, &in->logRecordArray[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_LogRecordsDataType(UA_LogRecordsDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_LogRecordsDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "LogRecordsDataType_logRecordArray", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for LogRecordsDataType_logRecordArray");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->logRecordArray = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_LOGRECORD]);
+		if (out->logRecordArray == NULL)
+			CROAKE("UA_Array_new");
+		out->logRecordArraySize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_LogRecord(&out->logRecordArray[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
 /* EnumDefinition */
 #ifdef UA_TYPES_ENUMDEFINITION
 static void pack_UA_EnumDefinition(SV *out, const UA_EnumDefinition *in);
@@ -21439,6 +26476,178 @@ unpack_UA_ReadEventDetails(UA_ReadEventDetails *out, SV *in)
 	svp = hv_fetchs(hv, "ReadEventDetails_filter", 0);
 	if (svp != NULL)
 		unpack_UA_EventFilter(&out->filter, *svp);
+
+	return;
+}
+#endif
+
+/* ReadEventDetails2 */
+#ifdef UA_TYPES_READEVENTDETAILS2
+static void pack_UA_ReadEventDetails2(SV *out, const UA_ReadEventDetails2 *in);
+static void unpack_UA_ReadEventDetails2(UA_ReadEventDetails2 *out, SV *in);
+
+static void
+pack_UA_ReadEventDetails2(SV *out, const UA_ReadEventDetails2 *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "ReadEventDetails2_numValuesPerNode", sv);
+	pack_UA_UInt32(sv, &in->numValuesPerNode);
+
+	sv = newSV(0);
+	hv_stores(hv, "ReadEventDetails2_startTime", sv);
+	pack_UA_DateTime(sv, &in->startTime);
+
+	sv = newSV(0);
+	hv_stores(hv, "ReadEventDetails2_endTime", sv);
+	pack_UA_DateTime(sv, &in->endTime);
+
+	sv = newSV(0);
+	hv_stores(hv, "ReadEventDetails2_filter", sv);
+	pack_UA_EventFilter(sv, &in->filter);
+
+	sv = newSV(0);
+	hv_stores(hv, "ReadEventDetails2_readModified", sv);
+	pack_UA_Boolean(sv, &in->readModified);
+
+	return;
+}
+
+static void
+unpack_UA_ReadEventDetails2(UA_ReadEventDetails2 *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_ReadEventDetails2_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "ReadEventDetails2_numValuesPerNode", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->numValuesPerNode, *svp);
+
+	svp = hv_fetchs(hv, "ReadEventDetails2_startTime", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->startTime, *svp);
+
+	svp = hv_fetchs(hv, "ReadEventDetails2_endTime", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->endTime, *svp);
+
+	svp = hv_fetchs(hv, "ReadEventDetails2_filter", 0);
+	if (svp != NULL)
+		unpack_UA_EventFilter(&out->filter, *svp);
+
+	svp = hv_fetchs(hv, "ReadEventDetails2_readModified", 0);
+	if (svp != NULL)
+		unpack_UA_Boolean(&out->readModified, *svp);
+
+	return;
+}
+#endif
+
+/* ReadEventDetailsSorted */
+#ifdef UA_TYPES_READEVENTDETAILSSORTED
+static void pack_UA_ReadEventDetailsSorted(SV *out, const UA_ReadEventDetailsSorted *in);
+static void unpack_UA_ReadEventDetailsSorted(UA_ReadEventDetailsSorted *out, SV *in);
+
+static void
+pack_UA_ReadEventDetailsSorted(SV *out, const UA_ReadEventDetailsSorted *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "ReadEventDetailsSorted_numValuesPerNode", sv);
+	pack_UA_UInt32(sv, &in->numValuesPerNode);
+
+	sv = newSV(0);
+	hv_stores(hv, "ReadEventDetailsSorted_startTime", sv);
+	pack_UA_DateTime(sv, &in->startTime);
+
+	sv = newSV(0);
+	hv_stores(hv, "ReadEventDetailsSorted_endTime", sv);
+	pack_UA_DateTime(sv, &in->endTime);
+
+	sv = newSV(0);
+	hv_stores(hv, "ReadEventDetailsSorted_filter", sv);
+	pack_UA_EventFilter(sv, &in->filter);
+
+	av = newAV();
+	hv_stores(hv, "ReadEventDetailsSorted_sortClause", newRV_noinc((SV*)av));
+	av_extend(av, in->sortClauseSize);
+	for (i = 0; i < in->sortClauseSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_SortRuleElement(sv, &in->sortClause[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_ReadEventDetailsSorted(UA_ReadEventDetailsSorted *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_ReadEventDetailsSorted_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "ReadEventDetailsSorted_numValuesPerNode", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->numValuesPerNode, *svp);
+
+	svp = hv_fetchs(hv, "ReadEventDetailsSorted_startTime", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->startTime, *svp);
+
+	svp = hv_fetchs(hv, "ReadEventDetailsSorted_endTime", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->endTime, *svp);
+
+	svp = hv_fetchs(hv, "ReadEventDetailsSorted_filter", 0);
+	if (svp != NULL)
+		unpack_UA_EventFilter(&out->filter, *svp);
+
+	svp = hv_fetchs(hv, "ReadEventDetailsSorted_sortClause", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ReadEventDetailsSorted_sortClause");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->sortClause = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_SORTRULEELEMENT]);
+		if (out->sortClause == NULL)
+			CROAKE("UA_Array_new");
+		out->sortClauseSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_SortRuleElement(&out->sortClause[i], *svp);
+		}
+	}
 
 	return;
 }
@@ -21749,6 +26958,97 @@ unpack_UA_HistoryEvent(UA_HistoryEvent *out, SV *in)
 			svp = av_fetch(av, i, 0);
 			if (svp != NULL)
 				unpack_UA_HistoryEventFieldList(&out->events[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
+/* HistoryModifiedEvent */
+#ifdef UA_TYPES_HISTORYMODIFIEDEVENT
+static void pack_UA_HistoryModifiedEvent(SV *out, const UA_HistoryModifiedEvent *in);
+static void unpack_UA_HistoryModifiedEvent(UA_HistoryModifiedEvent *out, SV *in);
+
+static void
+pack_UA_HistoryModifiedEvent(SV *out, const UA_HistoryModifiedEvent *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	av = newAV();
+	hv_stores(hv, "HistoryModifiedEvent_events", newRV_noinc((SV*)av));
+	av_extend(av, in->eventsSize);
+	for (i = 0; i < in->eventsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_HistoryEventFieldList(sv, &in->events[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "HistoryModifiedEvent_modificationInfos", newRV_noinc((SV*)av));
+	av_extend(av, in->modificationInfosSize);
+	for (i = 0; i < in->modificationInfosSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_ModificationInfo(sv, &in->modificationInfos[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_HistoryModifiedEvent(UA_HistoryModifiedEvent *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_HistoryModifiedEvent_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "HistoryModifiedEvent_events", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for HistoryModifiedEvent_events");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->events = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_HISTORYEVENTFIELDLIST]);
+		if (out->events == NULL)
+			CROAKE("UA_Array_new");
+		out->eventsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_HistoryEventFieldList(&out->events[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "HistoryModifiedEvent_modificationInfos", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for HistoryModifiedEvent_modificationInfos");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->modificationInfos = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_MODIFICATIONINFO]);
+		if (out->modificationInfos == NULL)
+			CROAKE("UA_Array_new");
+		out->modificationInfosSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_ModificationInfo(&out->modificationInfos[i], *svp);
 		}
 	}
 
@@ -22402,6 +27702,243 @@ unpack_UA_SessionDiagnosticsDataType(UA_SessionDiagnosticsDataType *out, SV *in)
 }
 #endif
 
+/* ApplicationConfigurationDataType */
+#ifdef UA_TYPES_APPLICATIONCONFIGURATIONDATATYPE
+static void pack_UA_ApplicationConfigurationDataType(SV *out, const UA_ApplicationConfigurationDataType *in);
+static void unpack_UA_ApplicationConfigurationDataType(UA_ApplicationConfigurationDataType *out, SV *in);
+
+static void
+pack_UA_ApplicationConfigurationDataType(SV *out, const UA_ApplicationConfigurationDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "ApplicationConfigurationDataType_configurationVersion", sv);
+	pack_UA_UInt32(sv, &in->configurationVersion);
+
+	av = newAV();
+	hv_stores(hv, "ApplicationConfigurationDataType_configurationProperties", newRV_noinc((SV*)av));
+	av_extend(av, in->configurationPropertiesSize);
+	for (i = 0; i < in->configurationPropertiesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_KeyValuePair(sv, &in->configurationProperties[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "ApplicationConfigurationDataType_applicationIdentity", sv);
+	pack_UA_ApplicationIdentityDataType(sv, &in->applicationIdentity);
+
+	av = newAV();
+	hv_stores(hv, "ApplicationConfigurationDataType_certificateGroups", newRV_noinc((SV*)av));
+	av_extend(av, in->certificateGroupsSize);
+	for (i = 0; i < in->certificateGroupsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_CertificateGroupDataType(sv, &in->certificateGroups[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "ApplicationConfigurationDataType_serverEndpoints", newRV_noinc((SV*)av));
+	av_extend(av, in->serverEndpointsSize);
+	for (i = 0; i < in->serverEndpointsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_ServerEndpointDataType(sv, &in->serverEndpoints[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "ApplicationConfigurationDataType_clientEndpoints", newRV_noinc((SV*)av));
+	av_extend(av, in->clientEndpointsSize);
+	for (i = 0; i < in->clientEndpointsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_EndpointDataType(sv, &in->clientEndpoints[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "ApplicationConfigurationDataType_securitySettings", newRV_noinc((SV*)av));
+	av_extend(av, in->securitySettingsSize);
+	for (i = 0; i < in->securitySettingsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_SecuritySettingsDataType(sv, &in->securitySettings[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "ApplicationConfigurationDataType_userTokenSettings", newRV_noinc((SV*)av));
+	av_extend(av, in->userTokenSettingsSize);
+	for (i = 0; i < in->userTokenSettingsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_UserTokenSettingsDataType(sv, &in->userTokenSettings[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "ApplicationConfigurationDataType_authorizationServices", newRV_noinc((SV*)av));
+	av_extend(av, in->authorizationServicesSize);
+	for (i = 0; i < in->authorizationServicesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_AuthorizationServiceConfigurationDataType(sv, &in->authorizationServices[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_ApplicationConfigurationDataType(UA_ApplicationConfigurationDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_ApplicationConfigurationDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "ApplicationConfigurationDataType_configurationVersion", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->configurationVersion, *svp);
+
+	svp = hv_fetchs(hv, "ApplicationConfigurationDataType_configurationProperties", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ApplicationConfigurationDataType_configurationProperties");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->configurationProperties = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_KEYVALUEPAIR]);
+		if (out->configurationProperties == NULL)
+			CROAKE("UA_Array_new");
+		out->configurationPropertiesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_KeyValuePair(&out->configurationProperties[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "ApplicationConfigurationDataType_applicationIdentity", 0);
+	if (svp != NULL)
+		unpack_UA_ApplicationIdentityDataType(&out->applicationIdentity, *svp);
+
+	svp = hv_fetchs(hv, "ApplicationConfigurationDataType_certificateGroups", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ApplicationConfigurationDataType_certificateGroups");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->certificateGroups = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_CERTIFICATEGROUPDATATYPE]);
+		if (out->certificateGroups == NULL)
+			CROAKE("UA_Array_new");
+		out->certificateGroupsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_CertificateGroupDataType(&out->certificateGroups[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "ApplicationConfigurationDataType_serverEndpoints", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ApplicationConfigurationDataType_serverEndpoints");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->serverEndpoints = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_SERVERENDPOINTDATATYPE]);
+		if (out->serverEndpoints == NULL)
+			CROAKE("UA_Array_new");
+		out->serverEndpointsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_ServerEndpointDataType(&out->serverEndpoints[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "ApplicationConfigurationDataType_clientEndpoints", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ApplicationConfigurationDataType_clientEndpoints");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->clientEndpoints = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_ENDPOINTDATATYPE]);
+		if (out->clientEndpoints == NULL)
+			CROAKE("UA_Array_new");
+		out->clientEndpointsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_EndpointDataType(&out->clientEndpoints[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "ApplicationConfigurationDataType_securitySettings", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ApplicationConfigurationDataType_securitySettings");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->securitySettings = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_SECURITYSETTINGSDATATYPE]);
+		if (out->securitySettings == NULL)
+			CROAKE("UA_Array_new");
+		out->securitySettingsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_SecuritySettingsDataType(&out->securitySettings[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "ApplicationConfigurationDataType_userTokenSettings", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ApplicationConfigurationDataType_userTokenSettings");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->userTokenSettings = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_USERTOKENSETTINGSDATATYPE]);
+		if (out->userTokenSettings == NULL)
+			CROAKE("UA_Array_new");
+		out->userTokenSettingsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_UserTokenSettingsDataType(&out->userTokenSettings[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "ApplicationConfigurationDataType_authorizationServices", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for ApplicationConfigurationDataType_authorizationServices");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->authorizationServices = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_AUTHORIZATIONSERVICECONFIGURATIONDATATYPE]);
+		if (out->authorizationServices == NULL)
+			CROAKE("UA_Array_new");
+		out->authorizationServicesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_AuthorizationServiceConfigurationDataType(&out->authorizationServices[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
 /* EnumDescription */
 #ifdef UA_TYPES_ENUMDESCRIPTION
 static void pack_UA_EnumDescription(SV *out, const UA_EnumDescription *in);
@@ -22970,6 +28507,178 @@ unpack_UA_PublishedDataSetDataType(UA_PublishedDataSetDataType *out, SV *in)
 }
 #endif
 
+/* PublishedActionDataType */
+#ifdef UA_TYPES_PUBLISHEDACTIONDATATYPE
+static void pack_UA_PublishedActionDataType(SV *out, const UA_PublishedActionDataType *in);
+static void unpack_UA_PublishedActionDataType(UA_PublishedActionDataType *out, SV *in);
+
+static void
+pack_UA_PublishedActionDataType(SV *out, const UA_PublishedActionDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "PublishedActionDataType_requestDataSetMetaData", sv);
+	pack_UA_DataSetMetaDataType(sv, &in->requestDataSetMetaData);
+
+	av = newAV();
+	hv_stores(hv, "PublishedActionDataType_actionTargets", newRV_noinc((SV*)av));
+	av_extend(av, in->actionTargetsSize);
+	for (i = 0; i < in->actionTargetsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_ActionTargetDataType(sv, &in->actionTargets[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_PublishedActionDataType(UA_PublishedActionDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_PublishedActionDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "PublishedActionDataType_requestDataSetMetaData", 0);
+	if (svp != NULL)
+		unpack_UA_DataSetMetaDataType(&out->requestDataSetMetaData, *svp);
+
+	svp = hv_fetchs(hv, "PublishedActionDataType_actionTargets", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for PublishedActionDataType_actionTargets");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->actionTargets = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_ACTIONTARGETDATATYPE]);
+		if (out->actionTargets == NULL)
+			CROAKE("UA_Array_new");
+		out->actionTargetsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_ActionTargetDataType(&out->actionTargets[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
+/* PublishedActionMethodDataType */
+#ifdef UA_TYPES_PUBLISHEDACTIONMETHODDATATYPE
+static void pack_UA_PublishedActionMethodDataType(SV *out, const UA_PublishedActionMethodDataType *in);
+static void unpack_UA_PublishedActionMethodDataType(UA_PublishedActionMethodDataType *out, SV *in);
+
+static void
+pack_UA_PublishedActionMethodDataType(SV *out, const UA_PublishedActionMethodDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "PublishedActionMethodDataType_requestDataSetMetaData", sv);
+	pack_UA_DataSetMetaDataType(sv, &in->requestDataSetMetaData);
+
+	av = newAV();
+	hv_stores(hv, "PublishedActionMethodDataType_actionTargets", newRV_noinc((SV*)av));
+	av_extend(av, in->actionTargetsSize);
+	for (i = 0; i < in->actionTargetsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_ActionTargetDataType(sv, &in->actionTargets[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "PublishedActionMethodDataType_actionMethods", newRV_noinc((SV*)av));
+	av_extend(av, in->actionMethodsSize);
+	for (i = 0; i < in->actionMethodsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_ActionMethodDataType(sv, &in->actionMethods[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_PublishedActionMethodDataType(UA_PublishedActionMethodDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_PublishedActionMethodDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "PublishedActionMethodDataType_requestDataSetMetaData", 0);
+	if (svp != NULL)
+		unpack_UA_DataSetMetaDataType(&out->requestDataSetMetaData, *svp);
+
+	svp = hv_fetchs(hv, "PublishedActionMethodDataType_actionTargets", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for PublishedActionMethodDataType_actionTargets");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->actionTargets = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_ACTIONTARGETDATATYPE]);
+		if (out->actionTargets == NULL)
+			CROAKE("UA_Array_new");
+		out->actionTargetsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_ActionTargetDataType(&out->actionTargets[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "PublishedActionMethodDataType_actionMethods", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for PublishedActionMethodDataType_actionMethods");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->actionMethods = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_ACTIONMETHODDATATYPE]);
+		if (out->actionMethods == NULL)
+			CROAKE("UA_Array_new");
+		out->actionMethodsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_ActionMethodDataType(&out->actionMethods[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
 /* DataSetReaderDataType */
 #ifdef UA_TYPES_DATASETREADERDATATYPE
 static void pack_UA_DataSetReaderDataType(SV *out, const UA_DataSetReaderDataType *in);
@@ -23239,6 +28948,349 @@ unpack_UA_TargetVariablesDataType(UA_TargetVariablesDataType *out, SV *in)
 			svp = av_fetch(av, i, 0);
 			if (svp != NULL)
 				unpack_UA_FieldTargetDataType(&out->targetVariables[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
+/* StandaloneSubscribedDataSetDataType */
+#ifdef UA_TYPES_STANDALONESUBSCRIBEDDATASETDATATYPE
+static void pack_UA_StandaloneSubscribedDataSetDataType(SV *out, const UA_StandaloneSubscribedDataSetDataType *in);
+static void unpack_UA_StandaloneSubscribedDataSetDataType(UA_StandaloneSubscribedDataSetDataType *out, SV *in);
+
+static void
+pack_UA_StandaloneSubscribedDataSetDataType(SV *out, const UA_StandaloneSubscribedDataSetDataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "StandaloneSubscribedDataSetDataType_name", sv);
+	pack_UA_String(sv, &in->name);
+
+	av = newAV();
+	hv_stores(hv, "StandaloneSubscribedDataSetDataType_dataSetFolder", newRV_noinc((SV*)av));
+	av_extend(av, in->dataSetFolderSize);
+	for (i = 0; i < in->dataSetFolderSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_String(sv, &in->dataSetFolder[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "StandaloneSubscribedDataSetDataType_dataSetMetaData", sv);
+	pack_UA_DataSetMetaDataType(sv, &in->dataSetMetaData);
+
+	sv = newSV(0);
+	hv_stores(hv, "StandaloneSubscribedDataSetDataType_subscribedDataSet", sv);
+	pack_UA_ExtensionObject(sv, &in->subscribedDataSet);
+
+	return;
+}
+
+static void
+unpack_UA_StandaloneSubscribedDataSetDataType(UA_StandaloneSubscribedDataSetDataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_StandaloneSubscribedDataSetDataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "StandaloneSubscribedDataSetDataType_name", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->name, *svp);
+
+	svp = hv_fetchs(hv, "StandaloneSubscribedDataSetDataType_dataSetFolder", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for StandaloneSubscribedDataSetDataType_dataSetFolder");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->dataSetFolder = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_STRING]);
+		if (out->dataSetFolder == NULL)
+			CROAKE("UA_Array_new");
+		out->dataSetFolderSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_String(&out->dataSetFolder[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "StandaloneSubscribedDataSetDataType_dataSetMetaData", 0);
+	if (svp != NULL)
+		unpack_UA_DataSetMetaDataType(&out->dataSetMetaData, *svp);
+
+	svp = hv_fetchs(hv, "StandaloneSubscribedDataSetDataType_subscribedDataSet", 0);
+	if (svp != NULL)
+		unpack_UA_ExtensionObject(&out->subscribedDataSet, *svp);
+
+	return;
+}
+#endif
+
+/* JsonDataSetMetaDataMessage */
+#ifdef UA_TYPES_JSONDATASETMETADATAMESSAGE
+static void pack_UA_JsonDataSetMetaDataMessage(SV *out, const UA_JsonDataSetMetaDataMessage *in);
+static void unpack_UA_JsonDataSetMetaDataMessage(UA_JsonDataSetMetaDataMessage *out, SV *in);
+
+static void
+pack_UA_JsonDataSetMetaDataMessage(SV *out, const UA_JsonDataSetMetaDataMessage *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMetaDataMessage_messageId", sv);
+	pack_UA_String(sv, &in->messageId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMetaDataMessage_messageType", sv);
+	pack_UA_String(sv, &in->messageType);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMetaDataMessage_publisherId", sv);
+	pack_UA_String(sv, &in->publisherId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMetaDataMessage_dataSetWriterId", sv);
+	pack_UA_UInt16(sv, &in->dataSetWriterId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMetaDataMessage_writerGroupName", sv);
+	pack_UA_String(sv, &in->writerGroupName);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMetaDataMessage_dataSetWriterName", sv);
+	pack_UA_String(sv, &in->dataSetWriterName);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMetaDataMessage_timestamp", sv);
+	pack_UA_DateTime(sv, &in->timestamp);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonDataSetMetaDataMessage_metaData", sv);
+	pack_UA_DataSetMetaDataType(sv, &in->metaData);
+
+	return;
+}
+
+static void
+unpack_UA_JsonDataSetMetaDataMessage(UA_JsonDataSetMetaDataMessage *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_JsonDataSetMetaDataMessage_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "JsonDataSetMetaDataMessage_messageId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageId, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMetaDataMessage_messageType", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageType, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMetaDataMessage_publisherId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->publisherId, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMetaDataMessage_dataSetWriterId", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->dataSetWriterId, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMetaDataMessage_writerGroupName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->writerGroupName, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMetaDataMessage_dataSetWriterName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->dataSetWriterName, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMetaDataMessage_timestamp", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->timestamp, *svp);
+
+	svp = hv_fetchs(hv, "JsonDataSetMetaDataMessage_metaData", 0);
+	if (svp != NULL)
+		unpack_UA_DataSetMetaDataType(&out->metaData, *svp);
+
+	return;
+}
+#endif
+
+/* JsonActionMetaDataMessage */
+#ifdef UA_TYPES_JSONACTIONMETADATAMESSAGE
+static void pack_UA_JsonActionMetaDataMessage(SV *out, const UA_JsonActionMetaDataMessage *in);
+static void unpack_UA_JsonActionMetaDataMessage(UA_JsonActionMetaDataMessage *out, SV *in);
+
+static void
+pack_UA_JsonActionMetaDataMessage(SV *out, const UA_JsonActionMetaDataMessage *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionMetaDataMessage_messageId", sv);
+	pack_UA_String(sv, &in->messageId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionMetaDataMessage_messageType", sv);
+	pack_UA_String(sv, &in->messageType);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionMetaDataMessage_publisherId", sv);
+	pack_UA_String(sv, &in->publisherId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionMetaDataMessage_dataSetWriterId", sv);
+	pack_UA_UInt16(sv, &in->dataSetWriterId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionMetaDataMessage_dataSetWriterName", sv);
+	pack_UA_String(sv, &in->dataSetWriterName);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionMetaDataMessage_timestamp", sv);
+	pack_UA_DateTime(sv, &in->timestamp);
+
+	av = newAV();
+	hv_stores(hv, "JsonActionMetaDataMessage_actionTargets", newRV_noinc((SV*)av));
+	av_extend(av, in->actionTargetsSize);
+	for (i = 0; i < in->actionTargetsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_ActionTargetDataType(sv, &in->actionTargets[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionMetaDataMessage_request", sv);
+	pack_UA_DataSetMetaDataType(sv, &in->request);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionMetaDataMessage_response", sv);
+	pack_UA_DataSetMetaDataType(sv, &in->response);
+
+	av = newAV();
+	hv_stores(hv, "JsonActionMetaDataMessage_actionMethods", newRV_noinc((SV*)av));
+	av_extend(av, in->actionMethodsSize);
+	for (i = 0; i < in->actionMethodsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_ActionMethodDataType(sv, &in->actionMethods[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_JsonActionMetaDataMessage(UA_JsonActionMetaDataMessage *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_JsonActionMetaDataMessage_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "JsonActionMetaDataMessage_messageId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageId, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionMetaDataMessage_messageType", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageType, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionMetaDataMessage_publisherId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->publisherId, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionMetaDataMessage_dataSetWriterId", 0);
+	if (svp != NULL)
+		unpack_UA_UInt16(&out->dataSetWriterId, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionMetaDataMessage_dataSetWriterName", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->dataSetWriterName, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionMetaDataMessage_timestamp", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->timestamp, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionMetaDataMessage_actionTargets", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for JsonActionMetaDataMessage_actionTargets");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->actionTargets = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_ACTIONTARGETDATATYPE]);
+		if (out->actionTargets == NULL)
+			CROAKE("UA_Array_new");
+		out->actionTargetsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_ActionTargetDataType(&out->actionTargets[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "JsonActionMetaDataMessage_request", 0);
+	if (svp != NULL)
+		unpack_UA_DataSetMetaDataType(&out->request, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionMetaDataMessage_response", 0);
+	if (svp != NULL)
+		unpack_UA_DataSetMetaDataType(&out->response, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionMetaDataMessage_actionMethods", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for JsonActionMetaDataMessage_actionMethods");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->actionMethods = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_ACTIONMETHODDATATYPE]);
+		if (out->actionMethods == NULL)
+			CROAKE("UA_Array_new");
+		out->actionMethodsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_ActionMethodDataType(&out->actionMethods[i], *svp);
 		}
 	}
 
@@ -23821,6 +29873,419 @@ unpack_UA_PubSubConfigurationDataType(UA_PubSubConfigurationDataType *out, SV *i
 	svp = hv_fetchs(hv, "PubSubConfigurationDataType_enabled", 0);
 	if (svp != NULL)
 		unpack_UA_Boolean(&out->enabled, *svp);
+
+	return;
+}
+#endif
+
+/* PubSubConfiguration2DataType */
+#ifdef UA_TYPES_PUBSUBCONFIGURATION2DATATYPE
+static void pack_UA_PubSubConfiguration2DataType(SV *out, const UA_PubSubConfiguration2DataType *in);
+static void unpack_UA_PubSubConfiguration2DataType(UA_PubSubConfiguration2DataType *out, SV *in);
+
+static void
+pack_UA_PubSubConfiguration2DataType(SV *out, const UA_PubSubConfiguration2DataType *in)
+{
+	dTHX;
+	SV *sv;
+	AV *av;
+	size_t i;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	av = newAV();
+	hv_stores(hv, "PubSubConfiguration2DataType_publishedDataSets", newRV_noinc((SV*)av));
+	av_extend(av, in->publishedDataSetsSize);
+	for (i = 0; i < in->publishedDataSetsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_PublishedDataSetDataType(sv, &in->publishedDataSets[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "PubSubConfiguration2DataType_connections", newRV_noinc((SV*)av));
+	av_extend(av, in->connectionsSize);
+	for (i = 0; i < in->connectionsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_PubSubConnectionDataType(sv, &in->connections[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "PubSubConfiguration2DataType_enabled", sv);
+	pack_UA_Boolean(sv, &in->enabled);
+
+	av = newAV();
+	hv_stores(hv, "PubSubConfiguration2DataType_subscribedDataSets", newRV_noinc((SV*)av));
+	av_extend(av, in->subscribedDataSetsSize);
+	for (i = 0; i < in->subscribedDataSetsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_StandaloneSubscribedDataSetDataType(sv, &in->subscribedDataSets[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "PubSubConfiguration2DataType_dataSetClasses", newRV_noinc((SV*)av));
+	av_extend(av, in->dataSetClassesSize);
+	for (i = 0; i < in->dataSetClassesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_DataSetMetaDataType(sv, &in->dataSetClasses[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "PubSubConfiguration2DataType_defaultSecurityKeyServices", newRV_noinc((SV*)av));
+	av_extend(av, in->defaultSecurityKeyServicesSize);
+	for (i = 0; i < in->defaultSecurityKeyServicesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_EndpointDescription(sv, &in->defaultSecurityKeyServices[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "PubSubConfiguration2DataType_securityGroups", newRV_noinc((SV*)av));
+	av_extend(av, in->securityGroupsSize);
+	for (i = 0; i < in->securityGroupsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_SecurityGroupDataType(sv, &in->securityGroups[i]);
+	}
+
+	av = newAV();
+	hv_stores(hv, "PubSubConfiguration2DataType_pubSubKeyPushTargets", newRV_noinc((SV*)av));
+	av_extend(av, in->pubSubKeyPushTargetsSize);
+	for (i = 0; i < in->pubSubKeyPushTargetsSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_PubSubKeyPushTargetDataType(sv, &in->pubSubKeyPushTargets[i]);
+	}
+
+	sv = newSV(0);
+	hv_stores(hv, "PubSubConfiguration2DataType_configurationVersion", sv);
+	pack_UA_UInt32(sv, &in->configurationVersion);
+
+	av = newAV();
+	hv_stores(hv, "PubSubConfiguration2DataType_configurationProperties", newRV_noinc((SV*)av));
+	av_extend(av, in->configurationPropertiesSize);
+	for (i = 0; i < in->configurationPropertiesSize; i++) {
+		sv = newSV(0);
+		av_push(av, sv);
+		pack_UA_KeyValuePair(sv, &in->configurationProperties[i]);
+	}
+
+	return;
+}
+
+static void
+unpack_UA_PubSubConfiguration2DataType(UA_PubSubConfiguration2DataType *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	AV *av;
+	ssize_t i, top;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_PubSubConfiguration2DataType_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "PubSubConfiguration2DataType_publishedDataSets", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for PubSubConfiguration2DataType_publishedDataSets");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->publishedDataSets = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_PUBLISHEDDATASETDATATYPE]);
+		if (out->publishedDataSets == NULL)
+			CROAKE("UA_Array_new");
+		out->publishedDataSetsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_PublishedDataSetDataType(&out->publishedDataSets[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "PubSubConfiguration2DataType_connections", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for PubSubConfiguration2DataType_connections");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->connections = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_PUBSUBCONNECTIONDATATYPE]);
+		if (out->connections == NULL)
+			CROAKE("UA_Array_new");
+		out->connectionsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_PubSubConnectionDataType(&out->connections[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "PubSubConfiguration2DataType_enabled", 0);
+	if (svp != NULL)
+		unpack_UA_Boolean(&out->enabled, *svp);
+
+	svp = hv_fetchs(hv, "PubSubConfiguration2DataType_subscribedDataSets", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for PubSubConfiguration2DataType_subscribedDataSets");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->subscribedDataSets = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_STANDALONESUBSCRIBEDDATASETDATATYPE]);
+		if (out->subscribedDataSets == NULL)
+			CROAKE("UA_Array_new");
+		out->subscribedDataSetsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_StandaloneSubscribedDataSetDataType(&out->subscribedDataSets[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "PubSubConfiguration2DataType_dataSetClasses", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for PubSubConfiguration2DataType_dataSetClasses");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->dataSetClasses = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_DATASETMETADATATYPE]);
+		if (out->dataSetClasses == NULL)
+			CROAKE("UA_Array_new");
+		out->dataSetClassesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_DataSetMetaDataType(&out->dataSetClasses[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "PubSubConfiguration2DataType_defaultSecurityKeyServices", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for PubSubConfiguration2DataType_defaultSecurityKeyServices");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->defaultSecurityKeyServices = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_ENDPOINTDESCRIPTION]);
+		if (out->defaultSecurityKeyServices == NULL)
+			CROAKE("UA_Array_new");
+		out->defaultSecurityKeyServicesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_EndpointDescription(&out->defaultSecurityKeyServices[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "PubSubConfiguration2DataType_securityGroups", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for PubSubConfiguration2DataType_securityGroups");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->securityGroups = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_SECURITYGROUPDATATYPE]);
+		if (out->securityGroups == NULL)
+			CROAKE("UA_Array_new");
+		out->securityGroupsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_SecurityGroupDataType(&out->securityGroups[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "PubSubConfiguration2DataType_pubSubKeyPushTargets", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for PubSubConfiguration2DataType_pubSubKeyPushTargets");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->pubSubKeyPushTargets = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_PUBSUBKEYPUSHTARGETDATATYPE]);
+		if (out->pubSubKeyPushTargets == NULL)
+			CROAKE("UA_Array_new");
+		out->pubSubKeyPushTargetsSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_PubSubKeyPushTargetDataType(&out->pubSubKeyPushTargets[i], *svp);
+		}
+	}
+
+	svp = hv_fetchs(hv, "PubSubConfiguration2DataType_configurationVersion", 0);
+	if (svp != NULL)
+		unpack_UA_UInt32(&out->configurationVersion, *svp);
+
+	svp = hv_fetchs(hv, "PubSubConfiguration2DataType_configurationProperties", 0);
+	if (svp != NULL) {
+		if (!SvROK(*svp) || SvTYPE(SvRV(*svp)) != SVt_PVAV)
+			CROAK("No ARRAY reference for PubSubConfiguration2DataType_configurationProperties");
+		av = (AV*)SvRV(*svp);
+		top = av_top_index(av);
+		out->configurationProperties = UA_Array_new(top + 1, &UA_TYPES[UA_TYPES_KEYVALUEPAIR]);
+		if (out->configurationProperties == NULL)
+			CROAKE("UA_Array_new");
+		out->configurationPropertiesSize = top + 1;
+		for (i = 0; i <= top; i++) {
+			svp = av_fetch(av, i, 0);
+			if (svp != NULL)
+				unpack_UA_KeyValuePair(&out->configurationProperties[i], *svp);
+		}
+	}
+
+	return;
+}
+#endif
+
+/* JsonPubSubConnectionMessage */
+#ifdef UA_TYPES_JSONPUBSUBCONNECTIONMESSAGE
+static void pack_UA_JsonPubSubConnectionMessage(SV *out, const UA_JsonPubSubConnectionMessage *in);
+static void unpack_UA_JsonPubSubConnectionMessage(UA_JsonPubSubConnectionMessage *out, SV *in);
+
+static void
+pack_UA_JsonPubSubConnectionMessage(SV *out, const UA_JsonPubSubConnectionMessage *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonPubSubConnectionMessage_messageId", sv);
+	pack_UA_String(sv, &in->messageId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonPubSubConnectionMessage_messageType", sv);
+	pack_UA_String(sv, &in->messageType);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonPubSubConnectionMessage_publisherId", sv);
+	pack_UA_String(sv, &in->publisherId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonPubSubConnectionMessage_timestamp", sv);
+	pack_UA_DateTime(sv, &in->timestamp);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonPubSubConnectionMessage_connection", sv);
+	pack_UA_PubSubConnectionDataType(sv, &in->connection);
+
+	return;
+}
+
+static void
+unpack_UA_JsonPubSubConnectionMessage(UA_JsonPubSubConnectionMessage *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_JsonPubSubConnectionMessage_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "JsonPubSubConnectionMessage_messageId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageId, *svp);
+
+	svp = hv_fetchs(hv, "JsonPubSubConnectionMessage_messageType", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageType, *svp);
+
+	svp = hv_fetchs(hv, "JsonPubSubConnectionMessage_publisherId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->publisherId, *svp);
+
+	svp = hv_fetchs(hv, "JsonPubSubConnectionMessage_timestamp", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->timestamp, *svp);
+
+	svp = hv_fetchs(hv, "JsonPubSubConnectionMessage_connection", 0);
+	if (svp != NULL)
+		unpack_UA_PubSubConnectionDataType(&out->connection, *svp);
+
+	return;
+}
+#endif
+
+/* JsonActionResponderMessage */
+#ifdef UA_TYPES_JSONACTIONRESPONDERMESSAGE
+static void pack_UA_JsonActionResponderMessage(SV *out, const UA_JsonActionResponderMessage *in);
+static void unpack_UA_JsonActionResponderMessage(UA_JsonActionResponderMessage *out, SV *in);
+
+static void
+pack_UA_JsonActionResponderMessage(SV *out, const UA_JsonActionResponderMessage *in)
+{
+	dTHX;
+	SV *sv;
+	HV *hv;
+
+	hv = newHV();
+	sv_setsv(out, sv_2mortal(newRV_noinc((SV*)hv)));
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponderMessage_messageId", sv);
+	pack_UA_String(sv, &in->messageId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponderMessage_messageType", sv);
+	pack_UA_String(sv, &in->messageType);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponderMessage_publisherId", sv);
+	pack_UA_String(sv, &in->publisherId);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponderMessage_timestamp", sv);
+	pack_UA_DateTime(sv, &in->timestamp);
+
+	sv = newSV(0);
+	hv_stores(hv, "JsonActionResponderMessage_connection", sv);
+	pack_UA_PubSubConnectionDataType(sv, &in->connection);
+
+	return;
+}
+
+static void
+unpack_UA_JsonActionResponderMessage(UA_JsonActionResponderMessage *out, SV *in)
+{
+	dTHX;
+	SV **svp;
+	HV *hv;
+
+	SvGETMAGIC(in);
+	if (!SvROK(in) || SvTYPE(SvRV(in)) != SVt_PVHV)
+		CROAK("Not a HASH reference");
+	UA_JsonActionResponderMessage_init(out);
+	hv = (HV*)SvRV(in);
+
+	svp = hv_fetchs(hv, "JsonActionResponderMessage_messageId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageId, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionResponderMessage_messageType", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->messageType, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionResponderMessage_publisherId", 0);
+	if (svp != NULL)
+		unpack_UA_String(&out->publisherId, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionResponderMessage_timestamp", 0);
+	if (svp != NULL)
+		unpack_UA_DateTime(&out->timestamp, *svp);
+
+	svp = hv_fetchs(hv, "JsonActionResponderMessage_connection", 0);
+	if (svp != NULL)
+		unpack_UA_PubSubConnectionDataType(&out->connection, *svp);
 
 	return;
 }

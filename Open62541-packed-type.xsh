@@ -81,6 +81,87 @@ table_unpack_UA_AccessRestrictionType(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_ACTIONMETHODDATATYPE
+static void XS_pack_UA_ActionMethodDataType(SV *out, UA_ActionMethodDataType in) __attribute__((unused));
+static UA_ActionMethodDataType XS_unpack_UA_ActionMethodDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ActionMethodDataType(SV *out, UA_ActionMethodDataType in)
+{
+	pack_UA_ActionMethodDataType(out, &in);
+}
+static UA_ActionMethodDataType
+XS_unpack_UA_ActionMethodDataType(SV *in)
+{
+	UA_ActionMethodDataType out;
+	unpack_UA_ActionMethodDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ActionMethodDataType(SV *out, const void *in)
+{
+	pack_UA_ActionMethodDataType(out, in);
+}
+static void
+table_unpack_UA_ActionMethodDataType(void *out, SV *in)
+{
+	unpack_UA_ActionMethodDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_ACTIONSTATE
+static void XS_pack_UA_ActionState(SV *out, UA_ActionState in) __attribute__((unused));
+static UA_ActionState XS_unpack_UA_ActionState(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ActionState(SV *out, UA_ActionState in)
+{
+	pack_UA_ActionState(out, &in);
+}
+static UA_ActionState
+XS_unpack_UA_ActionState(SV *in)
+{
+	UA_ActionState out;
+	unpack_UA_ActionState(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ActionState(SV *out, const void *in)
+{
+	pack_UA_ActionState(out, in);
+}
+static void
+table_unpack_UA_ActionState(void *out, SV *in)
+{
+	unpack_UA_ActionState(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_ACTIONTARGETDATATYPE
+static void XS_pack_UA_ActionTargetDataType(SV *out, UA_ActionTargetDataType in) __attribute__((unused));
+static UA_ActionTargetDataType XS_unpack_UA_ActionTargetDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ActionTargetDataType(SV *out, UA_ActionTargetDataType in)
+{
+	pack_UA_ActionTargetDataType(out, &in);
+}
+static UA_ActionTargetDataType
+XS_unpack_UA_ActionTargetDataType(SV *in)
+{
+	UA_ActionTargetDataType out;
+	unpack_UA_ActionTargetDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ActionTargetDataType(SV *out, const void *in)
+{
+	pack_UA_ActionTargetDataType(out, in);
+}
+static void
+table_unpack_UA_ActionTargetDataType(void *out, SV *in)
+{
+	unpack_UA_ActionTargetDataType(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_ACTIVATESESSIONREQUEST
 static void XS_pack_UA_ActivateSessionRequest(SV *out, UA_ActivateSessionRequest in) __attribute__((unused));
 static UA_ActivateSessionRequest XS_unpack_UA_ActivateSessionRequest(SV *in) __attribute__((unused));
@@ -432,6 +513,33 @@ table_unpack_UA_AggregateFilterResult(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_ALARMMASK
+static void XS_pack_UA_AlarmMask(SV *out, UA_AlarmMask in) __attribute__((unused));
+static UA_AlarmMask XS_unpack_UA_AlarmMask(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_AlarmMask(SV *out, UA_AlarmMask in)
+{
+	pack_UA_AlarmMask(out, &in);
+}
+static UA_AlarmMask
+XS_unpack_UA_AlarmMask(SV *in)
+{
+	UA_AlarmMask out;
+	unpack_UA_AlarmMask(&out, in);
+	return out;
+}
+static void
+table_pack_UA_AlarmMask(SV *out, const void *in)
+{
+	pack_UA_AlarmMask(out, in);
+}
+static void
+table_unpack_UA_AlarmMask(void *out, SV *in)
+{
+	unpack_UA_AlarmMask(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_ALIASNAMEDATATYPE
 static void XS_pack_UA_AliasNameDataType(SV *out, UA_AliasNameDataType in) __attribute__((unused));
 static UA_AliasNameDataType XS_unpack_UA_AliasNameDataType(SV *in) __attribute__((unused));
@@ -486,6 +594,33 @@ table_unpack_UA_Annotation(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_ANNOTATIONDATATYPE
+static void XS_pack_UA_AnnotationDataType(SV *out, UA_AnnotationDataType in) __attribute__((unused));
+static UA_AnnotationDataType XS_unpack_UA_AnnotationDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_AnnotationDataType(SV *out, UA_AnnotationDataType in)
+{
+	pack_UA_AnnotationDataType(out, &in);
+}
+static UA_AnnotationDataType
+XS_unpack_UA_AnnotationDataType(SV *in)
+{
+	UA_AnnotationDataType out;
+	unpack_UA_AnnotationDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_AnnotationDataType(SV *out, const void *in)
+{
+	pack_UA_AnnotationDataType(out, in);
+}
+static void
+table_unpack_UA_AnnotationDataType(void *out, SV *in)
+{
+	unpack_UA_AnnotationDataType(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_ANONYMOUSIDENTITYTOKEN
 static void XS_pack_UA_AnonymousIdentityToken(SV *out, UA_AnonymousIdentityToken in) __attribute__((unused));
 static UA_AnonymousIdentityToken XS_unpack_UA_AnonymousIdentityToken(SV *in) __attribute__((unused));
@@ -513,6 +648,33 @@ table_unpack_UA_AnonymousIdentityToken(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_APPLICATIONCONFIGURATIONDATATYPE
+static void XS_pack_UA_ApplicationConfigurationDataType(SV *out, UA_ApplicationConfigurationDataType in) __attribute__((unused));
+static UA_ApplicationConfigurationDataType XS_unpack_UA_ApplicationConfigurationDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ApplicationConfigurationDataType(SV *out, UA_ApplicationConfigurationDataType in)
+{
+	pack_UA_ApplicationConfigurationDataType(out, &in);
+}
+static UA_ApplicationConfigurationDataType
+XS_unpack_UA_ApplicationConfigurationDataType(SV *in)
+{
+	UA_ApplicationConfigurationDataType out;
+	unpack_UA_ApplicationConfigurationDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ApplicationConfigurationDataType(SV *out, const void *in)
+{
+	pack_UA_ApplicationConfigurationDataType(out, in);
+}
+static void
+table_unpack_UA_ApplicationConfigurationDataType(void *out, SV *in)
+{
+	unpack_UA_ApplicationConfigurationDataType(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_APPLICATIONDESCRIPTION
 static void XS_pack_UA_ApplicationDescription(SV *out, UA_ApplicationDescription in) __attribute__((unused));
 static UA_ApplicationDescription XS_unpack_UA_ApplicationDescription(SV *in) __attribute__((unused));
@@ -537,6 +699,33 @@ static void
 table_unpack_UA_ApplicationDescription(void *out, SV *in)
 {
 	unpack_UA_ApplicationDescription(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_APPLICATIONIDENTITYDATATYPE
+static void XS_pack_UA_ApplicationIdentityDataType(SV *out, UA_ApplicationIdentityDataType in) __attribute__((unused));
+static UA_ApplicationIdentityDataType XS_unpack_UA_ApplicationIdentityDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ApplicationIdentityDataType(SV *out, UA_ApplicationIdentityDataType in)
+{
+	pack_UA_ApplicationIdentityDataType(out, &in);
+}
+static UA_ApplicationIdentityDataType
+XS_unpack_UA_ApplicationIdentityDataType(SV *in)
+{
+	UA_ApplicationIdentityDataType out;
+	unpack_UA_ApplicationIdentityDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ApplicationIdentityDataType(SV *out, const void *in)
+{
+	pack_UA_ApplicationIdentityDataType(out, in);
+}
+static void
+table_unpack_UA_ApplicationIdentityDataType(void *out, SV *in)
+{
+	unpack_UA_ApplicationIdentityDataType(out, in);
 }
 #endif
 
@@ -702,6 +891,33 @@ table_unpack_UA_AudioDataType(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_AUTHORIZATIONSERVICECONFIGURATIONDATATYPE
+static void XS_pack_UA_AuthorizationServiceConfigurationDataType(SV *out, UA_AuthorizationServiceConfigurationDataType in) __attribute__((unused));
+static UA_AuthorizationServiceConfigurationDataType XS_unpack_UA_AuthorizationServiceConfigurationDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_AuthorizationServiceConfigurationDataType(SV *out, UA_AuthorizationServiceConfigurationDataType in)
+{
+	pack_UA_AuthorizationServiceConfigurationDataType(out, &in);
+}
+static UA_AuthorizationServiceConfigurationDataType
+XS_unpack_UA_AuthorizationServiceConfigurationDataType(SV *in)
+{
+	UA_AuthorizationServiceConfigurationDataType out;
+	unpack_UA_AuthorizationServiceConfigurationDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_AuthorizationServiceConfigurationDataType(SV *out, const void *in)
+{
+	pack_UA_AuthorizationServiceConfigurationDataType(out, in);
+}
+static void
+table_unpack_UA_AuthorizationServiceConfigurationDataType(void *out, SV *in)
+{
+	unpack_UA_AuthorizationServiceConfigurationDataType(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_AXISINFORMATION
 static void XS_pack_UA_AxisInformation(SV *out, UA_AxisInformation in) __attribute__((unused));
 static UA_AxisInformation XS_unpack_UA_AxisInformation(SV *in) __attribute__((unused));
@@ -753,6 +969,87 @@ static void
 table_unpack_UA_AxisScaleEnumeration(void *out, SV *in)
 {
 	unpack_UA_AxisScaleEnumeration(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_BASECONFIGURATIONDATATYPE
+static void XS_pack_UA_BaseConfigurationDataType(SV *out, UA_BaseConfigurationDataType in) __attribute__((unused));
+static UA_BaseConfigurationDataType XS_unpack_UA_BaseConfigurationDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_BaseConfigurationDataType(SV *out, UA_BaseConfigurationDataType in)
+{
+	pack_UA_BaseConfigurationDataType(out, &in);
+}
+static UA_BaseConfigurationDataType
+XS_unpack_UA_BaseConfigurationDataType(SV *in)
+{
+	UA_BaseConfigurationDataType out;
+	unpack_UA_BaseConfigurationDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_BaseConfigurationDataType(SV *out, const void *in)
+{
+	pack_UA_BaseConfigurationDataType(out, in);
+}
+static void
+table_unpack_UA_BaseConfigurationDataType(void *out, SV *in)
+{
+	unpack_UA_BaseConfigurationDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_BASECONFIGURATIONRECORDDATATYPE
+static void XS_pack_UA_BaseConfigurationRecordDataType(SV *out, UA_BaseConfigurationRecordDataType in) __attribute__((unused));
+static UA_BaseConfigurationRecordDataType XS_unpack_UA_BaseConfigurationRecordDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_BaseConfigurationRecordDataType(SV *out, UA_BaseConfigurationRecordDataType in)
+{
+	pack_UA_BaseConfigurationRecordDataType(out, &in);
+}
+static UA_BaseConfigurationRecordDataType
+XS_unpack_UA_BaseConfigurationRecordDataType(SV *in)
+{
+	UA_BaseConfigurationRecordDataType out;
+	unpack_UA_BaseConfigurationRecordDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_BaseConfigurationRecordDataType(SV *out, const void *in)
+{
+	pack_UA_BaseConfigurationRecordDataType(out, in);
+}
+static void
+table_unpack_UA_BaseConfigurationRecordDataType(void *out, SV *in)
+{
+	unpack_UA_BaseConfigurationRecordDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_BITFIELDDEFINITION
+static void XS_pack_UA_BitFieldDefinition(SV *out, UA_BitFieldDefinition in) __attribute__((unused));
+static UA_BitFieldDefinition XS_unpack_UA_BitFieldDefinition(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_BitFieldDefinition(SV *out, UA_BitFieldDefinition in)
+{
+	pack_UA_BitFieldDefinition(out, &in);
+}
+static UA_BitFieldDefinition
+XS_unpack_UA_BitFieldDefinition(SV *in)
+{
+	UA_BitFieldDefinition out;
+	unpack_UA_BitFieldDefinition(&out, in);
+	return out;
+}
+static void
+table_pack_UA_BitFieldDefinition(SV *out, const void *in)
+{
+	pack_UA_BitFieldDefinition(out, in);
+}
+static void
+table_unpack_UA_BitFieldDefinition(void *out, SV *in)
+{
+	unpack_UA_BitFieldDefinition(out, in);
 }
 #endif
 
@@ -1485,6 +1782,33 @@ table_unpack_UA_CancelResponse(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_CERTIFICATEGROUPDATATYPE
+static void XS_pack_UA_CertificateGroupDataType(SV *out, UA_CertificateGroupDataType in) __attribute__((unused));
+static UA_CertificateGroupDataType XS_unpack_UA_CertificateGroupDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_CertificateGroupDataType(SV *out, UA_CertificateGroupDataType in)
+{
+	pack_UA_CertificateGroupDataType(out, &in);
+}
+static UA_CertificateGroupDataType
+XS_unpack_UA_CertificateGroupDataType(SV *in)
+{
+	UA_CertificateGroupDataType out;
+	unpack_UA_CertificateGroupDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_CertificateGroupDataType(SV *out, const void *in)
+{
+	pack_UA_CertificateGroupDataType(out, in);
+}
+static void
+table_unpack_UA_CertificateGroupDataType(void *out, SV *in)
+{
+	unpack_UA_CertificateGroupDataType(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_CHANNELSECURITYTOKEN
 static void XS_pack_UA_ChannelSecurityToken(SV *out, UA_ChannelSecurityToken in) __attribute__((unused));
 static UA_ChannelSecurityToken XS_unpack_UA_ChannelSecurityToken(SV *in) __attribute__((unused));
@@ -1509,6 +1833,33 @@ static void
 table_unpack_UA_ChannelSecurityToken(void *out, SV *in)
 {
 	unpack_UA_ChannelSecurityToken(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_CHASSISIDSUBTYPE
+static void XS_pack_UA_ChassisIdSubtype(SV *out, UA_ChassisIdSubtype in) __attribute__((unused));
+static UA_ChassisIdSubtype XS_unpack_UA_ChassisIdSubtype(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ChassisIdSubtype(SV *out, UA_ChassisIdSubtype in)
+{
+	pack_UA_ChassisIdSubtype(out, &in);
+}
+static UA_ChassisIdSubtype
+XS_unpack_UA_ChassisIdSubtype(SV *in)
+{
+	UA_ChassisIdSubtype out;
+	unpack_UA_ChassisIdSubtype(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ChassisIdSubtype(SV *out, const void *in)
+{
+	pack_UA_ChassisIdSubtype(out, in);
+}
+static void
+table_unpack_UA_ChassisIdSubtype(void *out, SV *in)
+{
+	unpack_UA_ChassisIdSubtype(out, in);
 }
 #endif
 
@@ -1644,6 +1995,60 @@ static void
 table_unpack_UA_ComplexNumberType(void *out, SV *in)
 {
 	unpack_UA_ComplexNumberType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_CONFIGURATIONUPDATETARGETTYPE
+static void XS_pack_UA_ConfigurationUpdateTargetType(SV *out, UA_ConfigurationUpdateTargetType in) __attribute__((unused));
+static UA_ConfigurationUpdateTargetType XS_unpack_UA_ConfigurationUpdateTargetType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ConfigurationUpdateTargetType(SV *out, UA_ConfigurationUpdateTargetType in)
+{
+	pack_UA_ConfigurationUpdateTargetType(out, &in);
+}
+static UA_ConfigurationUpdateTargetType
+XS_unpack_UA_ConfigurationUpdateTargetType(SV *in)
+{
+	UA_ConfigurationUpdateTargetType out;
+	unpack_UA_ConfigurationUpdateTargetType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ConfigurationUpdateTargetType(SV *out, const void *in)
+{
+	pack_UA_ConfigurationUpdateTargetType(out, in);
+}
+static void
+table_unpack_UA_ConfigurationUpdateTargetType(void *out, SV *in)
+{
+	unpack_UA_ConfigurationUpdateTargetType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_CONFIGURATIONUPDATETYPE
+static void XS_pack_UA_ConfigurationUpdateType(SV *out, UA_ConfigurationUpdateType in) __attribute__((unused));
+static UA_ConfigurationUpdateType XS_unpack_UA_ConfigurationUpdateType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ConfigurationUpdateType(SV *out, UA_ConfigurationUpdateType in)
+{
+	pack_UA_ConfigurationUpdateType(out, &in);
+}
+static UA_ConfigurationUpdateType
+XS_unpack_UA_ConfigurationUpdateType(SV *in)
+{
+	UA_ConfigurationUpdateType out;
+	unpack_UA_ConfigurationUpdateType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ConfigurationUpdateType(SV *out, const void *in)
+{
+	pack_UA_ConfigurationUpdateType(out, in);
+}
+static void
+table_unpack_UA_ConfigurationUpdateType(void *out, SV *in)
+{
+	unpack_UA_ConfigurationUpdateType(out, in);
 }
 #endif
 
@@ -1806,6 +2211,33 @@ static void
 table_unpack_UA_ContinuationPoint(void *out, SV *in)
 {
 	unpack_UA_ContinuationPoint(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_CONVERSIONLIMITENUM
+static void XS_pack_UA_ConversionLimitEnum(SV *out, UA_ConversionLimitEnum in) __attribute__((unused));
+static UA_ConversionLimitEnum XS_unpack_UA_ConversionLimitEnum(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ConversionLimitEnum(SV *out, UA_ConversionLimitEnum in)
+{
+	pack_UA_ConversionLimitEnum(out, &in);
+}
+static UA_ConversionLimitEnum
+XS_unpack_UA_ConversionLimitEnum(SV *in)
+{
+	UA_ConversionLimitEnum out;
+	unpack_UA_ConversionLimitEnum(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ConversionLimitEnum(SV *out, const void *in)
+{
+	pack_UA_ConversionLimitEnum(out, in);
+}
+static void
+table_unpack_UA_ConversionLimitEnum(void *out, SV *in)
+{
+	unpack_UA_ConversionLimitEnum(out, in);
 }
 #endif
 
@@ -2376,6 +2808,33 @@ table_unpack_UA_DataValue(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_DATAGRAMCONNECTIONTRANSPORT2DATATYPE
+static void XS_pack_UA_DatagramConnectionTransport2DataType(SV *out, UA_DatagramConnectionTransport2DataType in) __attribute__((unused));
+static UA_DatagramConnectionTransport2DataType XS_unpack_UA_DatagramConnectionTransport2DataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_DatagramConnectionTransport2DataType(SV *out, UA_DatagramConnectionTransport2DataType in)
+{
+	pack_UA_DatagramConnectionTransport2DataType(out, &in);
+}
+static UA_DatagramConnectionTransport2DataType
+XS_unpack_UA_DatagramConnectionTransport2DataType(SV *in)
+{
+	UA_DatagramConnectionTransport2DataType out;
+	unpack_UA_DatagramConnectionTransport2DataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_DatagramConnectionTransport2DataType(SV *out, const void *in)
+{
+	pack_UA_DatagramConnectionTransport2DataType(out, in);
+}
+static void
+table_unpack_UA_DatagramConnectionTransport2DataType(void *out, SV *in)
+{
+	unpack_UA_DatagramConnectionTransport2DataType(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_DATAGRAMCONNECTIONTRANSPORTDATATYPE
 static void XS_pack_UA_DatagramConnectionTransportDataType(SV *out, UA_DatagramConnectionTransportDataType in) __attribute__((unused));
 static UA_DatagramConnectionTransportDataType XS_unpack_UA_DatagramConnectionTransportDataType(SV *in) __attribute__((unused));
@@ -2400,6 +2859,60 @@ static void
 table_unpack_UA_DatagramConnectionTransportDataType(void *out, SV *in)
 {
 	unpack_UA_DatagramConnectionTransportDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_DATAGRAMDATASETREADERTRANSPORTDATATYPE
+static void XS_pack_UA_DatagramDataSetReaderTransportDataType(SV *out, UA_DatagramDataSetReaderTransportDataType in) __attribute__((unused));
+static UA_DatagramDataSetReaderTransportDataType XS_unpack_UA_DatagramDataSetReaderTransportDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_DatagramDataSetReaderTransportDataType(SV *out, UA_DatagramDataSetReaderTransportDataType in)
+{
+	pack_UA_DatagramDataSetReaderTransportDataType(out, &in);
+}
+static UA_DatagramDataSetReaderTransportDataType
+XS_unpack_UA_DatagramDataSetReaderTransportDataType(SV *in)
+{
+	UA_DatagramDataSetReaderTransportDataType out;
+	unpack_UA_DatagramDataSetReaderTransportDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_DatagramDataSetReaderTransportDataType(SV *out, const void *in)
+{
+	pack_UA_DatagramDataSetReaderTransportDataType(out, in);
+}
+static void
+table_unpack_UA_DatagramDataSetReaderTransportDataType(void *out, SV *in)
+{
+	unpack_UA_DatagramDataSetReaderTransportDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_DATAGRAMWRITERGROUPTRANSPORT2DATATYPE
+static void XS_pack_UA_DatagramWriterGroupTransport2DataType(SV *out, UA_DatagramWriterGroupTransport2DataType in) __attribute__((unused));
+static UA_DatagramWriterGroupTransport2DataType XS_unpack_UA_DatagramWriterGroupTransport2DataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_DatagramWriterGroupTransport2DataType(SV *out, UA_DatagramWriterGroupTransport2DataType in)
+{
+	pack_UA_DatagramWriterGroupTransport2DataType(out, &in);
+}
+static UA_DatagramWriterGroupTransport2DataType
+XS_unpack_UA_DatagramWriterGroupTransport2DataType(SV *in)
+{
+	UA_DatagramWriterGroupTransport2DataType out;
+	unpack_UA_DatagramWriterGroupTransport2DataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_DatagramWriterGroupTransport2DataType(SV *out, const void *in)
+{
+	pack_UA_DatagramWriterGroupTransport2DataType(out, in);
+}
+static void
+table_unpack_UA_DatagramWriterGroupTransport2DataType(void *out, SV *in)
+{
+	unpack_UA_DatagramWriterGroupTransport2DataType(out, in);
 }
 #endif
 
@@ -3051,6 +3564,33 @@ table_unpack_UA_DoubleComplexNumberType(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_DTLSPUBSUBCONNECTIONDATATYPE
+static void XS_pack_UA_DtlsPubSubConnectionDataType(SV *out, UA_DtlsPubSubConnectionDataType in) __attribute__((unused));
+static UA_DtlsPubSubConnectionDataType XS_unpack_UA_DtlsPubSubConnectionDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_DtlsPubSubConnectionDataType(SV *out, UA_DtlsPubSubConnectionDataType in)
+{
+	pack_UA_DtlsPubSubConnectionDataType(out, &in);
+}
+static UA_DtlsPubSubConnectionDataType
+XS_unpack_UA_DtlsPubSubConnectionDataType(SV *in)
+{
+	UA_DtlsPubSubConnectionDataType out;
+	unpack_UA_DtlsPubSubConnectionDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_DtlsPubSubConnectionDataType(SV *out, const void *in)
+{
+	pack_UA_DtlsPubSubConnectionDataType(out, in);
+}
+static void
+table_unpack_UA_DtlsPubSubConnectionDataType(void *out, SV *in)
+{
+	unpack_UA_DtlsPubSubConnectionDataType(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_DUPLEX
 static void XS_pack_UA_Duplex(SV *out, UA_Duplex in) __attribute__((unused));
 static UA_Duplex XS_unpack_UA_Duplex(SV *in) __attribute__((unused));
@@ -3213,6 +3753,33 @@ table_unpack_UA_ElementOperand(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_ENCODEDTICKET
+static void XS_pack_UA_EncodedTicket(SV *out, UA_EncodedTicket in) __attribute__((unused));
+static UA_EncodedTicket XS_unpack_UA_EncodedTicket(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_EncodedTicket(SV *out, UA_EncodedTicket in)
+{
+	pack_UA_EncodedTicket(out, &in);
+}
+static UA_EncodedTicket
+XS_unpack_UA_EncodedTicket(SV *in)
+{
+	UA_EncodedTicket out;
+	unpack_UA_EncodedTicket(&out, in);
+	return out;
+}
+static void
+table_pack_UA_EncodedTicket(SV *out, const void *in)
+{
+	pack_UA_EncodedTicket(out, in);
+}
+static void
+table_unpack_UA_EncodedTicket(void *out, SV *in)
+{
+	unpack_UA_EncodedTicket(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_ENDPOINTCONFIGURATION
 static void XS_pack_UA_EndpointConfiguration(SV *out, UA_EndpointConfiguration in) __attribute__((unused));
 static UA_EndpointConfiguration XS_unpack_UA_EndpointConfiguration(SV *in) __attribute__((unused));
@@ -3237,6 +3804,33 @@ static void
 table_unpack_UA_EndpointConfiguration(void *out, SV *in)
 {
 	unpack_UA_EndpointConfiguration(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_ENDPOINTDATATYPE
+static void XS_pack_UA_EndpointDataType(SV *out, UA_EndpointDataType in) __attribute__((unused));
+static UA_EndpointDataType XS_unpack_UA_EndpointDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_EndpointDataType(SV *out, UA_EndpointDataType in)
+{
+	pack_UA_EndpointDataType(out, &in);
+}
+static UA_EndpointDataType
+XS_unpack_UA_EndpointDataType(SV *in)
+{
+	UA_EndpointDataType out;
+	unpack_UA_EndpointDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_EndpointDataType(SV *out, const void *in)
+{
+	pack_UA_EndpointDataType(out, in);
+}
+static void
+table_unpack_UA_EndpointDataType(void *out, SV *in)
+{
+	unpack_UA_EndpointDataType(out, in);
 }
 #endif
 
@@ -4050,6 +4644,33 @@ table_unpack_UA_Guid(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_HANDLE
+static void XS_pack_UA_Handle(SV *out, UA_Handle in) __attribute__((unused));
+static UA_Handle XS_unpack_UA_Handle(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_Handle(SV *out, UA_Handle in)
+{
+	pack_UA_Handle(out, &in);
+}
+static UA_Handle
+XS_unpack_UA_Handle(SV *in)
+{
+	UA_Handle out;
+	unpack_UA_Handle(&out, in);
+	return out;
+}
+static void
+table_pack_UA_Handle(SV *out, const void *in)
+{
+	pack_UA_Handle(out, in);
+}
+static void
+table_unpack_UA_Handle(void *out, SV *in)
+{
+	unpack_UA_Handle(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_HISTORYDATA
 static void XS_pack_UA_HistoryData(SV *out, UA_HistoryData in) __attribute__((unused));
 static UA_HistoryData XS_unpack_UA_HistoryData(SV *in) __attribute__((unused));
@@ -4155,6 +4776,33 @@ static void
 table_unpack_UA_HistoryModifiedData(void *out, SV *in)
 {
 	unpack_UA_HistoryModifiedData(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_HISTORYMODIFIEDEVENT
+static void XS_pack_UA_HistoryModifiedEvent(SV *out, UA_HistoryModifiedEvent in) __attribute__((unused));
+static UA_HistoryModifiedEvent XS_unpack_UA_HistoryModifiedEvent(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_HistoryModifiedEvent(SV *out, UA_HistoryModifiedEvent in)
+{
+	pack_UA_HistoryModifiedEvent(out, &in);
+}
+static UA_HistoryModifiedEvent
+XS_unpack_UA_HistoryModifiedEvent(SV *in)
+{
+	UA_HistoryModifiedEvent out;
+	unpack_UA_HistoryModifiedEvent(&out, in);
+	return out;
+}
+static void
+table_pack_UA_HistoryModifiedEvent(SV *out, const void *in)
+{
+	pack_UA_HistoryModifiedEvent(out, in);
+}
+static void
+table_unpack_UA_HistoryModifiedEvent(void *out, SV *in)
+{
+	unpack_UA_HistoryModifiedEvent(out, in);
 }
 #endif
 
@@ -4806,6 +5454,195 @@ table_unpack_UA_IssuedIdentityToken(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_JSONACTIONMETADATAMESSAGE
+static void XS_pack_UA_JsonActionMetaDataMessage(SV *out, UA_JsonActionMetaDataMessage in) __attribute__((unused));
+static UA_JsonActionMetaDataMessage XS_unpack_UA_JsonActionMetaDataMessage(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_JsonActionMetaDataMessage(SV *out, UA_JsonActionMetaDataMessage in)
+{
+	pack_UA_JsonActionMetaDataMessage(out, &in);
+}
+static UA_JsonActionMetaDataMessage
+XS_unpack_UA_JsonActionMetaDataMessage(SV *in)
+{
+	UA_JsonActionMetaDataMessage out;
+	unpack_UA_JsonActionMetaDataMessage(&out, in);
+	return out;
+}
+static void
+table_pack_UA_JsonActionMetaDataMessage(SV *out, const void *in)
+{
+	pack_UA_JsonActionMetaDataMessage(out, in);
+}
+static void
+table_unpack_UA_JsonActionMetaDataMessage(void *out, SV *in)
+{
+	unpack_UA_JsonActionMetaDataMessage(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_JSONACTIONNETWORKMESSAGE
+static void XS_pack_UA_JsonActionNetworkMessage(SV *out, UA_JsonActionNetworkMessage in) __attribute__((unused));
+static UA_JsonActionNetworkMessage XS_unpack_UA_JsonActionNetworkMessage(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_JsonActionNetworkMessage(SV *out, UA_JsonActionNetworkMessage in)
+{
+	pack_UA_JsonActionNetworkMessage(out, &in);
+}
+static UA_JsonActionNetworkMessage
+XS_unpack_UA_JsonActionNetworkMessage(SV *in)
+{
+	UA_JsonActionNetworkMessage out;
+	unpack_UA_JsonActionNetworkMessage(&out, in);
+	return out;
+}
+static void
+table_pack_UA_JsonActionNetworkMessage(SV *out, const void *in)
+{
+	pack_UA_JsonActionNetworkMessage(out, in);
+}
+static void
+table_unpack_UA_JsonActionNetworkMessage(void *out, SV *in)
+{
+	unpack_UA_JsonActionNetworkMessage(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_JSONACTIONREQUESTMESSAGE
+static void XS_pack_UA_JsonActionRequestMessage(SV *out, UA_JsonActionRequestMessage in) __attribute__((unused));
+static UA_JsonActionRequestMessage XS_unpack_UA_JsonActionRequestMessage(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_JsonActionRequestMessage(SV *out, UA_JsonActionRequestMessage in)
+{
+	pack_UA_JsonActionRequestMessage(out, &in);
+}
+static UA_JsonActionRequestMessage
+XS_unpack_UA_JsonActionRequestMessage(SV *in)
+{
+	UA_JsonActionRequestMessage out;
+	unpack_UA_JsonActionRequestMessage(&out, in);
+	return out;
+}
+static void
+table_pack_UA_JsonActionRequestMessage(SV *out, const void *in)
+{
+	pack_UA_JsonActionRequestMessage(out, in);
+}
+static void
+table_unpack_UA_JsonActionRequestMessage(void *out, SV *in)
+{
+	unpack_UA_JsonActionRequestMessage(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_JSONACTIONRESPONDERMESSAGE
+static void XS_pack_UA_JsonActionResponderMessage(SV *out, UA_JsonActionResponderMessage in) __attribute__((unused));
+static UA_JsonActionResponderMessage XS_unpack_UA_JsonActionResponderMessage(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_JsonActionResponderMessage(SV *out, UA_JsonActionResponderMessage in)
+{
+	pack_UA_JsonActionResponderMessage(out, &in);
+}
+static UA_JsonActionResponderMessage
+XS_unpack_UA_JsonActionResponderMessage(SV *in)
+{
+	UA_JsonActionResponderMessage out;
+	unpack_UA_JsonActionResponderMessage(&out, in);
+	return out;
+}
+static void
+table_pack_UA_JsonActionResponderMessage(SV *out, const void *in)
+{
+	pack_UA_JsonActionResponderMessage(out, in);
+}
+static void
+table_unpack_UA_JsonActionResponderMessage(void *out, SV *in)
+{
+	unpack_UA_JsonActionResponderMessage(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_JSONACTIONRESPONSEMESSAGE
+static void XS_pack_UA_JsonActionResponseMessage(SV *out, UA_JsonActionResponseMessage in) __attribute__((unused));
+static UA_JsonActionResponseMessage XS_unpack_UA_JsonActionResponseMessage(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_JsonActionResponseMessage(SV *out, UA_JsonActionResponseMessage in)
+{
+	pack_UA_JsonActionResponseMessage(out, &in);
+}
+static UA_JsonActionResponseMessage
+XS_unpack_UA_JsonActionResponseMessage(SV *in)
+{
+	UA_JsonActionResponseMessage out;
+	unpack_UA_JsonActionResponseMessage(&out, in);
+	return out;
+}
+static void
+table_pack_UA_JsonActionResponseMessage(SV *out, const void *in)
+{
+	pack_UA_JsonActionResponseMessage(out, in);
+}
+static void
+table_unpack_UA_JsonActionResponseMessage(void *out, SV *in)
+{
+	unpack_UA_JsonActionResponseMessage(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_JSONAPPLICATIONDESCRIPTIONMESSAGE
+static void XS_pack_UA_JsonApplicationDescriptionMessage(SV *out, UA_JsonApplicationDescriptionMessage in) __attribute__((unused));
+static UA_JsonApplicationDescriptionMessage XS_unpack_UA_JsonApplicationDescriptionMessage(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_JsonApplicationDescriptionMessage(SV *out, UA_JsonApplicationDescriptionMessage in)
+{
+	pack_UA_JsonApplicationDescriptionMessage(out, &in);
+}
+static UA_JsonApplicationDescriptionMessage
+XS_unpack_UA_JsonApplicationDescriptionMessage(SV *in)
+{
+	UA_JsonApplicationDescriptionMessage out;
+	unpack_UA_JsonApplicationDescriptionMessage(&out, in);
+	return out;
+}
+static void
+table_pack_UA_JsonApplicationDescriptionMessage(SV *out, const void *in)
+{
+	pack_UA_JsonApplicationDescriptionMessage(out, in);
+}
+static void
+table_unpack_UA_JsonApplicationDescriptionMessage(void *out, SV *in)
+{
+	unpack_UA_JsonApplicationDescriptionMessage(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_JSONDATASETMESSAGE
+static void XS_pack_UA_JsonDataSetMessage(SV *out, UA_JsonDataSetMessage in) __attribute__((unused));
+static UA_JsonDataSetMessage XS_unpack_UA_JsonDataSetMessage(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_JsonDataSetMessage(SV *out, UA_JsonDataSetMessage in)
+{
+	pack_UA_JsonDataSetMessage(out, &in);
+}
+static UA_JsonDataSetMessage
+XS_unpack_UA_JsonDataSetMessage(SV *in)
+{
+	UA_JsonDataSetMessage out;
+	unpack_UA_JsonDataSetMessage(&out, in);
+	return out;
+}
+static void
+table_pack_UA_JsonDataSetMessage(SV *out, const void *in)
+{
+	pack_UA_JsonDataSetMessage(out, in);
+}
+static void
+table_unpack_UA_JsonDataSetMessage(void *out, SV *in)
+{
+	unpack_UA_JsonDataSetMessage(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_JSONDATASETMESSAGECONTENTMASK
 static void XS_pack_UA_JsonDataSetMessageContentMask(SV *out, UA_JsonDataSetMessageContentMask in) __attribute__((unused));
 static UA_JsonDataSetMessageContentMask XS_unpack_UA_JsonDataSetMessageContentMask(SV *in) __attribute__((unused));
@@ -4830,6 +5667,33 @@ static void
 table_unpack_UA_JsonDataSetMessageContentMask(void *out, SV *in)
 {
 	unpack_UA_JsonDataSetMessageContentMask(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_JSONDATASETMETADATAMESSAGE
+static void XS_pack_UA_JsonDataSetMetaDataMessage(SV *out, UA_JsonDataSetMetaDataMessage in) __attribute__((unused));
+static UA_JsonDataSetMetaDataMessage XS_unpack_UA_JsonDataSetMetaDataMessage(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_JsonDataSetMetaDataMessage(SV *out, UA_JsonDataSetMetaDataMessage in)
+{
+	pack_UA_JsonDataSetMetaDataMessage(out, &in);
+}
+static UA_JsonDataSetMetaDataMessage
+XS_unpack_UA_JsonDataSetMetaDataMessage(SV *in)
+{
+	UA_JsonDataSetMetaDataMessage out;
+	unpack_UA_JsonDataSetMetaDataMessage(&out, in);
+	return out;
+}
+static void
+table_pack_UA_JsonDataSetMetaDataMessage(SV *out, const void *in)
+{
+	pack_UA_JsonDataSetMetaDataMessage(out, in);
+}
+static void
+table_unpack_UA_JsonDataSetMetaDataMessage(void *out, SV *in)
+{
+	unpack_UA_JsonDataSetMetaDataMessage(out, in);
 }
 #endif
 
@@ -4887,6 +5751,33 @@ table_unpack_UA_JsonDataSetWriterMessageDataType(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_JSONNETWORKMESSAGE
+static void XS_pack_UA_JsonNetworkMessage(SV *out, UA_JsonNetworkMessage in) __attribute__((unused));
+static UA_JsonNetworkMessage XS_unpack_UA_JsonNetworkMessage(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_JsonNetworkMessage(SV *out, UA_JsonNetworkMessage in)
+{
+	pack_UA_JsonNetworkMessage(out, &in);
+}
+static UA_JsonNetworkMessage
+XS_unpack_UA_JsonNetworkMessage(SV *in)
+{
+	UA_JsonNetworkMessage out;
+	unpack_UA_JsonNetworkMessage(&out, in);
+	return out;
+}
+static void
+table_pack_UA_JsonNetworkMessage(SV *out, const void *in)
+{
+	pack_UA_JsonNetworkMessage(out, in);
+}
+static void
+table_unpack_UA_JsonNetworkMessage(void *out, SV *in)
+{
+	unpack_UA_JsonNetworkMessage(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_JSONNETWORKMESSAGECONTENTMASK
 static void XS_pack_UA_JsonNetworkMessageContentMask(SV *out, UA_JsonNetworkMessageContentMask in) __attribute__((unused));
 static UA_JsonNetworkMessageContentMask XS_unpack_UA_JsonNetworkMessageContentMask(SV *in) __attribute__((unused));
@@ -4911,6 +5802,87 @@ static void
 table_unpack_UA_JsonNetworkMessageContentMask(void *out, SV *in)
 {
 	unpack_UA_JsonNetworkMessageContentMask(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_JSONPUBSUBCONNECTIONMESSAGE
+static void XS_pack_UA_JsonPubSubConnectionMessage(SV *out, UA_JsonPubSubConnectionMessage in) __attribute__((unused));
+static UA_JsonPubSubConnectionMessage XS_unpack_UA_JsonPubSubConnectionMessage(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_JsonPubSubConnectionMessage(SV *out, UA_JsonPubSubConnectionMessage in)
+{
+	pack_UA_JsonPubSubConnectionMessage(out, &in);
+}
+static UA_JsonPubSubConnectionMessage
+XS_unpack_UA_JsonPubSubConnectionMessage(SV *in)
+{
+	UA_JsonPubSubConnectionMessage out;
+	unpack_UA_JsonPubSubConnectionMessage(&out, in);
+	return out;
+}
+static void
+table_pack_UA_JsonPubSubConnectionMessage(SV *out, const void *in)
+{
+	pack_UA_JsonPubSubConnectionMessage(out, in);
+}
+static void
+table_unpack_UA_JsonPubSubConnectionMessage(void *out, SV *in)
+{
+	unpack_UA_JsonPubSubConnectionMessage(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_JSONSERVERENDPOINTSMESSAGE
+static void XS_pack_UA_JsonServerEndpointsMessage(SV *out, UA_JsonServerEndpointsMessage in) __attribute__((unused));
+static UA_JsonServerEndpointsMessage XS_unpack_UA_JsonServerEndpointsMessage(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_JsonServerEndpointsMessage(SV *out, UA_JsonServerEndpointsMessage in)
+{
+	pack_UA_JsonServerEndpointsMessage(out, &in);
+}
+static UA_JsonServerEndpointsMessage
+XS_unpack_UA_JsonServerEndpointsMessage(SV *in)
+{
+	UA_JsonServerEndpointsMessage out;
+	unpack_UA_JsonServerEndpointsMessage(&out, in);
+	return out;
+}
+static void
+table_pack_UA_JsonServerEndpointsMessage(SV *out, const void *in)
+{
+	pack_UA_JsonServerEndpointsMessage(out, in);
+}
+static void
+table_unpack_UA_JsonServerEndpointsMessage(void *out, SV *in)
+{
+	unpack_UA_JsonServerEndpointsMessage(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_JSONSTATUSMESSAGE
+static void XS_pack_UA_JsonStatusMessage(SV *out, UA_JsonStatusMessage in) __attribute__((unused));
+static UA_JsonStatusMessage XS_unpack_UA_JsonStatusMessage(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_JsonStatusMessage(SV *out, UA_JsonStatusMessage in)
+{
+	pack_UA_JsonStatusMessage(out, &in);
+}
+static UA_JsonStatusMessage
+XS_unpack_UA_JsonStatusMessage(SV *in)
+{
+	UA_JsonStatusMessage out;
+	unpack_UA_JsonStatusMessage(&out, in);
+	return out;
+}
+static void
+table_pack_UA_JsonStatusMessage(SV *out, const void *in)
+{
+	pack_UA_JsonStatusMessage(out, in);
+}
+static void
+table_unpack_UA_JsonStatusMessage(void *out, SV *in)
+{
+	unpack_UA_JsonStatusMessage(out, in);
 }
 #endif
 
@@ -4968,6 +5940,33 @@ table_unpack_UA_KeyValuePair(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_LINEARCONVERSIONDATATYPE
+static void XS_pack_UA_LinearConversionDataType(SV *out, UA_LinearConversionDataType in) __attribute__((unused));
+static UA_LinearConversionDataType XS_unpack_UA_LinearConversionDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_LinearConversionDataType(SV *out, UA_LinearConversionDataType in)
+{
+	pack_UA_LinearConversionDataType(out, &in);
+}
+static UA_LinearConversionDataType
+XS_unpack_UA_LinearConversionDataType(SV *in)
+{
+	UA_LinearConversionDataType out;
+	unpack_UA_LinearConversionDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_LinearConversionDataType(SV *out, const void *in)
+{
+	pack_UA_LinearConversionDataType(out, in);
+}
+static void
+table_unpack_UA_LinearConversionDataType(void *out, SV *in)
+{
+	unpack_UA_LinearConversionDataType(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_LITERALOPERAND
 static void XS_pack_UA_LiteralOperand(SV *out, UA_LiteralOperand in) __attribute__((unused));
 static UA_LiteralOperand XS_unpack_UA_LiteralOperand(SV *in) __attribute__((unused));
@@ -4992,6 +5991,114 @@ static void
 table_unpack_UA_LiteralOperand(void *out, SV *in)
 {
 	unpack_UA_LiteralOperand(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_LLDPMANAGEMENTADDRESSTXPORTTYPE
+static void XS_pack_UA_LldpManagementAddressTxPortType(SV *out, UA_LldpManagementAddressTxPortType in) __attribute__((unused));
+static UA_LldpManagementAddressTxPortType XS_unpack_UA_LldpManagementAddressTxPortType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_LldpManagementAddressTxPortType(SV *out, UA_LldpManagementAddressTxPortType in)
+{
+	pack_UA_LldpManagementAddressTxPortType(out, &in);
+}
+static UA_LldpManagementAddressTxPortType
+XS_unpack_UA_LldpManagementAddressTxPortType(SV *in)
+{
+	UA_LldpManagementAddressTxPortType out;
+	unpack_UA_LldpManagementAddressTxPortType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_LldpManagementAddressTxPortType(SV *out, const void *in)
+{
+	pack_UA_LldpManagementAddressTxPortType(out, in);
+}
+static void
+table_unpack_UA_LldpManagementAddressTxPortType(void *out, SV *in)
+{
+	unpack_UA_LldpManagementAddressTxPortType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_LLDPMANAGEMENTADDRESSTYPE
+static void XS_pack_UA_LldpManagementAddressType(SV *out, UA_LldpManagementAddressType in) __attribute__((unused));
+static UA_LldpManagementAddressType XS_unpack_UA_LldpManagementAddressType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_LldpManagementAddressType(SV *out, UA_LldpManagementAddressType in)
+{
+	pack_UA_LldpManagementAddressType(out, &in);
+}
+static UA_LldpManagementAddressType
+XS_unpack_UA_LldpManagementAddressType(SV *in)
+{
+	UA_LldpManagementAddressType out;
+	unpack_UA_LldpManagementAddressType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_LldpManagementAddressType(SV *out, const void *in)
+{
+	pack_UA_LldpManagementAddressType(out, in);
+}
+static void
+table_unpack_UA_LldpManagementAddressType(void *out, SV *in)
+{
+	unpack_UA_LldpManagementAddressType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_LLDPSYSTEMCAPABILITIESMAP
+static void XS_pack_UA_LldpSystemCapabilitiesMap(SV *out, UA_LldpSystemCapabilitiesMap in) __attribute__((unused));
+static UA_LldpSystemCapabilitiesMap XS_unpack_UA_LldpSystemCapabilitiesMap(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_LldpSystemCapabilitiesMap(SV *out, UA_LldpSystemCapabilitiesMap in)
+{
+	pack_UA_LldpSystemCapabilitiesMap(out, &in);
+}
+static UA_LldpSystemCapabilitiesMap
+XS_unpack_UA_LldpSystemCapabilitiesMap(SV *in)
+{
+	UA_LldpSystemCapabilitiesMap out;
+	unpack_UA_LldpSystemCapabilitiesMap(&out, in);
+	return out;
+}
+static void
+table_pack_UA_LldpSystemCapabilitiesMap(SV *out, const void *in)
+{
+	pack_UA_LldpSystemCapabilitiesMap(out, in);
+}
+static void
+table_unpack_UA_LldpSystemCapabilitiesMap(void *out, SV *in)
+{
+	unpack_UA_LldpSystemCapabilitiesMap(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_LLDPTLVTYPE
+static void XS_pack_UA_LldpTlvType(SV *out, UA_LldpTlvType in) __attribute__((unused));
+static UA_LldpTlvType XS_unpack_UA_LldpTlvType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_LldpTlvType(SV *out, UA_LldpTlvType in)
+{
+	pack_UA_LldpTlvType(out, &in);
+}
+static UA_LldpTlvType
+XS_unpack_UA_LldpTlvType(SV *in)
+{
+	UA_LldpTlvType out;
+	unpack_UA_LldpTlvType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_LldpTlvType(SV *out, const void *in)
+{
+	pack_UA_LldpTlvType(out, in);
+}
+static void
+table_unpack_UA_LldpTlvType(void *out, SV *in)
+{
+	unpack_UA_LldpTlvType(out, in);
 }
 #endif
 
@@ -5046,6 +6153,114 @@ static void
 table_unpack_UA_LocalizedText(void *out, SV *in)
 {
 	unpack_UA_LocalizedText(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_LOGRECORD
+static void XS_pack_UA_LogRecord(SV *out, UA_LogRecord in) __attribute__((unused));
+static UA_LogRecord XS_unpack_UA_LogRecord(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_LogRecord(SV *out, UA_LogRecord in)
+{
+	pack_UA_LogRecord(out, &in);
+}
+static UA_LogRecord
+XS_unpack_UA_LogRecord(SV *in)
+{
+	UA_LogRecord out;
+	unpack_UA_LogRecord(&out, in);
+	return out;
+}
+static void
+table_pack_UA_LogRecord(SV *out, const void *in)
+{
+	pack_UA_LogRecord(out, in);
+}
+static void
+table_unpack_UA_LogRecord(void *out, SV *in)
+{
+	unpack_UA_LogRecord(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_LOGRECORDMASK
+static void XS_pack_UA_LogRecordMask(SV *out, UA_LogRecordMask in) __attribute__((unused));
+static UA_LogRecordMask XS_unpack_UA_LogRecordMask(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_LogRecordMask(SV *out, UA_LogRecordMask in)
+{
+	pack_UA_LogRecordMask(out, &in);
+}
+static UA_LogRecordMask
+XS_unpack_UA_LogRecordMask(SV *in)
+{
+	UA_LogRecordMask out;
+	unpack_UA_LogRecordMask(&out, in);
+	return out;
+}
+static void
+table_pack_UA_LogRecordMask(SV *out, const void *in)
+{
+	pack_UA_LogRecordMask(out, in);
+}
+static void
+table_unpack_UA_LogRecordMask(void *out, SV *in)
+{
+	unpack_UA_LogRecordMask(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_LOGRECORDSDATATYPE
+static void XS_pack_UA_LogRecordsDataType(SV *out, UA_LogRecordsDataType in) __attribute__((unused));
+static UA_LogRecordsDataType XS_unpack_UA_LogRecordsDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_LogRecordsDataType(SV *out, UA_LogRecordsDataType in)
+{
+	pack_UA_LogRecordsDataType(out, &in);
+}
+static UA_LogRecordsDataType
+XS_unpack_UA_LogRecordsDataType(SV *in)
+{
+	UA_LogRecordsDataType out;
+	unpack_UA_LogRecordsDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_LogRecordsDataType(SV *out, const void *in)
+{
+	pack_UA_LogRecordsDataType(out, in);
+}
+static void
+table_unpack_UA_LogRecordsDataType(void *out, SV *in)
+{
+	unpack_UA_LogRecordsDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_MANADDRIFSUBTYPE
+static void XS_pack_UA_ManAddrIfSubtype(SV *out, UA_ManAddrIfSubtype in) __attribute__((unused));
+static UA_ManAddrIfSubtype XS_unpack_UA_ManAddrIfSubtype(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ManAddrIfSubtype(SV *out, UA_ManAddrIfSubtype in)
+{
+	pack_UA_ManAddrIfSubtype(out, &in);
+}
+static UA_ManAddrIfSubtype
+XS_unpack_UA_ManAddrIfSubtype(SV *in)
+{
+	UA_ManAddrIfSubtype out;
+	unpack_UA_ManAddrIfSubtype(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ManAddrIfSubtype(SV *out, const void *in)
+{
+	pack_UA_ManAddrIfSubtype(out, in);
+}
+static void
+table_unpack_UA_ManAddrIfSubtype(void *out, SV *in)
+{
+	unpack_UA_ManAddrIfSubtype(out, in);
 }
 #endif
 
@@ -5505,6 +6720,33 @@ static void
 table_unpack_UA_MonitoringParameters(void *out, SV *in)
 {
 	unpack_UA_MonitoringParameters(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_NAMEVALUEPAIR
+static void XS_pack_UA_NameValuePair(SV *out, UA_NameValuePair in) __attribute__((unused));
+static UA_NameValuePair XS_unpack_UA_NameValuePair(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_NameValuePair(SV *out, UA_NameValuePair in)
+{
+	pack_UA_NameValuePair(out, &in);
+}
+static UA_NameValuePair
+XS_unpack_UA_NameValuePair(SV *in)
+{
+	UA_NameValuePair out;
+	unpack_UA_NameValuePair(&out, in);
+	return out;
+}
+static void
+table_pack_UA_NameValuePair(SV *out, const void *in)
+{
+	pack_UA_NameValuePair(out, in);
+}
+static void
+table_unpack_UA_NameValuePair(void *out, SV *in)
+{
+	unpack_UA_NameValuePair(out, in);
 }
 #endif
 
@@ -6102,6 +7344,33 @@ table_unpack_UA_ParsingResult(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_PASSWORDOPTIONSMASK
+static void XS_pack_UA_PasswordOptionsMask(SV *out, UA_PasswordOptionsMask in) __attribute__((unused));
+static UA_PasswordOptionsMask XS_unpack_UA_PasswordOptionsMask(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_PasswordOptionsMask(SV *out, UA_PasswordOptionsMask in)
+{
+	pack_UA_PasswordOptionsMask(out, &in);
+}
+static UA_PasswordOptionsMask
+XS_unpack_UA_PasswordOptionsMask(SV *in)
+{
+	UA_PasswordOptionsMask out;
+	unpack_UA_PasswordOptionsMask(&out, in);
+	return out;
+}
+static void
+table_pack_UA_PasswordOptionsMask(SV *out, const void *in)
+{
+	pack_UA_PasswordOptionsMask(out, in);
+}
+static void
+table_unpack_UA_PasswordOptionsMask(void *out, SV *in)
+{
+	unpack_UA_PasswordOptionsMask(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_PERFORMUPDATETYPE
 static void XS_pack_UA_PerformUpdateType(SV *out, UA_PerformUpdateType in) __attribute__((unused));
 static UA_PerformUpdateType XS_unpack_UA_PerformUpdateType(SV *in) __attribute__((unused));
@@ -6153,6 +7422,114 @@ static void
 table_unpack_UA_PermissionType(void *out, SV *in)
 {
 	unpack_UA_PermissionType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_PORTIDSUBTYPE
+static void XS_pack_UA_PortIdSubtype(SV *out, UA_PortIdSubtype in) __attribute__((unused));
+static UA_PortIdSubtype XS_unpack_UA_PortIdSubtype(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_PortIdSubtype(SV *out, UA_PortIdSubtype in)
+{
+	pack_UA_PortIdSubtype(out, &in);
+}
+static UA_PortIdSubtype
+XS_unpack_UA_PortIdSubtype(SV *in)
+{
+	UA_PortIdSubtype out;
+	unpack_UA_PortIdSubtype(&out, in);
+	return out;
+}
+static void
+table_pack_UA_PortIdSubtype(SV *out, const void *in)
+{
+	pack_UA_PortIdSubtype(out, in);
+}
+static void
+table_unpack_UA_PortIdSubtype(void *out, SV *in)
+{
+	unpack_UA_PortIdSubtype(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_PORTABLENODEID
+static void XS_pack_UA_PortableNodeId(SV *out, UA_PortableNodeId in) __attribute__((unused));
+static UA_PortableNodeId XS_unpack_UA_PortableNodeId(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_PortableNodeId(SV *out, UA_PortableNodeId in)
+{
+	pack_UA_PortableNodeId(out, &in);
+}
+static UA_PortableNodeId
+XS_unpack_UA_PortableNodeId(SV *in)
+{
+	UA_PortableNodeId out;
+	unpack_UA_PortableNodeId(&out, in);
+	return out;
+}
+static void
+table_pack_UA_PortableNodeId(SV *out, const void *in)
+{
+	pack_UA_PortableNodeId(out, in);
+}
+static void
+table_unpack_UA_PortableNodeId(void *out, SV *in)
+{
+	unpack_UA_PortableNodeId(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_PORTABLEQUALIFIEDNAME
+static void XS_pack_UA_PortableQualifiedName(SV *out, UA_PortableQualifiedName in) __attribute__((unused));
+static UA_PortableQualifiedName XS_unpack_UA_PortableQualifiedName(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_PortableQualifiedName(SV *out, UA_PortableQualifiedName in)
+{
+	pack_UA_PortableQualifiedName(out, &in);
+}
+static UA_PortableQualifiedName
+XS_unpack_UA_PortableQualifiedName(SV *in)
+{
+	UA_PortableQualifiedName out;
+	unpack_UA_PortableQualifiedName(&out, in);
+	return out;
+}
+static void
+table_pack_UA_PortableQualifiedName(SV *out, const void *in)
+{
+	pack_UA_PortableQualifiedName(out, in);
+}
+static void
+table_unpack_UA_PortableQualifiedName(void *out, SV *in)
+{
+	unpack_UA_PortableQualifiedName(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_PRIORITYMAPPINGENTRYTYPE
+static void XS_pack_UA_PriorityMappingEntryType(SV *out, UA_PriorityMappingEntryType in) __attribute__((unused));
+static UA_PriorityMappingEntryType XS_unpack_UA_PriorityMappingEntryType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_PriorityMappingEntryType(SV *out, UA_PriorityMappingEntryType in)
+{
+	pack_UA_PriorityMappingEntryType(out, &in);
+}
+static UA_PriorityMappingEntryType
+XS_unpack_UA_PriorityMappingEntryType(SV *in)
+{
+	UA_PriorityMappingEntryType out;
+	unpack_UA_PriorityMappingEntryType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_PriorityMappingEntryType(SV *out, const void *in)
+{
+	pack_UA_PriorityMappingEntryType(out, in);
+}
+static void
+table_unpack_UA_PriorityMappingEntryType(void *out, SV *in)
+{
+	unpack_UA_PriorityMappingEntryType(out, in);
 }
 #endif
 
@@ -6210,6 +7587,33 @@ table_unpack_UA_ProgramDiagnosticDataType(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_PUBSUBCONFIGURATION2DATATYPE
+static void XS_pack_UA_PubSubConfiguration2DataType(SV *out, UA_PubSubConfiguration2DataType in) __attribute__((unused));
+static UA_PubSubConfiguration2DataType XS_unpack_UA_PubSubConfiguration2DataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_PubSubConfiguration2DataType(SV *out, UA_PubSubConfiguration2DataType in)
+{
+	pack_UA_PubSubConfiguration2DataType(out, &in);
+}
+static UA_PubSubConfiguration2DataType
+XS_unpack_UA_PubSubConfiguration2DataType(SV *in)
+{
+	UA_PubSubConfiguration2DataType out;
+	unpack_UA_PubSubConfiguration2DataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_PubSubConfiguration2DataType(SV *out, const void *in)
+{
+	pack_UA_PubSubConfiguration2DataType(out, in);
+}
+static void
+table_unpack_UA_PubSubConfiguration2DataType(void *out, SV *in)
+{
+	unpack_UA_PubSubConfiguration2DataType(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_PUBSUBCONFIGURATIONDATATYPE
 static void XS_pack_UA_PubSubConfigurationDataType(SV *out, UA_PubSubConfigurationDataType in) __attribute__((unused));
 static UA_PubSubConfigurationDataType XS_unpack_UA_PubSubConfigurationDataType(SV *in) __attribute__((unused));
@@ -6234,6 +7638,87 @@ static void
 table_unpack_UA_PubSubConfigurationDataType(void *out, SV *in)
 {
 	unpack_UA_PubSubConfigurationDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_PUBSUBCONFIGURATIONREFDATATYPE
+static void XS_pack_UA_PubSubConfigurationRefDataType(SV *out, UA_PubSubConfigurationRefDataType in) __attribute__((unused));
+static UA_PubSubConfigurationRefDataType XS_unpack_UA_PubSubConfigurationRefDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_PubSubConfigurationRefDataType(SV *out, UA_PubSubConfigurationRefDataType in)
+{
+	pack_UA_PubSubConfigurationRefDataType(out, &in);
+}
+static UA_PubSubConfigurationRefDataType
+XS_unpack_UA_PubSubConfigurationRefDataType(SV *in)
+{
+	UA_PubSubConfigurationRefDataType out;
+	unpack_UA_PubSubConfigurationRefDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_PubSubConfigurationRefDataType(SV *out, const void *in)
+{
+	pack_UA_PubSubConfigurationRefDataType(out, in);
+}
+static void
+table_unpack_UA_PubSubConfigurationRefDataType(void *out, SV *in)
+{
+	unpack_UA_PubSubConfigurationRefDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_PUBSUBCONFIGURATIONREFMASK
+static void XS_pack_UA_PubSubConfigurationRefMask(SV *out, UA_PubSubConfigurationRefMask in) __attribute__((unused));
+static UA_PubSubConfigurationRefMask XS_unpack_UA_PubSubConfigurationRefMask(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_PubSubConfigurationRefMask(SV *out, UA_PubSubConfigurationRefMask in)
+{
+	pack_UA_PubSubConfigurationRefMask(out, &in);
+}
+static UA_PubSubConfigurationRefMask
+XS_unpack_UA_PubSubConfigurationRefMask(SV *in)
+{
+	UA_PubSubConfigurationRefMask out;
+	unpack_UA_PubSubConfigurationRefMask(&out, in);
+	return out;
+}
+static void
+table_pack_UA_PubSubConfigurationRefMask(SV *out, const void *in)
+{
+	pack_UA_PubSubConfigurationRefMask(out, in);
+}
+static void
+table_unpack_UA_PubSubConfigurationRefMask(void *out, SV *in)
+{
+	unpack_UA_PubSubConfigurationRefMask(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_PUBSUBCONFIGURATIONVALUEDATATYPE
+static void XS_pack_UA_PubSubConfigurationValueDataType(SV *out, UA_PubSubConfigurationValueDataType in) __attribute__((unused));
+static UA_PubSubConfigurationValueDataType XS_unpack_UA_PubSubConfigurationValueDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_PubSubConfigurationValueDataType(SV *out, UA_PubSubConfigurationValueDataType in)
+{
+	pack_UA_PubSubConfigurationValueDataType(out, &in);
+}
+static UA_PubSubConfigurationValueDataType
+XS_unpack_UA_PubSubConfigurationValueDataType(SV *in)
+{
+	UA_PubSubConfigurationValueDataType out;
+	unpack_UA_PubSubConfigurationValueDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_PubSubConfigurationValueDataType(SV *out, const void *in)
+{
+	pack_UA_PubSubConfigurationValueDataType(out, in);
+}
+static void
+table_unpack_UA_PubSubConfigurationValueDataType(void *out, SV *in)
+{
+	unpack_UA_PubSubConfigurationValueDataType(out, in);
 }
 #endif
 
@@ -6318,6 +7803,33 @@ table_unpack_UA_PubSubGroupDataType(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_PUBSUBKEYPUSHTARGETDATATYPE
+static void XS_pack_UA_PubSubKeyPushTargetDataType(SV *out, UA_PubSubKeyPushTargetDataType in) __attribute__((unused));
+static UA_PubSubKeyPushTargetDataType XS_unpack_UA_PubSubKeyPushTargetDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_PubSubKeyPushTargetDataType(SV *out, UA_PubSubKeyPushTargetDataType in)
+{
+	pack_UA_PubSubKeyPushTargetDataType(out, &in);
+}
+static UA_PubSubKeyPushTargetDataType
+XS_unpack_UA_PubSubKeyPushTargetDataType(SV *in)
+{
+	UA_PubSubKeyPushTargetDataType out;
+	unpack_UA_PubSubKeyPushTargetDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_PubSubKeyPushTargetDataType(SV *out, const void *in)
+{
+	pack_UA_PubSubKeyPushTargetDataType(out, in);
+}
+static void
+table_unpack_UA_PubSubKeyPushTargetDataType(void *out, SV *in)
+{
+	unpack_UA_PubSubKeyPushTargetDataType(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_PUBSUBSTATE
 static void XS_pack_UA_PubSubState(SV *out, UA_PubSubState in) __attribute__((unused));
 static UA_PubSubState XS_unpack_UA_PubSubState(SV *in) __attribute__((unused));
@@ -6399,6 +7911,60 @@ table_unpack_UA_PublishResponse(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_PUBLISHEDACTIONDATATYPE
+static void XS_pack_UA_PublishedActionDataType(SV *out, UA_PublishedActionDataType in) __attribute__((unused));
+static UA_PublishedActionDataType XS_unpack_UA_PublishedActionDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_PublishedActionDataType(SV *out, UA_PublishedActionDataType in)
+{
+	pack_UA_PublishedActionDataType(out, &in);
+}
+static UA_PublishedActionDataType
+XS_unpack_UA_PublishedActionDataType(SV *in)
+{
+	UA_PublishedActionDataType out;
+	unpack_UA_PublishedActionDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_PublishedActionDataType(SV *out, const void *in)
+{
+	pack_UA_PublishedActionDataType(out, in);
+}
+static void
+table_unpack_UA_PublishedActionDataType(void *out, SV *in)
+{
+	unpack_UA_PublishedActionDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_PUBLISHEDACTIONMETHODDATATYPE
+static void XS_pack_UA_PublishedActionMethodDataType(SV *out, UA_PublishedActionMethodDataType in) __attribute__((unused));
+static UA_PublishedActionMethodDataType XS_unpack_UA_PublishedActionMethodDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_PublishedActionMethodDataType(SV *out, UA_PublishedActionMethodDataType in)
+{
+	pack_UA_PublishedActionMethodDataType(out, &in);
+}
+static UA_PublishedActionMethodDataType
+XS_unpack_UA_PublishedActionMethodDataType(SV *in)
+{
+	UA_PublishedActionMethodDataType out;
+	unpack_UA_PublishedActionMethodDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_PublishedActionMethodDataType(SV *out, const void *in)
+{
+	pack_UA_PublishedActionMethodDataType(out, in);
+}
+static void
+table_unpack_UA_PublishedActionMethodDataType(void *out, SV *in)
+{
+	unpack_UA_PublishedActionMethodDataType(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_PUBLISHEDDATAITEMSDATATYPE
 static void XS_pack_UA_PublishedDataItemsDataType(SV *out, UA_PublishedDataItemsDataType in) __attribute__((unused));
 static UA_PublishedDataItemsDataType XS_unpack_UA_PublishedDataItemsDataType(SV *in) __attribute__((unused));
@@ -6423,6 +7989,33 @@ static void
 table_unpack_UA_PublishedDataItemsDataType(void *out, SV *in)
 {
 	unpack_UA_PublishedDataItemsDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_PUBLISHEDDATASETCUSTOMSOURCEDATATYPE
+static void XS_pack_UA_PublishedDataSetCustomSourceDataType(SV *out, UA_PublishedDataSetCustomSourceDataType in) __attribute__((unused));
+static UA_PublishedDataSetCustomSourceDataType XS_unpack_UA_PublishedDataSetCustomSourceDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_PublishedDataSetCustomSourceDataType(SV *out, UA_PublishedDataSetCustomSourceDataType in)
+{
+	pack_UA_PublishedDataSetCustomSourceDataType(out, &in);
+}
+static UA_PublishedDataSetCustomSourceDataType
+XS_unpack_UA_PublishedDataSetCustomSourceDataType(SV *in)
+{
+	UA_PublishedDataSetCustomSourceDataType out;
+	unpack_UA_PublishedDataSetCustomSourceDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_PublishedDataSetCustomSourceDataType(SV *out, const void *in)
+{
+	pack_UA_PublishedDataSetCustomSourceDataType(out, in);
+}
+static void
+table_unpack_UA_PublishedDataSetCustomSourceDataType(void *out, SV *in)
+{
+	unpack_UA_PublishedDataSetCustomSourceDataType(out, in);
 }
 #endif
 
@@ -6531,6 +8124,33 @@ static void
 table_unpack_UA_QualifiedName(void *out, SV *in)
 {
 	unpack_UA_QualifiedName(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_QUANTITYDIMENSION
+static void XS_pack_UA_QuantityDimension(SV *out, UA_QuantityDimension in) __attribute__((unused));
+static UA_QuantityDimension XS_unpack_UA_QuantityDimension(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_QuantityDimension(SV *out, UA_QuantityDimension in)
+{
+	pack_UA_QuantityDimension(out, &in);
+}
+static UA_QuantityDimension
+XS_unpack_UA_QuantityDimension(SV *in)
+{
+	UA_QuantityDimension out;
+	unpack_UA_QuantityDimension(&out, in);
+	return out;
+}
+static void
+table_pack_UA_QuantityDimension(SV *out, const void *in)
+{
+	pack_UA_QuantityDimension(out, in);
+}
+static void
+table_unpack_UA_QuantityDimension(void *out, SV *in)
+{
+	unpack_UA_QuantityDimension(out, in);
 }
 #endif
 
@@ -6831,6 +8451,60 @@ table_unpack_UA_ReadEventDetails(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_READEVENTDETAILS2
+static void XS_pack_UA_ReadEventDetails2(SV *out, UA_ReadEventDetails2 in) __attribute__((unused));
+static UA_ReadEventDetails2 XS_unpack_UA_ReadEventDetails2(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ReadEventDetails2(SV *out, UA_ReadEventDetails2 in)
+{
+	pack_UA_ReadEventDetails2(out, &in);
+}
+static UA_ReadEventDetails2
+XS_unpack_UA_ReadEventDetails2(SV *in)
+{
+	UA_ReadEventDetails2 out;
+	unpack_UA_ReadEventDetails2(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ReadEventDetails2(SV *out, const void *in)
+{
+	pack_UA_ReadEventDetails2(out, in);
+}
+static void
+table_unpack_UA_ReadEventDetails2(void *out, SV *in)
+{
+	unpack_UA_ReadEventDetails2(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_READEVENTDETAILSSORTED
+static void XS_pack_UA_ReadEventDetailsSorted(SV *out, UA_ReadEventDetailsSorted in) __attribute__((unused));
+static UA_ReadEventDetailsSorted XS_unpack_UA_ReadEventDetailsSorted(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ReadEventDetailsSorted(SV *out, UA_ReadEventDetailsSorted in)
+{
+	pack_UA_ReadEventDetailsSorted(out, &in);
+}
+static UA_ReadEventDetailsSorted
+XS_unpack_UA_ReadEventDetailsSorted(SV *in)
+{
+	UA_ReadEventDetailsSorted out;
+	unpack_UA_ReadEventDetailsSorted(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ReadEventDetailsSorted(SV *out, const void *in)
+{
+	pack_UA_ReadEventDetailsSorted(out, in);
+}
+static void
+table_unpack_UA_ReadEventDetailsSorted(void *out, SV *in)
+{
+	unpack_UA_ReadEventDetailsSorted(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_READPROCESSEDDETAILS
 static void XS_pack_UA_ReadProcessedDetails(SV *out, UA_ReadProcessedDetails in) __attribute__((unused));
 static UA_ReadProcessedDetails XS_unpack_UA_ReadProcessedDetails(SV *in) __attribute__((unused));
@@ -6993,6 +8667,33 @@ table_unpack_UA_ReaderGroupDataType(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_RECEIVEQOSPRIORITYDATATYPE
+static void XS_pack_UA_ReceiveQosPriorityDataType(SV *out, UA_ReceiveQosPriorityDataType in) __attribute__((unused));
+static UA_ReceiveQosPriorityDataType XS_unpack_UA_ReceiveQosPriorityDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ReceiveQosPriorityDataType(SV *out, UA_ReceiveQosPriorityDataType in)
+{
+	pack_UA_ReceiveQosPriorityDataType(out, &in);
+}
+static UA_ReceiveQosPriorityDataType
+XS_unpack_UA_ReceiveQosPriorityDataType(SV *in)
+{
+	UA_ReceiveQosPriorityDataType out;
+	unpack_UA_ReceiveQosPriorityDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ReceiveQosPriorityDataType(SV *out, const void *in)
+{
+	pack_UA_ReceiveQosPriorityDataType(out, in);
+}
+static void
+table_unpack_UA_ReceiveQosPriorityDataType(void *out, SV *in)
+{
+	unpack_UA_ReceiveQosPriorityDataType(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_REDUNDANCYSUPPORT
 static void XS_pack_UA_RedundancySupport(SV *out, UA_RedundancySupport in) __attribute__((unused));
 static UA_RedundancySupport XS_unpack_UA_RedundancySupport(SV *in) __attribute__((unused));
@@ -7047,6 +8748,33 @@ table_unpack_UA_RedundantServerDataType(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_REDUNDANTSERVERMODE
+static void XS_pack_UA_RedundantServerMode(SV *out, UA_RedundantServerMode in) __attribute__((unused));
+static UA_RedundantServerMode XS_unpack_UA_RedundantServerMode(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_RedundantServerMode(SV *out, UA_RedundantServerMode in)
+{
+	pack_UA_RedundantServerMode(out, &in);
+}
+static UA_RedundantServerMode
+XS_unpack_UA_RedundantServerMode(SV *in)
+{
+	UA_RedundantServerMode out;
+	unpack_UA_RedundantServerMode(&out, in);
+	return out;
+}
+static void
+table_pack_UA_RedundantServerMode(SV *out, const void *in)
+{
+	pack_UA_RedundantServerMode(out, in);
+}
+static void
+table_unpack_UA_RedundantServerMode(void *out, SV *in)
+{
+	unpack_UA_RedundantServerMode(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_REFERENCEDESCRIPTION
 static void XS_pack_UA_ReferenceDescription(SV *out, UA_ReferenceDescription in) __attribute__((unused));
 static UA_ReferenceDescription XS_unpack_UA_ReferenceDescription(SV *in) __attribute__((unused));
@@ -7071,6 +8799,60 @@ static void
 table_unpack_UA_ReferenceDescription(void *out, SV *in)
 {
 	unpack_UA_ReferenceDescription(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_REFERENCEDESCRIPTIONDATATYPE
+static void XS_pack_UA_ReferenceDescriptionDataType(SV *out, UA_ReferenceDescriptionDataType in) __attribute__((unused));
+static UA_ReferenceDescriptionDataType XS_unpack_UA_ReferenceDescriptionDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ReferenceDescriptionDataType(SV *out, UA_ReferenceDescriptionDataType in)
+{
+	pack_UA_ReferenceDescriptionDataType(out, &in);
+}
+static UA_ReferenceDescriptionDataType
+XS_unpack_UA_ReferenceDescriptionDataType(SV *in)
+{
+	UA_ReferenceDescriptionDataType out;
+	unpack_UA_ReferenceDescriptionDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ReferenceDescriptionDataType(SV *out, const void *in)
+{
+	pack_UA_ReferenceDescriptionDataType(out, in);
+}
+static void
+table_unpack_UA_ReferenceDescriptionDataType(void *out, SV *in)
+{
+	unpack_UA_ReferenceDescriptionDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_REFERENCELISTENTRYDATATYPE
+static void XS_pack_UA_ReferenceListEntryDataType(SV *out, UA_ReferenceListEntryDataType in) __attribute__((unused));
+static UA_ReferenceListEntryDataType XS_unpack_UA_ReferenceListEntryDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ReferenceListEntryDataType(SV *out, UA_ReferenceListEntryDataType in)
+{
+	pack_UA_ReferenceListEntryDataType(out, &in);
+}
+static UA_ReferenceListEntryDataType
+XS_unpack_UA_ReferenceListEntryDataType(SV *in)
+{
+	UA_ReferenceListEntryDataType out;
+	unpack_UA_ReferenceListEntryDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ReferenceListEntryDataType(SV *out, const void *in)
+{
+	pack_UA_ReferenceListEntryDataType(out, in);
+}
+static void
+table_unpack_UA_ReferenceListEntryDataType(void *out, SV *in)
+{
+	unpack_UA_ReferenceListEntryDataType(out, in);
 }
 #endif
 
@@ -7587,6 +9369,60 @@ table_unpack_UA_SamplingIntervalDiagnosticsDataType(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_SECURITYGROUPDATATYPE
+static void XS_pack_UA_SecurityGroupDataType(SV *out, UA_SecurityGroupDataType in) __attribute__((unused));
+static UA_SecurityGroupDataType XS_unpack_UA_SecurityGroupDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_SecurityGroupDataType(SV *out, UA_SecurityGroupDataType in)
+{
+	pack_UA_SecurityGroupDataType(out, &in);
+}
+static UA_SecurityGroupDataType
+XS_unpack_UA_SecurityGroupDataType(SV *in)
+{
+	UA_SecurityGroupDataType out;
+	unpack_UA_SecurityGroupDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_SecurityGroupDataType(SV *out, const void *in)
+{
+	pack_UA_SecurityGroupDataType(out, in);
+}
+static void
+table_unpack_UA_SecurityGroupDataType(void *out, SV *in)
+{
+	unpack_UA_SecurityGroupDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_SECURITYSETTINGSDATATYPE
+static void XS_pack_UA_SecuritySettingsDataType(SV *out, UA_SecuritySettingsDataType in) __attribute__((unused));
+static UA_SecuritySettingsDataType XS_unpack_UA_SecuritySettingsDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_SecuritySettingsDataType(SV *out, UA_SecuritySettingsDataType in)
+{
+	pack_UA_SecuritySettingsDataType(out, &in);
+}
+static UA_SecuritySettingsDataType
+XS_unpack_UA_SecuritySettingsDataType(SV *in)
+{
+	UA_SecuritySettingsDataType out;
+	unpack_UA_SecuritySettingsDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_SecuritySettingsDataType(SV *out, const void *in)
+{
+	pack_UA_SecuritySettingsDataType(out, in);
+}
+static void
+table_unpack_UA_SecuritySettingsDataType(void *out, SV *in)
+{
+	unpack_UA_SecuritySettingsDataType(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_SECURITYTOKENREQUESTTYPE
 static void XS_pack_UA_SecurityTokenRequestType(SV *out, UA_SecurityTokenRequestType in) __attribute__((unused));
 static UA_SecurityTokenRequestType XS_unpack_UA_SecurityTokenRequestType(SV *in) __attribute__((unused));
@@ -7641,6 +9477,33 @@ table_unpack_UA_SemanticChangeStructureDataType(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_SEMANTICVERSIONSTRING
+static void XS_pack_UA_SemanticVersionString(SV *out, UA_SemanticVersionString in) __attribute__((unused));
+static UA_SemanticVersionString XS_unpack_UA_SemanticVersionString(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_SemanticVersionString(SV *out, UA_SemanticVersionString in)
+{
+	pack_UA_SemanticVersionString(out, &in);
+}
+static UA_SemanticVersionString
+XS_unpack_UA_SemanticVersionString(SV *in)
+{
+	UA_SemanticVersionString out;
+	unpack_UA_SemanticVersionString(&out, in);
+	return out;
+}
+static void
+table_pack_UA_SemanticVersionString(SV *out, const void *in)
+{
+	pack_UA_SemanticVersionString(out, in);
+}
+static void
+table_unpack_UA_SemanticVersionString(void *out, SV *in)
+{
+	unpack_UA_SemanticVersionString(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_SERVERDIAGNOSTICSSUMMARYDATATYPE
 static void XS_pack_UA_ServerDiagnosticsSummaryDataType(SV *out, UA_ServerDiagnosticsSummaryDataType in) __attribute__((unused));
 static UA_ServerDiagnosticsSummaryDataType XS_unpack_UA_ServerDiagnosticsSummaryDataType(SV *in) __attribute__((unused));
@@ -7665,6 +9528,33 @@ static void
 table_unpack_UA_ServerDiagnosticsSummaryDataType(void *out, SV *in)
 {
 	unpack_UA_ServerDiagnosticsSummaryDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_SERVERENDPOINTDATATYPE
+static void XS_pack_UA_ServerEndpointDataType(SV *out, UA_ServerEndpointDataType in) __attribute__((unused));
+static UA_ServerEndpointDataType XS_unpack_UA_ServerEndpointDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ServerEndpointDataType(SV *out, UA_ServerEndpointDataType in)
+{
+	pack_UA_ServerEndpointDataType(out, &in);
+}
+static UA_ServerEndpointDataType
+XS_unpack_UA_ServerEndpointDataType(SV *in)
+{
+	UA_ServerEndpointDataType out;
+	unpack_UA_ServerEndpointDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ServerEndpointDataType(SV *out, const void *in)
+{
+	pack_UA_ServerEndpointDataType(out, in);
+}
+static void
+table_unpack_UA_ServerEndpointDataType(void *out, SV *in)
+{
+	unpack_UA_ServerEndpointDataType(out, in);
 }
 #endif
 
@@ -7746,6 +9636,33 @@ static void
 table_unpack_UA_ServerStatusDataType(void *out, SV *in)
 {
 	unpack_UA_ServerStatusDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_SERVICECERTIFICATEDATATYPE
+static void XS_pack_UA_ServiceCertificateDataType(SV *out, UA_ServiceCertificateDataType in) __attribute__((unused));
+static UA_ServiceCertificateDataType XS_unpack_UA_ServiceCertificateDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_ServiceCertificateDataType(SV *out, UA_ServiceCertificateDataType in)
+{
+	pack_UA_ServiceCertificateDataType(out, &in);
+}
+static UA_ServiceCertificateDataType
+XS_unpack_UA_ServiceCertificateDataType(SV *in)
+{
+	UA_ServiceCertificateDataType out;
+	unpack_UA_ServiceCertificateDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_ServiceCertificateDataType(SV *out, const void *in)
+{
+	pack_UA_ServiceCertificateDataType(out, in);
+}
+static void
+table_unpack_UA_ServiceCertificateDataType(void *out, SV *in)
+{
+	unpack_UA_ServiceCertificateDataType(out, in);
 }
 #endif
 
@@ -8205,6 +10122,141 @@ static void
 table_unpack_UA_SimpleTypeDescription(void *out, SV *in)
 {
 	unpack_UA_SimpleTypeDescription(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_SORTORDERTYPE
+static void XS_pack_UA_SortOrderType(SV *out, UA_SortOrderType in) __attribute__((unused));
+static UA_SortOrderType XS_unpack_UA_SortOrderType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_SortOrderType(SV *out, UA_SortOrderType in)
+{
+	pack_UA_SortOrderType(out, &in);
+}
+static UA_SortOrderType
+XS_unpack_UA_SortOrderType(SV *in)
+{
+	UA_SortOrderType out;
+	unpack_UA_SortOrderType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_SortOrderType(SV *out, const void *in)
+{
+	pack_UA_SortOrderType(out, in);
+}
+static void
+table_unpack_UA_SortOrderType(void *out, SV *in)
+{
+	unpack_UA_SortOrderType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_SORTRULEELEMENT
+static void XS_pack_UA_SortRuleElement(SV *out, UA_SortRuleElement in) __attribute__((unused));
+static UA_SortRuleElement XS_unpack_UA_SortRuleElement(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_SortRuleElement(SV *out, UA_SortRuleElement in)
+{
+	pack_UA_SortRuleElement(out, &in);
+}
+static UA_SortRuleElement
+XS_unpack_UA_SortRuleElement(SV *in)
+{
+	UA_SortRuleElement out;
+	unpack_UA_SortRuleElement(&out, in);
+	return out;
+}
+static void
+table_pack_UA_SortRuleElement(SV *out, const void *in)
+{
+	pack_UA_SortRuleElement(out, in);
+}
+static void
+table_unpack_UA_SortRuleElement(void *out, SV *in)
+{
+	unpack_UA_SortRuleElement(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_SPANCONTEXTDATATYPE
+static void XS_pack_UA_SpanContextDataType(SV *out, UA_SpanContextDataType in) __attribute__((unused));
+static UA_SpanContextDataType XS_unpack_UA_SpanContextDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_SpanContextDataType(SV *out, UA_SpanContextDataType in)
+{
+	pack_UA_SpanContextDataType(out, &in);
+}
+static UA_SpanContextDataType
+XS_unpack_UA_SpanContextDataType(SV *in)
+{
+	UA_SpanContextDataType out;
+	unpack_UA_SpanContextDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_SpanContextDataType(SV *out, const void *in)
+{
+	pack_UA_SpanContextDataType(out, in);
+}
+static void
+table_unpack_UA_SpanContextDataType(void *out, SV *in)
+{
+	unpack_UA_SpanContextDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_STANDALONESUBSCRIBEDDATASETDATATYPE
+static void XS_pack_UA_StandaloneSubscribedDataSetDataType(SV *out, UA_StandaloneSubscribedDataSetDataType in) __attribute__((unused));
+static UA_StandaloneSubscribedDataSetDataType XS_unpack_UA_StandaloneSubscribedDataSetDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_StandaloneSubscribedDataSetDataType(SV *out, UA_StandaloneSubscribedDataSetDataType in)
+{
+	pack_UA_StandaloneSubscribedDataSetDataType(out, &in);
+}
+static UA_StandaloneSubscribedDataSetDataType
+XS_unpack_UA_StandaloneSubscribedDataSetDataType(SV *in)
+{
+	UA_StandaloneSubscribedDataSetDataType out;
+	unpack_UA_StandaloneSubscribedDataSetDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_StandaloneSubscribedDataSetDataType(SV *out, const void *in)
+{
+	pack_UA_StandaloneSubscribedDataSetDataType(out, in);
+}
+static void
+table_unpack_UA_StandaloneSubscribedDataSetDataType(void *out, SV *in)
+{
+	unpack_UA_StandaloneSubscribedDataSetDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_STANDALONESUBSCRIBEDDATASETREFDATATYPE
+static void XS_pack_UA_StandaloneSubscribedDataSetRefDataType(SV *out, UA_StandaloneSubscribedDataSetRefDataType in) __attribute__((unused));
+static UA_StandaloneSubscribedDataSetRefDataType XS_unpack_UA_StandaloneSubscribedDataSetRefDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_StandaloneSubscribedDataSetRefDataType(SV *out, UA_StandaloneSubscribedDataSetRefDataType in)
+{
+	pack_UA_StandaloneSubscribedDataSetRefDataType(out, &in);
+}
+static UA_StandaloneSubscribedDataSetRefDataType
+XS_unpack_UA_StandaloneSubscribedDataSetRefDataType(SV *in)
+{
+	UA_StandaloneSubscribedDataSetRefDataType out;
+	unpack_UA_StandaloneSubscribedDataSetRefDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_StandaloneSubscribedDataSetRefDataType(SV *out, const void *in)
+{
+	pack_UA_StandaloneSubscribedDataSetRefDataType(out, in);
+}
+static void
+table_unpack_UA_StandaloneSubscribedDataSetRefDataType(void *out, SV *in)
+{
+	unpack_UA_StandaloneSubscribedDataSetRefDataType(out, in);
 }
 #endif
 
@@ -8748,6 +10800,60 @@ table_unpack_UA_TimestampsToReturn(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_TRACECONTEXTDATATYPE
+static void XS_pack_UA_TraceContextDataType(SV *out, UA_TraceContextDataType in) __attribute__((unused));
+static UA_TraceContextDataType XS_unpack_UA_TraceContextDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_TraceContextDataType(SV *out, UA_TraceContextDataType in)
+{
+	pack_UA_TraceContextDataType(out, &in);
+}
+static UA_TraceContextDataType
+XS_unpack_UA_TraceContextDataType(SV *in)
+{
+	UA_TraceContextDataType out;
+	unpack_UA_TraceContextDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_TraceContextDataType(SV *out, const void *in)
+{
+	pack_UA_TraceContextDataType(out, in);
+}
+static void
+table_unpack_UA_TraceContextDataType(void *out, SV *in)
+{
+	unpack_UA_TraceContextDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_TRANSACTIONERRORTYPE
+static void XS_pack_UA_TransactionErrorType(SV *out, UA_TransactionErrorType in) __attribute__((unused));
+static UA_TransactionErrorType XS_unpack_UA_TransactionErrorType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_TransactionErrorType(SV *out, UA_TransactionErrorType in)
+{
+	pack_UA_TransactionErrorType(out, &in);
+}
+static UA_TransactionErrorType
+XS_unpack_UA_TransactionErrorType(SV *in)
+{
+	UA_TransactionErrorType out;
+	unpack_UA_TransactionErrorType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_TransactionErrorType(SV *out, const void *in)
+{
+	pack_UA_TransactionErrorType(out, in);
+}
+static void
+table_unpack_UA_TransactionErrorType(void *out, SV *in)
+{
+	unpack_UA_TransactionErrorType(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_TRANSFERRESULT
 static void XS_pack_UA_TransferResult(SV *out, UA_TransferResult in) __attribute__((unused));
 static UA_TransferResult XS_unpack_UA_TransferResult(SV *in) __attribute__((unused));
@@ -8883,6 +10989,60 @@ table_unpack_UA_TranslateBrowsePathsToNodeIdsResponse(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_TRANSMITQOSPRIORITYDATATYPE
+static void XS_pack_UA_TransmitQosPriorityDataType(SV *out, UA_TransmitQosPriorityDataType in) __attribute__((unused));
+static UA_TransmitQosPriorityDataType XS_unpack_UA_TransmitQosPriorityDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_TransmitQosPriorityDataType(SV *out, UA_TransmitQosPriorityDataType in)
+{
+	pack_UA_TransmitQosPriorityDataType(out, &in);
+}
+static UA_TransmitQosPriorityDataType
+XS_unpack_UA_TransmitQosPriorityDataType(SV *in)
+{
+	UA_TransmitQosPriorityDataType out;
+	unpack_UA_TransmitQosPriorityDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_TransmitQosPriorityDataType(SV *out, const void *in)
+{
+	pack_UA_TransmitQosPriorityDataType(out, in);
+}
+static void
+table_unpack_UA_TransmitQosPriorityDataType(void *out, SV *in)
+{
+	unpack_UA_TransmitQosPriorityDataType(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_TRIMMEDSTRING
+static void XS_pack_UA_TrimmedString(SV *out, UA_TrimmedString in) __attribute__((unused));
+static UA_TrimmedString XS_unpack_UA_TrimmedString(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_TrimmedString(SV *out, UA_TrimmedString in)
+{
+	pack_UA_TrimmedString(out, &in);
+}
+static UA_TrimmedString
+XS_unpack_UA_TrimmedString(SV *in)
+{
+	UA_TrimmedString out;
+	unpack_UA_TrimmedString(&out, in);
+	return out;
+}
+static void
+table_pack_UA_TrimmedString(SV *out, const void *in)
+{
+	pack_UA_TrimmedString(out, in);
+}
+static void
+table_unpack_UA_TrimmedString(void *out, SV *in)
+{
+	unpack_UA_TrimmedString(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_TRUSTLISTDATATYPE
 static void XS_pack_UA_TrustListDataType(SV *out, UA_TrustListDataType in) __attribute__((unused));
 static UA_TrustListDataType XS_unpack_UA_TrustListDataType(SV *in) __attribute__((unused));
@@ -8934,6 +11094,33 @@ static void
 table_unpack_UA_TrustListMasks(void *out, SV *in)
 {
 	unpack_UA_TrustListMasks(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_TRUSTLISTVALIDATIONOPTIONS
+static void XS_pack_UA_TrustListValidationOptions(SV *out, UA_TrustListValidationOptions in) __attribute__((unused));
+static UA_TrustListValidationOptions XS_unpack_UA_TrustListValidationOptions(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_TrustListValidationOptions(SV *out, UA_TrustListValidationOptions in)
+{
+	pack_UA_TrustListValidationOptions(out, &in);
+}
+static UA_TrustListValidationOptions
+XS_unpack_UA_TrustListValidationOptions(SV *in)
+{
+	UA_TrustListValidationOptions out;
+	unpack_UA_TrustListValidationOptions(&out, in);
+	return out;
+}
+static void
+table_pack_UA_TrustListValidationOptions(SV *out, const void *in)
+{
+	pack_UA_TrustListValidationOptions(out, in);
+}
+static void
+table_unpack_UA_TrustListValidationOptions(void *out, SV *in)
+{
+	unpack_UA_TrustListValidationOptions(out, in);
 }
 #endif
 
@@ -9450,6 +11637,60 @@ table_unpack_UA_UpdateStructureDataDetails(void *out, SV *in)
 }
 #endif
 
+#ifdef UA_TYPES_URISTRING
+static void XS_pack_UA_UriString(SV *out, UA_UriString in) __attribute__((unused));
+static UA_UriString XS_unpack_UA_UriString(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_UriString(SV *out, UA_UriString in)
+{
+	pack_UA_UriString(out, &in);
+}
+static UA_UriString
+XS_unpack_UA_UriString(SV *in)
+{
+	UA_UriString out;
+	unpack_UA_UriString(&out, in);
+	return out;
+}
+static void
+table_pack_UA_UriString(SV *out, const void *in)
+{
+	pack_UA_UriString(out, in);
+}
+static void
+table_unpack_UA_UriString(void *out, SV *in)
+{
+	unpack_UA_UriString(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_USERCONFIGURATIONMASK
+static void XS_pack_UA_UserConfigurationMask(SV *out, UA_UserConfigurationMask in) __attribute__((unused));
+static UA_UserConfigurationMask XS_unpack_UA_UserConfigurationMask(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_UserConfigurationMask(SV *out, UA_UserConfigurationMask in)
+{
+	pack_UA_UserConfigurationMask(out, &in);
+}
+static UA_UserConfigurationMask
+XS_unpack_UA_UserConfigurationMask(SV *in)
+{
+	UA_UserConfigurationMask out;
+	unpack_UA_UserConfigurationMask(&out, in);
+	return out;
+}
+static void
+table_pack_UA_UserConfigurationMask(SV *out, const void *in)
+{
+	pack_UA_UserConfigurationMask(out, in);
+}
+static void
+table_unpack_UA_UserConfigurationMask(void *out, SV *in)
+{
+	unpack_UA_UserConfigurationMask(out, in);
+}
+#endif
+
 #ifdef UA_TYPES_USERIDENTITYTOKEN
 static void XS_pack_UA_UserIdentityToken(SV *out, UA_UserIdentityToken in) __attribute__((unused));
 static UA_UserIdentityToken XS_unpack_UA_UserIdentityToken(SV *in) __attribute__((unused));
@@ -9474,6 +11715,33 @@ static void
 table_unpack_UA_UserIdentityToken(void *out, SV *in)
 {
 	unpack_UA_UserIdentityToken(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_USERMANAGEMENTDATATYPE
+static void XS_pack_UA_UserManagementDataType(SV *out, UA_UserManagementDataType in) __attribute__((unused));
+static UA_UserManagementDataType XS_unpack_UA_UserManagementDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_UserManagementDataType(SV *out, UA_UserManagementDataType in)
+{
+	pack_UA_UserManagementDataType(out, &in);
+}
+static UA_UserManagementDataType
+XS_unpack_UA_UserManagementDataType(SV *in)
+{
+	UA_UserManagementDataType out;
+	unpack_UA_UserManagementDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_UserManagementDataType(SV *out, const void *in)
+{
+	pack_UA_UserManagementDataType(out, in);
+}
+static void
+table_unpack_UA_UserManagementDataType(void *out, SV *in)
+{
+	unpack_UA_UserManagementDataType(out, in);
 }
 #endif
 
@@ -9528,6 +11796,33 @@ static void
 table_unpack_UA_UserTokenPolicy(void *out, SV *in)
 {
 	unpack_UA_UserTokenPolicy(out, in);
+}
+#endif
+
+#ifdef UA_TYPES_USERTOKENSETTINGSDATATYPE
+static void XS_pack_UA_UserTokenSettingsDataType(SV *out, UA_UserTokenSettingsDataType in) __attribute__((unused));
+static UA_UserTokenSettingsDataType XS_unpack_UA_UserTokenSettingsDataType(SV *in) __attribute__((unused));
+static void
+XS_pack_UA_UserTokenSettingsDataType(SV *out, UA_UserTokenSettingsDataType in)
+{
+	pack_UA_UserTokenSettingsDataType(out, &in);
+}
+static UA_UserTokenSettingsDataType
+XS_unpack_UA_UserTokenSettingsDataType(SV *in)
+{
+	UA_UserTokenSettingsDataType out;
+	unpack_UA_UserTokenSettingsDataType(&out, in);
+	return out;
+}
+static void
+table_pack_UA_UserTokenSettingsDataType(SV *out, const void *in)
+{
+	pack_UA_UserTokenSettingsDataType(out, in);
+}
+static void
+table_unpack_UA_UserTokenSettingsDataType(void *out, SV *in)
+{
+	unpack_UA_UserTokenSettingsDataType(out, in);
 }
 #endif
 
@@ -10037,8 +12332,17 @@ static pack_UA pack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_AUDIODATATYPE
 	[UA_TYPES_AUDIODATATYPE] = table_pack_UA_AudioDataType,
 #endif
+#ifdef UA_TYPES_URISTRING
+	[UA_TYPES_URISTRING] = table_pack_UA_UriString,
+#endif
+#ifdef UA_TYPES_REDUNDANTSERVERMODE
+	[UA_TYPES_REDUNDANTSERVERMODE] = table_pack_UA_RedundantServerMode,
+#endif
 #ifdef UA_TYPES_BITFIELDMASKDATATYPE
 	[UA_TYPES_BITFIELDMASKDATATYPE] = table_pack_UA_BitFieldMaskDataType,
+#endif
+#ifdef UA_TYPES_SEMANTICVERSIONSTRING
+	[UA_TYPES_SEMANTICVERSIONSTRING] = table_pack_UA_SemanticVersionString,
 #endif
 #ifdef UA_TYPES_KEYVALUEPAIR
 	[UA_TYPES_KEYVALUEPAIR] = table_pack_UA_KeyValuePair,
@@ -10048,6 +12352,15 @@ static pack_UA pack_UA_table[UA_TYPES_COUNT] = {
 #endif
 #ifdef UA_TYPES_EPHEMERALKEYTYPE
 	[UA_TYPES_EPHEMERALKEYTYPE] = table_pack_UA_EphemeralKeyType,
+#endif
+#ifdef UA_TYPES_HANDLE
+	[UA_TYPES_HANDLE] = table_pack_UA_Handle,
+#endif
+#ifdef UA_TYPES_TRIMMEDSTRING
+	[UA_TYPES_TRIMMEDSTRING] = table_pack_UA_TrimmedString,
+#endif
+#ifdef UA_TYPES_BITFIELDDEFINITION
+	[UA_TYPES_BITFIELDDEFINITION] = table_pack_UA_BitFieldDefinition,
 #endif
 #ifdef UA_TYPES_RATIONALNUMBER
 	[UA_TYPES_RATIONALNUMBER] = table_pack_UA_RationalNumber,
@@ -10076,6 +12389,24 @@ static pack_UA pack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_CURRENCYUNITTYPE
 	[UA_TYPES_CURRENCYUNITTYPE] = table_pack_UA_CurrencyUnitType,
 #endif
+#ifdef UA_TYPES_ANNOTATIONDATATYPE
+	[UA_TYPES_ANNOTATIONDATATYPE] = table_pack_UA_AnnotationDataType,
+#endif
+#ifdef UA_TYPES_LINEARCONVERSIONDATATYPE
+	[UA_TYPES_LINEARCONVERSIONDATATYPE] = table_pack_UA_LinearConversionDataType,
+#endif
+#ifdef UA_TYPES_CONVERSIONLIMITENUM
+	[UA_TYPES_CONVERSIONLIMITENUM] = table_pack_UA_ConversionLimitEnum,
+#endif
+#ifdef UA_TYPES_QUANTITYDIMENSION
+	[UA_TYPES_QUANTITYDIMENSION] = table_pack_UA_QuantityDimension,
+#endif
+#ifdef UA_TYPES_ALARMMASK
+	[UA_TYPES_ALARMMASK] = table_pack_UA_AlarmMask,
+#endif
+#ifdef UA_TYPES_TRUSTLISTVALIDATIONOPTIONS
+	[UA_TYPES_TRUSTLISTVALIDATIONOPTIONS] = table_pack_UA_TrustListValidationOptions,
+#endif
 #ifdef UA_TYPES_TRUSTLISTMASKS
 	[UA_TYPES_TRUSTLISTMASKS] = table_pack_UA_TrustListMasks,
 #endif
@@ -10085,11 +12416,47 @@ static pack_UA pack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_DECIMALDATATYPE
 	[UA_TYPES_DECIMALDATATYPE] = table_pack_UA_DecimalDataType,
 #endif
+#ifdef UA_TYPES_BASECONFIGURATIONDATATYPE
+	[UA_TYPES_BASECONFIGURATIONDATATYPE] = table_pack_UA_BaseConfigurationDataType,
+#endif
+#ifdef UA_TYPES_BASECONFIGURATIONRECORDDATATYPE
+	[UA_TYPES_BASECONFIGURATIONRECORDDATATYPE] = table_pack_UA_BaseConfigurationRecordDataType,
+#endif
+#ifdef UA_TYPES_CERTIFICATEGROUPDATATYPE
+	[UA_TYPES_CERTIFICATEGROUPDATATYPE] = table_pack_UA_CertificateGroupDataType,
+#endif
+#ifdef UA_TYPES_CONFIGURATIONUPDATETYPE
+	[UA_TYPES_CONFIGURATIONUPDATETYPE] = table_pack_UA_ConfigurationUpdateType,
+#endif
+#ifdef UA_TYPES_TRANSACTIONERRORTYPE
+	[UA_TYPES_TRANSACTIONERRORTYPE] = table_pack_UA_TransactionErrorType,
+#endif
+#ifdef UA_TYPES_ENDPOINTDATATYPE
+	[UA_TYPES_ENDPOINTDATATYPE] = table_pack_UA_EndpointDataType,
+#endif
+#ifdef UA_TYPES_SERVERENDPOINTDATATYPE
+	[UA_TYPES_SERVERENDPOINTDATATYPE] = table_pack_UA_ServerEndpointDataType,
+#endif
+#ifdef UA_TYPES_SERVICECERTIFICATEDATATYPE
+	[UA_TYPES_SERVICECERTIFICATEDATATYPE] = table_pack_UA_ServiceCertificateDataType,
+#endif
+#ifdef UA_TYPES_AUTHORIZATIONSERVICECONFIGURATIONDATATYPE
+	[UA_TYPES_AUTHORIZATIONSERVICECONFIGURATIONDATATYPE] = table_pack_UA_AuthorizationServiceConfigurationDataType,
+#endif
 #ifdef UA_TYPES_DATATYPEDESCRIPTION
 	[UA_TYPES_DATATYPEDESCRIPTION] = table_pack_UA_DataTypeDescription,
 #endif
 #ifdef UA_TYPES_SIMPLETYPEDESCRIPTION
 	[UA_TYPES_SIMPLETYPEDESCRIPTION] = table_pack_UA_SimpleTypeDescription,
+#endif
+#ifdef UA_TYPES_PORTABLEQUALIFIEDNAME
+	[UA_TYPES_PORTABLEQUALIFIEDNAME] = table_pack_UA_PortableQualifiedName,
+#endif
+#ifdef UA_TYPES_PORTABLENODEID
+	[UA_TYPES_PORTABLENODEID] = table_pack_UA_PortableNodeId,
+#endif
+#ifdef UA_TYPES_UNSIGNEDRATIONALNUMBER
+	[UA_TYPES_UNSIGNEDRATIONALNUMBER] = table_pack_UA_UnsignedRationalNumber,
 #endif
 #ifdef UA_TYPES_PUBSUBSTATE
 	[UA_TYPES_PUBSUBSTATE] = table_pack_UA_PubSubState,
@@ -10106,6 +12473,18 @@ static pack_UA pack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_PUBLISHEDDATAITEMSDATATYPE
 	[UA_TYPES_PUBLISHEDDATAITEMSDATATYPE] = table_pack_UA_PublishedDataItemsDataType,
 #endif
+#ifdef UA_TYPES_PUBLISHEDDATASETCUSTOMSOURCEDATATYPE
+	[UA_TYPES_PUBLISHEDDATASETCUSTOMSOURCEDATATYPE] = table_pack_UA_PublishedDataSetCustomSourceDataType,
+#endif
+#ifdef UA_TYPES_ACTIONTARGETDATATYPE
+	[UA_TYPES_ACTIONTARGETDATATYPE] = table_pack_UA_ActionTargetDataType,
+#endif
+#ifdef UA_TYPES_ACTIONSTATE
+	[UA_TYPES_ACTIONSTATE] = table_pack_UA_ActionState,
+#endif
+#ifdef UA_TYPES_ACTIONMETHODDATATYPE
+	[UA_TYPES_ACTIONMETHODDATATYPE] = table_pack_UA_ActionMethodDataType,
+#endif
 #ifdef UA_TYPES_DATASETFIELDCONTENTMASK
 	[UA_TYPES_DATASETFIELDCONTENTMASK] = table_pack_UA_DataSetFieldContentMask,
 #endif
@@ -10120,6 +12499,9 @@ static pack_UA pack_UA_table[UA_TYPES_COUNT] = {
 #endif
 #ifdef UA_TYPES_OVERRIDEVALUEHANDLING
 	[UA_TYPES_OVERRIDEVALUEHANDLING] = table_pack_UA_OverrideValueHandling,
+#endif
+#ifdef UA_TYPES_STANDALONESUBSCRIBEDDATASETREFDATATYPE
+	[UA_TYPES_STANDALONESUBSCRIBEDDATASETREFDATATYPE] = table_pack_UA_StandaloneSubscribedDataSetRefDataType,
 #endif
 #ifdef UA_TYPES_DATASETORDERINGTYPE
 	[UA_TYPES_DATASETORDERINGTYPE] = table_pack_UA_DataSetOrderingType,
@@ -10154,11 +12536,29 @@ static pack_UA pack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_JSONDATASETREADERMESSAGEDATATYPE
 	[UA_TYPES_JSONDATASETREADERMESSAGEDATATYPE] = table_pack_UA_JsonDataSetReaderMessageDataType,
 #endif
+#ifdef UA_TYPES_TRANSMITQOSPRIORITYDATATYPE
+	[UA_TYPES_TRANSMITQOSPRIORITYDATATYPE] = table_pack_UA_TransmitQosPriorityDataType,
+#endif
+#ifdef UA_TYPES_RECEIVEQOSPRIORITYDATATYPE
+	[UA_TYPES_RECEIVEQOSPRIORITYDATATYPE] = table_pack_UA_ReceiveQosPriorityDataType,
+#endif
 #ifdef UA_TYPES_DATAGRAMCONNECTIONTRANSPORTDATATYPE
 	[UA_TYPES_DATAGRAMCONNECTIONTRANSPORTDATATYPE] = table_pack_UA_DatagramConnectionTransportDataType,
 #endif
+#ifdef UA_TYPES_DATAGRAMCONNECTIONTRANSPORT2DATATYPE
+	[UA_TYPES_DATAGRAMCONNECTIONTRANSPORT2DATATYPE] = table_pack_UA_DatagramConnectionTransport2DataType,
+#endif
 #ifdef UA_TYPES_DATAGRAMWRITERGROUPTRANSPORTDATATYPE
 	[UA_TYPES_DATAGRAMWRITERGROUPTRANSPORTDATATYPE] = table_pack_UA_DatagramWriterGroupTransportDataType,
+#endif
+#ifdef UA_TYPES_DATAGRAMWRITERGROUPTRANSPORT2DATATYPE
+	[UA_TYPES_DATAGRAMWRITERGROUPTRANSPORT2DATATYPE] = table_pack_UA_DatagramWriterGroupTransport2DataType,
+#endif
+#ifdef UA_TYPES_DATAGRAMDATASETREADERTRANSPORTDATATYPE
+	[UA_TYPES_DATAGRAMDATASETREADERTRANSPORTDATATYPE] = table_pack_UA_DatagramDataSetReaderTransportDataType,
+#endif
+#ifdef UA_TYPES_DTLSPUBSUBCONNECTIONDATATYPE
+	[UA_TYPES_DTLSPUBSUBCONNECTIONDATATYPE] = table_pack_UA_DtlsPubSubConnectionDataType,
 #endif
 #ifdef UA_TYPES_BROKERCONNECTIONTRANSPORTDATATYPE
 	[UA_TYPES_BROKERCONNECTIONTRANSPORTDATATYPE] = table_pack_UA_BrokerConnectionTransportDataType,
@@ -10175,14 +12575,53 @@ static pack_UA pack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_BROKERDATASETREADERTRANSPORTDATATYPE
 	[UA_TYPES_BROKERDATASETREADERTRANSPORTDATATYPE] = table_pack_UA_BrokerDataSetReaderTransportDataType,
 #endif
+#ifdef UA_TYPES_PUBSUBCONFIGURATIONREFMASK
+	[UA_TYPES_PUBSUBCONFIGURATIONREFMASK] = table_pack_UA_PubSubConfigurationRefMask,
+#endif
+#ifdef UA_TYPES_PUBSUBCONFIGURATIONREFDATATYPE
+	[UA_TYPES_PUBSUBCONFIGURATIONREFDATATYPE] = table_pack_UA_PubSubConfigurationRefDataType,
+#endif
+#ifdef UA_TYPES_PUBSUBCONFIGURATIONVALUEDATATYPE
+	[UA_TYPES_PUBSUBCONFIGURATIONVALUEDATATYPE] = table_pack_UA_PubSubConfigurationValueDataType,
+#endif
 #ifdef UA_TYPES_DIAGNOSTICSLEVEL
 	[UA_TYPES_DIAGNOSTICSLEVEL] = table_pack_UA_DiagnosticsLevel,
 #endif
 #ifdef UA_TYPES_PUBSUBDIAGNOSTICSCOUNTERCLASSIFICATION
 	[UA_TYPES_PUBSUBDIAGNOSTICSCOUNTERCLASSIFICATION] = table_pack_UA_PubSubDiagnosticsCounterClassification,
 #endif
+#ifdef UA_TYPES_JSONNETWORKMESSAGE
+	[UA_TYPES_JSONNETWORKMESSAGE] = table_pack_UA_JsonNetworkMessage,
+#endif
+#ifdef UA_TYPES_JSONDATASETMESSAGE
+	[UA_TYPES_JSONDATASETMESSAGE] = table_pack_UA_JsonDataSetMessage,
+#endif
+#ifdef UA_TYPES_JSONSTATUSMESSAGE
+	[UA_TYPES_JSONSTATUSMESSAGE] = table_pack_UA_JsonStatusMessage,
+#endif
+#ifdef UA_TYPES_JSONACTIONNETWORKMESSAGE
+	[UA_TYPES_JSONACTIONNETWORKMESSAGE] = table_pack_UA_JsonActionNetworkMessage,
+#endif
+#ifdef UA_TYPES_JSONACTIONREQUESTMESSAGE
+	[UA_TYPES_JSONACTIONREQUESTMESSAGE] = table_pack_UA_JsonActionRequestMessage,
+#endif
+#ifdef UA_TYPES_JSONACTIONRESPONSEMESSAGE
+	[UA_TYPES_JSONACTIONRESPONSEMESSAGE] = table_pack_UA_JsonActionResponseMessage,
+#endif
 #ifdef UA_TYPES_ALIASNAMEDATATYPE
 	[UA_TYPES_ALIASNAMEDATATYPE] = table_pack_UA_AliasNameDataType,
+#endif
+#ifdef UA_TYPES_PASSWORDOPTIONSMASK
+	[UA_TYPES_PASSWORDOPTIONSMASK] = table_pack_UA_PasswordOptionsMask,
+#endif
+#ifdef UA_TYPES_USERCONFIGURATIONMASK
+	[UA_TYPES_USERCONFIGURATIONMASK] = table_pack_UA_UserConfigurationMask,
+#endif
+#ifdef UA_TYPES_USERMANAGEMENTDATATYPE
+	[UA_TYPES_USERMANAGEMENTDATATYPE] = table_pack_UA_UserManagementDataType,
+#endif
+#ifdef UA_TYPES_ENCODEDTICKET
+	[UA_TYPES_ENCODEDTICKET] = table_pack_UA_EncodedTicket,
 #endif
 #ifdef UA_TYPES_DUPLEX
 	[UA_TYPES_DUPLEX] = table_pack_UA_Duplex,
@@ -10208,8 +12647,47 @@ static pack_UA pack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_TSNLISTENERSTATUS
 	[UA_TYPES_TSNLISTENERSTATUS] = table_pack_UA_TsnListenerStatus,
 #endif
-#ifdef UA_TYPES_UNSIGNEDRATIONALNUMBER
-	[UA_TYPES_UNSIGNEDRATIONALNUMBER] = table_pack_UA_UnsignedRationalNumber,
+#ifdef UA_TYPES_CHASSISIDSUBTYPE
+	[UA_TYPES_CHASSISIDSUBTYPE] = table_pack_UA_ChassisIdSubtype,
+#endif
+#ifdef UA_TYPES_PORTIDSUBTYPE
+	[UA_TYPES_PORTIDSUBTYPE] = table_pack_UA_PortIdSubtype,
+#endif
+#ifdef UA_TYPES_MANADDRIFSUBTYPE
+	[UA_TYPES_MANADDRIFSUBTYPE] = table_pack_UA_ManAddrIfSubtype,
+#endif
+#ifdef UA_TYPES_PRIORITYMAPPINGENTRYTYPE
+	[UA_TYPES_PRIORITYMAPPINGENTRYTYPE] = table_pack_UA_PriorityMappingEntryType,
+#endif
+#ifdef UA_TYPES_LLDPMANAGEMENTADDRESSTXPORTTYPE
+	[UA_TYPES_LLDPMANAGEMENTADDRESSTXPORTTYPE] = table_pack_UA_LldpManagementAddressTxPortType,
+#endif
+#ifdef UA_TYPES_LLDPMANAGEMENTADDRESSTYPE
+	[UA_TYPES_LLDPMANAGEMENTADDRESSTYPE] = table_pack_UA_LldpManagementAddressType,
+#endif
+#ifdef UA_TYPES_LLDPTLVTYPE
+	[UA_TYPES_LLDPTLVTYPE] = table_pack_UA_LldpTlvType,
+#endif
+#ifdef UA_TYPES_LLDPSYSTEMCAPABILITIESMAP
+	[UA_TYPES_LLDPSYSTEMCAPABILITIESMAP] = table_pack_UA_LldpSystemCapabilitiesMap,
+#endif
+#ifdef UA_TYPES_REFERENCEDESCRIPTIONDATATYPE
+	[UA_TYPES_REFERENCEDESCRIPTIONDATATYPE] = table_pack_UA_ReferenceDescriptionDataType,
+#endif
+#ifdef UA_TYPES_REFERENCELISTENTRYDATATYPE
+	[UA_TYPES_REFERENCELISTENTRYDATATYPE] = table_pack_UA_ReferenceListEntryDataType,
+#endif
+#ifdef UA_TYPES_SPANCONTEXTDATATYPE
+	[UA_TYPES_SPANCONTEXTDATATYPE] = table_pack_UA_SpanContextDataType,
+#endif
+#ifdef UA_TYPES_TRACECONTEXTDATATYPE
+	[UA_TYPES_TRACECONTEXTDATATYPE] = table_pack_UA_TraceContextDataType,
+#endif
+#ifdef UA_TYPES_NAMEVALUEPAIR
+	[UA_TYPES_NAMEVALUEPAIR] = table_pack_UA_NameValuePair,
+#endif
+#ifdef UA_TYPES_LOGRECORDMASK
+	[UA_TYPES_LOGRECORDMASK] = table_pack_UA_LogRecordMask,
 #endif
 #ifdef UA_TYPES_IDTYPE
 	[UA_TYPES_IDTYPE] = table_pack_UA_IdType,
@@ -10673,6 +13151,12 @@ static pack_UA pack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_HISTORYREADRESULT
 	[UA_TYPES_HISTORYREADRESULT] = table_pack_UA_HistoryReadResult,
 #endif
+#ifdef UA_TYPES_SORTORDERTYPE
+	[UA_TYPES_SORTORDERTYPE] = table_pack_UA_SortOrderType,
+#endif
+#ifdef UA_TYPES_SORTRULEELEMENT
+	[UA_TYPES_SORTRULEELEMENT] = table_pack_UA_SortRuleElement,
+#endif
 #ifdef UA_TYPES_READRAWMODIFIEDDETAILS
 	[UA_TYPES_READRAWMODIFIEDDETAILS] = table_pack_UA_ReadRawModifiedDetails,
 #endif
@@ -10964,6 +13448,18 @@ static pack_UA pack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_ENDPOINTTYPE
 	[UA_TYPES_ENDPOINTTYPE] = table_pack_UA_EndpointType,
 #endif
+#ifdef UA_TYPES_CONFIGURATIONUPDATETARGETTYPE
+	[UA_TYPES_CONFIGURATIONUPDATETARGETTYPE] = table_pack_UA_ConfigurationUpdateTargetType,
+#endif
+#ifdef UA_TYPES_APPLICATIONIDENTITYDATATYPE
+	[UA_TYPES_APPLICATIONIDENTITYDATATYPE] = table_pack_UA_ApplicationIdentityDataType,
+#endif
+#ifdef UA_TYPES_SECURITYSETTINGSDATATYPE
+	[UA_TYPES_SECURITYSETTINGSDATATYPE] = table_pack_UA_SecuritySettingsDataType,
+#endif
+#ifdef UA_TYPES_USERTOKENSETTINGSDATATYPE
+	[UA_TYPES_USERTOKENSETTINGSDATATYPE] = table_pack_UA_UserTokenSettingsDataType,
+#endif
 #ifdef UA_TYPES_STRUCTUREDESCRIPTION
 	[UA_TYPES_STRUCTUREDESCRIPTION] = table_pack_UA_StructureDescription,
 #endif
@@ -10985,11 +13481,35 @@ static pack_UA pack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_SUBSCRIBEDDATASETMIRRORDATATYPE
 	[UA_TYPES_SUBSCRIBEDDATASETMIRRORDATATYPE] = table_pack_UA_SubscribedDataSetMirrorDataType,
 #endif
+#ifdef UA_TYPES_SECURITYGROUPDATATYPE
+	[UA_TYPES_SECURITYGROUPDATATYPE] = table_pack_UA_SecurityGroupDataType,
+#endif
+#ifdef UA_TYPES_PUBSUBKEYPUSHTARGETDATATYPE
+	[UA_TYPES_PUBSUBKEYPUSHTARGETDATATYPE] = table_pack_UA_PubSubKeyPushTargetDataType,
+#endif
+#ifdef UA_TYPES_JSONAPPLICATIONDESCRIPTIONMESSAGE
+	[UA_TYPES_JSONAPPLICATIONDESCRIPTIONMESSAGE] = table_pack_UA_JsonApplicationDescriptionMessage,
+#endif
+#ifdef UA_TYPES_JSONSERVERENDPOINTSMESSAGE
+	[UA_TYPES_JSONSERVERENDPOINTSMESSAGE] = table_pack_UA_JsonServerEndpointsMessage,
+#endif
+#ifdef UA_TYPES_LOGRECORD
+	[UA_TYPES_LOGRECORD] = table_pack_UA_LogRecord,
+#endif
+#ifdef UA_TYPES_LOGRECORDSDATATYPE
+	[UA_TYPES_LOGRECORDSDATATYPE] = table_pack_UA_LogRecordsDataType,
+#endif
 #ifdef UA_TYPES_ENUMDEFINITION
 	[UA_TYPES_ENUMDEFINITION] = table_pack_UA_EnumDefinition,
 #endif
 #ifdef UA_TYPES_READEVENTDETAILS
 	[UA_TYPES_READEVENTDETAILS] = table_pack_UA_ReadEventDetails,
+#endif
+#ifdef UA_TYPES_READEVENTDETAILS2
+	[UA_TYPES_READEVENTDETAILS2] = table_pack_UA_ReadEventDetails2,
+#endif
+#ifdef UA_TYPES_READEVENTDETAILSSORTED
+	[UA_TYPES_READEVENTDETAILSSORTED] = table_pack_UA_ReadEventDetailsSorted,
 #endif
 #ifdef UA_TYPES_READPROCESSEDDETAILS
 	[UA_TYPES_READPROCESSEDDETAILS] = table_pack_UA_ReadProcessedDetails,
@@ -11003,6 +13523,9 @@ static pack_UA pack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_HISTORYEVENT
 	[UA_TYPES_HISTORYEVENT] = table_pack_UA_HistoryEvent,
 #endif
+#ifdef UA_TYPES_HISTORYMODIFIEDEVENT
+	[UA_TYPES_HISTORYMODIFIEDEVENT] = table_pack_UA_HistoryModifiedEvent,
+#endif
 #ifdef UA_TYPES_UPDATEEVENTDETAILS
 	[UA_TYPES_UPDATEEVENTDETAILS] = table_pack_UA_UpdateEventDetails,
 #endif
@@ -11014,6 +13537,9 @@ static pack_UA pack_UA_table[UA_TYPES_COUNT] = {
 #endif
 #ifdef UA_TYPES_SESSIONDIAGNOSTICSDATATYPE
 	[UA_TYPES_SESSIONDIAGNOSTICSDATATYPE] = table_pack_UA_SessionDiagnosticsDataType,
+#endif
+#ifdef UA_TYPES_APPLICATIONCONFIGURATIONDATATYPE
+	[UA_TYPES_APPLICATIONCONFIGURATIONDATATYPE] = table_pack_UA_ApplicationConfigurationDataType,
 #endif
 #ifdef UA_TYPES_ENUMDESCRIPTION
 	[UA_TYPES_ENUMDESCRIPTION] = table_pack_UA_EnumDescription,
@@ -11027,11 +13553,26 @@ static pack_UA pack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_PUBLISHEDDATASETDATATYPE
 	[UA_TYPES_PUBLISHEDDATASETDATATYPE] = table_pack_UA_PublishedDataSetDataType,
 #endif
+#ifdef UA_TYPES_PUBLISHEDACTIONDATATYPE
+	[UA_TYPES_PUBLISHEDACTIONDATATYPE] = table_pack_UA_PublishedActionDataType,
+#endif
+#ifdef UA_TYPES_PUBLISHEDACTIONMETHODDATATYPE
+	[UA_TYPES_PUBLISHEDACTIONMETHODDATATYPE] = table_pack_UA_PublishedActionMethodDataType,
+#endif
 #ifdef UA_TYPES_DATASETREADERDATATYPE
 	[UA_TYPES_DATASETREADERDATATYPE] = table_pack_UA_DataSetReaderDataType,
 #endif
 #ifdef UA_TYPES_TARGETVARIABLESDATATYPE
 	[UA_TYPES_TARGETVARIABLESDATATYPE] = table_pack_UA_TargetVariablesDataType,
+#endif
+#ifdef UA_TYPES_STANDALONESUBSCRIBEDDATASETDATATYPE
+	[UA_TYPES_STANDALONESUBSCRIBEDDATASETDATATYPE] = table_pack_UA_StandaloneSubscribedDataSetDataType,
+#endif
+#ifdef UA_TYPES_JSONDATASETMETADATAMESSAGE
+	[UA_TYPES_JSONDATASETMETADATAMESSAGE] = table_pack_UA_JsonDataSetMetaDataMessage,
+#endif
+#ifdef UA_TYPES_JSONACTIONMETADATAMESSAGE
+	[UA_TYPES_JSONACTIONMETADATAMESSAGE] = table_pack_UA_JsonActionMetaDataMessage,
 #endif
 #ifdef UA_TYPES_DATATYPESCHEMAHEADER
 	[UA_TYPES_DATATYPESCHEMAHEADER] = table_pack_UA_DataTypeSchemaHeader,
@@ -11044,6 +13585,15 @@ static pack_UA pack_UA_table[UA_TYPES_COUNT] = {
 #endif
 #ifdef UA_TYPES_PUBSUBCONFIGURATIONDATATYPE
 	[UA_TYPES_PUBSUBCONFIGURATIONDATATYPE] = table_pack_UA_PubSubConfigurationDataType,
+#endif
+#ifdef UA_TYPES_PUBSUBCONFIGURATION2DATATYPE
+	[UA_TYPES_PUBSUBCONFIGURATION2DATATYPE] = table_pack_UA_PubSubConfiguration2DataType,
+#endif
+#ifdef UA_TYPES_JSONPUBSUBCONNECTIONMESSAGE
+	[UA_TYPES_JSONPUBSUBCONNECTIONMESSAGE] = table_pack_UA_JsonPubSubConnectionMessage,
+#endif
+#ifdef UA_TYPES_JSONACTIONRESPONDERMESSAGE
+	[UA_TYPES_JSONACTIONRESPONDERMESSAGE] = table_pack_UA_JsonActionResponderMessage,
 #endif
 };
 
@@ -11144,8 +13694,17 @@ static unpack_UA unpack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_AUDIODATATYPE
 	[UA_TYPES_AUDIODATATYPE] = table_unpack_UA_AudioDataType,
 #endif
+#ifdef UA_TYPES_URISTRING
+	[UA_TYPES_URISTRING] = table_unpack_UA_UriString,
+#endif
+#ifdef UA_TYPES_REDUNDANTSERVERMODE
+	[UA_TYPES_REDUNDANTSERVERMODE] = table_unpack_UA_RedundantServerMode,
+#endif
 #ifdef UA_TYPES_BITFIELDMASKDATATYPE
 	[UA_TYPES_BITFIELDMASKDATATYPE] = table_unpack_UA_BitFieldMaskDataType,
+#endif
+#ifdef UA_TYPES_SEMANTICVERSIONSTRING
+	[UA_TYPES_SEMANTICVERSIONSTRING] = table_unpack_UA_SemanticVersionString,
 #endif
 #ifdef UA_TYPES_KEYVALUEPAIR
 	[UA_TYPES_KEYVALUEPAIR] = table_unpack_UA_KeyValuePair,
@@ -11155,6 +13714,15 @@ static unpack_UA unpack_UA_table[UA_TYPES_COUNT] = {
 #endif
 #ifdef UA_TYPES_EPHEMERALKEYTYPE
 	[UA_TYPES_EPHEMERALKEYTYPE] = table_unpack_UA_EphemeralKeyType,
+#endif
+#ifdef UA_TYPES_HANDLE
+	[UA_TYPES_HANDLE] = table_unpack_UA_Handle,
+#endif
+#ifdef UA_TYPES_TRIMMEDSTRING
+	[UA_TYPES_TRIMMEDSTRING] = table_unpack_UA_TrimmedString,
+#endif
+#ifdef UA_TYPES_BITFIELDDEFINITION
+	[UA_TYPES_BITFIELDDEFINITION] = table_unpack_UA_BitFieldDefinition,
 #endif
 #ifdef UA_TYPES_RATIONALNUMBER
 	[UA_TYPES_RATIONALNUMBER] = table_unpack_UA_RationalNumber,
@@ -11183,6 +13751,24 @@ static unpack_UA unpack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_CURRENCYUNITTYPE
 	[UA_TYPES_CURRENCYUNITTYPE] = table_unpack_UA_CurrencyUnitType,
 #endif
+#ifdef UA_TYPES_ANNOTATIONDATATYPE
+	[UA_TYPES_ANNOTATIONDATATYPE] = table_unpack_UA_AnnotationDataType,
+#endif
+#ifdef UA_TYPES_LINEARCONVERSIONDATATYPE
+	[UA_TYPES_LINEARCONVERSIONDATATYPE] = table_unpack_UA_LinearConversionDataType,
+#endif
+#ifdef UA_TYPES_CONVERSIONLIMITENUM
+	[UA_TYPES_CONVERSIONLIMITENUM] = table_unpack_UA_ConversionLimitEnum,
+#endif
+#ifdef UA_TYPES_QUANTITYDIMENSION
+	[UA_TYPES_QUANTITYDIMENSION] = table_unpack_UA_QuantityDimension,
+#endif
+#ifdef UA_TYPES_ALARMMASK
+	[UA_TYPES_ALARMMASK] = table_unpack_UA_AlarmMask,
+#endif
+#ifdef UA_TYPES_TRUSTLISTVALIDATIONOPTIONS
+	[UA_TYPES_TRUSTLISTVALIDATIONOPTIONS] = table_unpack_UA_TrustListValidationOptions,
+#endif
 #ifdef UA_TYPES_TRUSTLISTMASKS
 	[UA_TYPES_TRUSTLISTMASKS] = table_unpack_UA_TrustListMasks,
 #endif
@@ -11192,11 +13778,47 @@ static unpack_UA unpack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_DECIMALDATATYPE
 	[UA_TYPES_DECIMALDATATYPE] = table_unpack_UA_DecimalDataType,
 #endif
+#ifdef UA_TYPES_BASECONFIGURATIONDATATYPE
+	[UA_TYPES_BASECONFIGURATIONDATATYPE] = table_unpack_UA_BaseConfigurationDataType,
+#endif
+#ifdef UA_TYPES_BASECONFIGURATIONRECORDDATATYPE
+	[UA_TYPES_BASECONFIGURATIONRECORDDATATYPE] = table_unpack_UA_BaseConfigurationRecordDataType,
+#endif
+#ifdef UA_TYPES_CERTIFICATEGROUPDATATYPE
+	[UA_TYPES_CERTIFICATEGROUPDATATYPE] = table_unpack_UA_CertificateGroupDataType,
+#endif
+#ifdef UA_TYPES_CONFIGURATIONUPDATETYPE
+	[UA_TYPES_CONFIGURATIONUPDATETYPE] = table_unpack_UA_ConfigurationUpdateType,
+#endif
+#ifdef UA_TYPES_TRANSACTIONERRORTYPE
+	[UA_TYPES_TRANSACTIONERRORTYPE] = table_unpack_UA_TransactionErrorType,
+#endif
+#ifdef UA_TYPES_ENDPOINTDATATYPE
+	[UA_TYPES_ENDPOINTDATATYPE] = table_unpack_UA_EndpointDataType,
+#endif
+#ifdef UA_TYPES_SERVERENDPOINTDATATYPE
+	[UA_TYPES_SERVERENDPOINTDATATYPE] = table_unpack_UA_ServerEndpointDataType,
+#endif
+#ifdef UA_TYPES_SERVICECERTIFICATEDATATYPE
+	[UA_TYPES_SERVICECERTIFICATEDATATYPE] = table_unpack_UA_ServiceCertificateDataType,
+#endif
+#ifdef UA_TYPES_AUTHORIZATIONSERVICECONFIGURATIONDATATYPE
+	[UA_TYPES_AUTHORIZATIONSERVICECONFIGURATIONDATATYPE] = table_unpack_UA_AuthorizationServiceConfigurationDataType,
+#endif
 #ifdef UA_TYPES_DATATYPEDESCRIPTION
 	[UA_TYPES_DATATYPEDESCRIPTION] = table_unpack_UA_DataTypeDescription,
 #endif
 #ifdef UA_TYPES_SIMPLETYPEDESCRIPTION
 	[UA_TYPES_SIMPLETYPEDESCRIPTION] = table_unpack_UA_SimpleTypeDescription,
+#endif
+#ifdef UA_TYPES_PORTABLEQUALIFIEDNAME
+	[UA_TYPES_PORTABLEQUALIFIEDNAME] = table_unpack_UA_PortableQualifiedName,
+#endif
+#ifdef UA_TYPES_PORTABLENODEID
+	[UA_TYPES_PORTABLENODEID] = table_unpack_UA_PortableNodeId,
+#endif
+#ifdef UA_TYPES_UNSIGNEDRATIONALNUMBER
+	[UA_TYPES_UNSIGNEDRATIONALNUMBER] = table_unpack_UA_UnsignedRationalNumber,
 #endif
 #ifdef UA_TYPES_PUBSUBSTATE
 	[UA_TYPES_PUBSUBSTATE] = table_unpack_UA_PubSubState,
@@ -11213,6 +13835,18 @@ static unpack_UA unpack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_PUBLISHEDDATAITEMSDATATYPE
 	[UA_TYPES_PUBLISHEDDATAITEMSDATATYPE] = table_unpack_UA_PublishedDataItemsDataType,
 #endif
+#ifdef UA_TYPES_PUBLISHEDDATASETCUSTOMSOURCEDATATYPE
+	[UA_TYPES_PUBLISHEDDATASETCUSTOMSOURCEDATATYPE] = table_unpack_UA_PublishedDataSetCustomSourceDataType,
+#endif
+#ifdef UA_TYPES_ACTIONTARGETDATATYPE
+	[UA_TYPES_ACTIONTARGETDATATYPE] = table_unpack_UA_ActionTargetDataType,
+#endif
+#ifdef UA_TYPES_ACTIONSTATE
+	[UA_TYPES_ACTIONSTATE] = table_unpack_UA_ActionState,
+#endif
+#ifdef UA_TYPES_ACTIONMETHODDATATYPE
+	[UA_TYPES_ACTIONMETHODDATATYPE] = table_unpack_UA_ActionMethodDataType,
+#endif
 #ifdef UA_TYPES_DATASETFIELDCONTENTMASK
 	[UA_TYPES_DATASETFIELDCONTENTMASK] = table_unpack_UA_DataSetFieldContentMask,
 #endif
@@ -11227,6 +13861,9 @@ static unpack_UA unpack_UA_table[UA_TYPES_COUNT] = {
 #endif
 #ifdef UA_TYPES_OVERRIDEVALUEHANDLING
 	[UA_TYPES_OVERRIDEVALUEHANDLING] = table_unpack_UA_OverrideValueHandling,
+#endif
+#ifdef UA_TYPES_STANDALONESUBSCRIBEDDATASETREFDATATYPE
+	[UA_TYPES_STANDALONESUBSCRIBEDDATASETREFDATATYPE] = table_unpack_UA_StandaloneSubscribedDataSetRefDataType,
 #endif
 #ifdef UA_TYPES_DATASETORDERINGTYPE
 	[UA_TYPES_DATASETORDERINGTYPE] = table_unpack_UA_DataSetOrderingType,
@@ -11261,11 +13898,29 @@ static unpack_UA unpack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_JSONDATASETREADERMESSAGEDATATYPE
 	[UA_TYPES_JSONDATASETREADERMESSAGEDATATYPE] = table_unpack_UA_JsonDataSetReaderMessageDataType,
 #endif
+#ifdef UA_TYPES_TRANSMITQOSPRIORITYDATATYPE
+	[UA_TYPES_TRANSMITQOSPRIORITYDATATYPE] = table_unpack_UA_TransmitQosPriorityDataType,
+#endif
+#ifdef UA_TYPES_RECEIVEQOSPRIORITYDATATYPE
+	[UA_TYPES_RECEIVEQOSPRIORITYDATATYPE] = table_unpack_UA_ReceiveQosPriorityDataType,
+#endif
 #ifdef UA_TYPES_DATAGRAMCONNECTIONTRANSPORTDATATYPE
 	[UA_TYPES_DATAGRAMCONNECTIONTRANSPORTDATATYPE] = table_unpack_UA_DatagramConnectionTransportDataType,
 #endif
+#ifdef UA_TYPES_DATAGRAMCONNECTIONTRANSPORT2DATATYPE
+	[UA_TYPES_DATAGRAMCONNECTIONTRANSPORT2DATATYPE] = table_unpack_UA_DatagramConnectionTransport2DataType,
+#endif
 #ifdef UA_TYPES_DATAGRAMWRITERGROUPTRANSPORTDATATYPE
 	[UA_TYPES_DATAGRAMWRITERGROUPTRANSPORTDATATYPE] = table_unpack_UA_DatagramWriterGroupTransportDataType,
+#endif
+#ifdef UA_TYPES_DATAGRAMWRITERGROUPTRANSPORT2DATATYPE
+	[UA_TYPES_DATAGRAMWRITERGROUPTRANSPORT2DATATYPE] = table_unpack_UA_DatagramWriterGroupTransport2DataType,
+#endif
+#ifdef UA_TYPES_DATAGRAMDATASETREADERTRANSPORTDATATYPE
+	[UA_TYPES_DATAGRAMDATASETREADERTRANSPORTDATATYPE] = table_unpack_UA_DatagramDataSetReaderTransportDataType,
+#endif
+#ifdef UA_TYPES_DTLSPUBSUBCONNECTIONDATATYPE
+	[UA_TYPES_DTLSPUBSUBCONNECTIONDATATYPE] = table_unpack_UA_DtlsPubSubConnectionDataType,
 #endif
 #ifdef UA_TYPES_BROKERCONNECTIONTRANSPORTDATATYPE
 	[UA_TYPES_BROKERCONNECTIONTRANSPORTDATATYPE] = table_unpack_UA_BrokerConnectionTransportDataType,
@@ -11282,14 +13937,53 @@ static unpack_UA unpack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_BROKERDATASETREADERTRANSPORTDATATYPE
 	[UA_TYPES_BROKERDATASETREADERTRANSPORTDATATYPE] = table_unpack_UA_BrokerDataSetReaderTransportDataType,
 #endif
+#ifdef UA_TYPES_PUBSUBCONFIGURATIONREFMASK
+	[UA_TYPES_PUBSUBCONFIGURATIONREFMASK] = table_unpack_UA_PubSubConfigurationRefMask,
+#endif
+#ifdef UA_TYPES_PUBSUBCONFIGURATIONREFDATATYPE
+	[UA_TYPES_PUBSUBCONFIGURATIONREFDATATYPE] = table_unpack_UA_PubSubConfigurationRefDataType,
+#endif
+#ifdef UA_TYPES_PUBSUBCONFIGURATIONVALUEDATATYPE
+	[UA_TYPES_PUBSUBCONFIGURATIONVALUEDATATYPE] = table_unpack_UA_PubSubConfigurationValueDataType,
+#endif
 #ifdef UA_TYPES_DIAGNOSTICSLEVEL
 	[UA_TYPES_DIAGNOSTICSLEVEL] = table_unpack_UA_DiagnosticsLevel,
 #endif
 #ifdef UA_TYPES_PUBSUBDIAGNOSTICSCOUNTERCLASSIFICATION
 	[UA_TYPES_PUBSUBDIAGNOSTICSCOUNTERCLASSIFICATION] = table_unpack_UA_PubSubDiagnosticsCounterClassification,
 #endif
+#ifdef UA_TYPES_JSONNETWORKMESSAGE
+	[UA_TYPES_JSONNETWORKMESSAGE] = table_unpack_UA_JsonNetworkMessage,
+#endif
+#ifdef UA_TYPES_JSONDATASETMESSAGE
+	[UA_TYPES_JSONDATASETMESSAGE] = table_unpack_UA_JsonDataSetMessage,
+#endif
+#ifdef UA_TYPES_JSONSTATUSMESSAGE
+	[UA_TYPES_JSONSTATUSMESSAGE] = table_unpack_UA_JsonStatusMessage,
+#endif
+#ifdef UA_TYPES_JSONACTIONNETWORKMESSAGE
+	[UA_TYPES_JSONACTIONNETWORKMESSAGE] = table_unpack_UA_JsonActionNetworkMessage,
+#endif
+#ifdef UA_TYPES_JSONACTIONREQUESTMESSAGE
+	[UA_TYPES_JSONACTIONREQUESTMESSAGE] = table_unpack_UA_JsonActionRequestMessage,
+#endif
+#ifdef UA_TYPES_JSONACTIONRESPONSEMESSAGE
+	[UA_TYPES_JSONACTIONRESPONSEMESSAGE] = table_unpack_UA_JsonActionResponseMessage,
+#endif
 #ifdef UA_TYPES_ALIASNAMEDATATYPE
 	[UA_TYPES_ALIASNAMEDATATYPE] = table_unpack_UA_AliasNameDataType,
+#endif
+#ifdef UA_TYPES_PASSWORDOPTIONSMASK
+	[UA_TYPES_PASSWORDOPTIONSMASK] = table_unpack_UA_PasswordOptionsMask,
+#endif
+#ifdef UA_TYPES_USERCONFIGURATIONMASK
+	[UA_TYPES_USERCONFIGURATIONMASK] = table_unpack_UA_UserConfigurationMask,
+#endif
+#ifdef UA_TYPES_USERMANAGEMENTDATATYPE
+	[UA_TYPES_USERMANAGEMENTDATATYPE] = table_unpack_UA_UserManagementDataType,
+#endif
+#ifdef UA_TYPES_ENCODEDTICKET
+	[UA_TYPES_ENCODEDTICKET] = table_unpack_UA_EncodedTicket,
 #endif
 #ifdef UA_TYPES_DUPLEX
 	[UA_TYPES_DUPLEX] = table_unpack_UA_Duplex,
@@ -11315,8 +14009,47 @@ static unpack_UA unpack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_TSNLISTENERSTATUS
 	[UA_TYPES_TSNLISTENERSTATUS] = table_unpack_UA_TsnListenerStatus,
 #endif
-#ifdef UA_TYPES_UNSIGNEDRATIONALNUMBER
-	[UA_TYPES_UNSIGNEDRATIONALNUMBER] = table_unpack_UA_UnsignedRationalNumber,
+#ifdef UA_TYPES_CHASSISIDSUBTYPE
+	[UA_TYPES_CHASSISIDSUBTYPE] = table_unpack_UA_ChassisIdSubtype,
+#endif
+#ifdef UA_TYPES_PORTIDSUBTYPE
+	[UA_TYPES_PORTIDSUBTYPE] = table_unpack_UA_PortIdSubtype,
+#endif
+#ifdef UA_TYPES_MANADDRIFSUBTYPE
+	[UA_TYPES_MANADDRIFSUBTYPE] = table_unpack_UA_ManAddrIfSubtype,
+#endif
+#ifdef UA_TYPES_PRIORITYMAPPINGENTRYTYPE
+	[UA_TYPES_PRIORITYMAPPINGENTRYTYPE] = table_unpack_UA_PriorityMappingEntryType,
+#endif
+#ifdef UA_TYPES_LLDPMANAGEMENTADDRESSTXPORTTYPE
+	[UA_TYPES_LLDPMANAGEMENTADDRESSTXPORTTYPE] = table_unpack_UA_LldpManagementAddressTxPortType,
+#endif
+#ifdef UA_TYPES_LLDPMANAGEMENTADDRESSTYPE
+	[UA_TYPES_LLDPMANAGEMENTADDRESSTYPE] = table_unpack_UA_LldpManagementAddressType,
+#endif
+#ifdef UA_TYPES_LLDPTLVTYPE
+	[UA_TYPES_LLDPTLVTYPE] = table_unpack_UA_LldpTlvType,
+#endif
+#ifdef UA_TYPES_LLDPSYSTEMCAPABILITIESMAP
+	[UA_TYPES_LLDPSYSTEMCAPABILITIESMAP] = table_unpack_UA_LldpSystemCapabilitiesMap,
+#endif
+#ifdef UA_TYPES_REFERENCEDESCRIPTIONDATATYPE
+	[UA_TYPES_REFERENCEDESCRIPTIONDATATYPE] = table_unpack_UA_ReferenceDescriptionDataType,
+#endif
+#ifdef UA_TYPES_REFERENCELISTENTRYDATATYPE
+	[UA_TYPES_REFERENCELISTENTRYDATATYPE] = table_unpack_UA_ReferenceListEntryDataType,
+#endif
+#ifdef UA_TYPES_SPANCONTEXTDATATYPE
+	[UA_TYPES_SPANCONTEXTDATATYPE] = table_unpack_UA_SpanContextDataType,
+#endif
+#ifdef UA_TYPES_TRACECONTEXTDATATYPE
+	[UA_TYPES_TRACECONTEXTDATATYPE] = table_unpack_UA_TraceContextDataType,
+#endif
+#ifdef UA_TYPES_NAMEVALUEPAIR
+	[UA_TYPES_NAMEVALUEPAIR] = table_unpack_UA_NameValuePair,
+#endif
+#ifdef UA_TYPES_LOGRECORDMASK
+	[UA_TYPES_LOGRECORDMASK] = table_unpack_UA_LogRecordMask,
 #endif
 #ifdef UA_TYPES_IDTYPE
 	[UA_TYPES_IDTYPE] = table_unpack_UA_IdType,
@@ -11780,6 +14513,12 @@ static unpack_UA unpack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_HISTORYREADRESULT
 	[UA_TYPES_HISTORYREADRESULT] = table_unpack_UA_HistoryReadResult,
 #endif
+#ifdef UA_TYPES_SORTORDERTYPE
+	[UA_TYPES_SORTORDERTYPE] = table_unpack_UA_SortOrderType,
+#endif
+#ifdef UA_TYPES_SORTRULEELEMENT
+	[UA_TYPES_SORTRULEELEMENT] = table_unpack_UA_SortRuleElement,
+#endif
 #ifdef UA_TYPES_READRAWMODIFIEDDETAILS
 	[UA_TYPES_READRAWMODIFIEDDETAILS] = table_unpack_UA_ReadRawModifiedDetails,
 #endif
@@ -12071,6 +14810,18 @@ static unpack_UA unpack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_ENDPOINTTYPE
 	[UA_TYPES_ENDPOINTTYPE] = table_unpack_UA_EndpointType,
 #endif
+#ifdef UA_TYPES_CONFIGURATIONUPDATETARGETTYPE
+	[UA_TYPES_CONFIGURATIONUPDATETARGETTYPE] = table_unpack_UA_ConfigurationUpdateTargetType,
+#endif
+#ifdef UA_TYPES_APPLICATIONIDENTITYDATATYPE
+	[UA_TYPES_APPLICATIONIDENTITYDATATYPE] = table_unpack_UA_ApplicationIdentityDataType,
+#endif
+#ifdef UA_TYPES_SECURITYSETTINGSDATATYPE
+	[UA_TYPES_SECURITYSETTINGSDATATYPE] = table_unpack_UA_SecuritySettingsDataType,
+#endif
+#ifdef UA_TYPES_USERTOKENSETTINGSDATATYPE
+	[UA_TYPES_USERTOKENSETTINGSDATATYPE] = table_unpack_UA_UserTokenSettingsDataType,
+#endif
 #ifdef UA_TYPES_STRUCTUREDESCRIPTION
 	[UA_TYPES_STRUCTUREDESCRIPTION] = table_unpack_UA_StructureDescription,
 #endif
@@ -12092,11 +14843,35 @@ static unpack_UA unpack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_SUBSCRIBEDDATASETMIRRORDATATYPE
 	[UA_TYPES_SUBSCRIBEDDATASETMIRRORDATATYPE] = table_unpack_UA_SubscribedDataSetMirrorDataType,
 #endif
+#ifdef UA_TYPES_SECURITYGROUPDATATYPE
+	[UA_TYPES_SECURITYGROUPDATATYPE] = table_unpack_UA_SecurityGroupDataType,
+#endif
+#ifdef UA_TYPES_PUBSUBKEYPUSHTARGETDATATYPE
+	[UA_TYPES_PUBSUBKEYPUSHTARGETDATATYPE] = table_unpack_UA_PubSubKeyPushTargetDataType,
+#endif
+#ifdef UA_TYPES_JSONAPPLICATIONDESCRIPTIONMESSAGE
+	[UA_TYPES_JSONAPPLICATIONDESCRIPTIONMESSAGE] = table_unpack_UA_JsonApplicationDescriptionMessage,
+#endif
+#ifdef UA_TYPES_JSONSERVERENDPOINTSMESSAGE
+	[UA_TYPES_JSONSERVERENDPOINTSMESSAGE] = table_unpack_UA_JsonServerEndpointsMessage,
+#endif
+#ifdef UA_TYPES_LOGRECORD
+	[UA_TYPES_LOGRECORD] = table_unpack_UA_LogRecord,
+#endif
+#ifdef UA_TYPES_LOGRECORDSDATATYPE
+	[UA_TYPES_LOGRECORDSDATATYPE] = table_unpack_UA_LogRecordsDataType,
+#endif
 #ifdef UA_TYPES_ENUMDEFINITION
 	[UA_TYPES_ENUMDEFINITION] = table_unpack_UA_EnumDefinition,
 #endif
 #ifdef UA_TYPES_READEVENTDETAILS
 	[UA_TYPES_READEVENTDETAILS] = table_unpack_UA_ReadEventDetails,
+#endif
+#ifdef UA_TYPES_READEVENTDETAILS2
+	[UA_TYPES_READEVENTDETAILS2] = table_unpack_UA_ReadEventDetails2,
+#endif
+#ifdef UA_TYPES_READEVENTDETAILSSORTED
+	[UA_TYPES_READEVENTDETAILSSORTED] = table_unpack_UA_ReadEventDetailsSorted,
 #endif
 #ifdef UA_TYPES_READPROCESSEDDETAILS
 	[UA_TYPES_READPROCESSEDDETAILS] = table_unpack_UA_ReadProcessedDetails,
@@ -12110,6 +14885,9 @@ static unpack_UA unpack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_HISTORYEVENT
 	[UA_TYPES_HISTORYEVENT] = table_unpack_UA_HistoryEvent,
 #endif
+#ifdef UA_TYPES_HISTORYMODIFIEDEVENT
+	[UA_TYPES_HISTORYMODIFIEDEVENT] = table_unpack_UA_HistoryModifiedEvent,
+#endif
 #ifdef UA_TYPES_UPDATEEVENTDETAILS
 	[UA_TYPES_UPDATEEVENTDETAILS] = table_unpack_UA_UpdateEventDetails,
 #endif
@@ -12121,6 +14899,9 @@ static unpack_UA unpack_UA_table[UA_TYPES_COUNT] = {
 #endif
 #ifdef UA_TYPES_SESSIONDIAGNOSTICSDATATYPE
 	[UA_TYPES_SESSIONDIAGNOSTICSDATATYPE] = table_unpack_UA_SessionDiagnosticsDataType,
+#endif
+#ifdef UA_TYPES_APPLICATIONCONFIGURATIONDATATYPE
+	[UA_TYPES_APPLICATIONCONFIGURATIONDATATYPE] = table_unpack_UA_ApplicationConfigurationDataType,
 #endif
 #ifdef UA_TYPES_ENUMDESCRIPTION
 	[UA_TYPES_ENUMDESCRIPTION] = table_unpack_UA_EnumDescription,
@@ -12134,11 +14915,26 @@ static unpack_UA unpack_UA_table[UA_TYPES_COUNT] = {
 #ifdef UA_TYPES_PUBLISHEDDATASETDATATYPE
 	[UA_TYPES_PUBLISHEDDATASETDATATYPE] = table_unpack_UA_PublishedDataSetDataType,
 #endif
+#ifdef UA_TYPES_PUBLISHEDACTIONDATATYPE
+	[UA_TYPES_PUBLISHEDACTIONDATATYPE] = table_unpack_UA_PublishedActionDataType,
+#endif
+#ifdef UA_TYPES_PUBLISHEDACTIONMETHODDATATYPE
+	[UA_TYPES_PUBLISHEDACTIONMETHODDATATYPE] = table_unpack_UA_PublishedActionMethodDataType,
+#endif
 #ifdef UA_TYPES_DATASETREADERDATATYPE
 	[UA_TYPES_DATASETREADERDATATYPE] = table_unpack_UA_DataSetReaderDataType,
 #endif
 #ifdef UA_TYPES_TARGETVARIABLESDATATYPE
 	[UA_TYPES_TARGETVARIABLESDATATYPE] = table_unpack_UA_TargetVariablesDataType,
+#endif
+#ifdef UA_TYPES_STANDALONESUBSCRIBEDDATASETDATATYPE
+	[UA_TYPES_STANDALONESUBSCRIBEDDATASETDATATYPE] = table_unpack_UA_StandaloneSubscribedDataSetDataType,
+#endif
+#ifdef UA_TYPES_JSONDATASETMETADATAMESSAGE
+	[UA_TYPES_JSONDATASETMETADATAMESSAGE] = table_unpack_UA_JsonDataSetMetaDataMessage,
+#endif
+#ifdef UA_TYPES_JSONACTIONMETADATAMESSAGE
+	[UA_TYPES_JSONACTIONMETADATAMESSAGE] = table_unpack_UA_JsonActionMetaDataMessage,
 #endif
 #ifdef UA_TYPES_DATATYPESCHEMAHEADER
 	[UA_TYPES_DATATYPESCHEMAHEADER] = table_unpack_UA_DataTypeSchemaHeader,
@@ -12151,6 +14947,15 @@ static unpack_UA unpack_UA_table[UA_TYPES_COUNT] = {
 #endif
 #ifdef UA_TYPES_PUBSUBCONFIGURATIONDATATYPE
 	[UA_TYPES_PUBSUBCONFIGURATIONDATATYPE] = table_unpack_UA_PubSubConfigurationDataType,
+#endif
+#ifdef UA_TYPES_PUBSUBCONFIGURATION2DATATYPE
+	[UA_TYPES_PUBSUBCONFIGURATION2DATATYPE] = table_unpack_UA_PubSubConfiguration2DataType,
+#endif
+#ifdef UA_TYPES_JSONPUBSUBCONNECTIONMESSAGE
+	[UA_TYPES_JSONPUBSUBCONNECTIONMESSAGE] = table_unpack_UA_JsonPubSubConnectionMessage,
+#endif
+#ifdef UA_TYPES_JSONACTIONRESPONDERMESSAGE
+	[UA_TYPES_JSONACTIONRESPONDERMESSAGE] = table_unpack_UA_JsonActionResponderMessage,
 #endif
 };
 

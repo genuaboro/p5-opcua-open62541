@@ -119,6 +119,16 @@ check_lib(
     libpath		=> $libpath,
     incpath		=> $incpath,
 ) and push @have, uc('UA_ProgramDiagnostic2DataType_StatusResult');
+check_lib(
+    function		=> "
+	UA_SubscriptionDiagnosticsDataType dataType;
+	(void)dataType.eventQueueOverflowCount;",
+    not_execute		=> 1,
+    lib			=> 'open62541',
+    header		=> 'open62541/types.h',
+    libpath		=> $libpath,
+    incpath		=> $incpath,
+) and push @have, uc('UA_SubscriptionDiagnosticsDataType_eventQueueOverflowCount');
 # Enum values have changed between open62541 versions, enum names are
 # not visible to the preprocessor.  Check which ones exist.
 open(my $cfh, '<', 'lib/OPCUA/Open62541/Constant.pm')

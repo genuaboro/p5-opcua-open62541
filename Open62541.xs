@@ -233,6 +233,10 @@ static OPCUA_Open62541_DataType XS_unpack_OPCUA_Open62541_DataType(SV *in)
  * 6.1 Builtin Types
  * 6.5 Generated Data Type Definitions
  */
+#ifndef HAVE_UA_SUBSCRIPTIONDIAGNOSTICSDATATYPE_EVENTQUEUEOVERFLOWCOUNT
+/* Struct field was renamed in newer open62541, Perl hash key uses new name. */
+#define eventQueueOverflowCount eventQueueOverFlowCount
+#endif
 #include "Open62541-packed.xsh"
 
 /* 6.1 Builtin Types, pack and unpack type conversions for builtin types. */
