@@ -2631,6 +2631,10 @@ loggerLogCallback(void *context, UA_LogLevel level, UA_LogCategory category,
 	SV *			categoryName;
 	SV *			message;
 	va_list			vp;
+#ifdef HAVE_UA_STRING_VFORMAT
+	UA_String		str = UA_STRING_NULL;
+	UA_StatusCode		status;
+#endif
 
 	if (!SvOK(logger->lg_log))
 		return;
@@ -2642,11 +2646,23 @@ loggerLogCallback(void *context, UA_LogLevel level, UA_LogCategory category,
 	XS_pack_UA_LogLevel(levelName, level);
 	categoryName = newSV(14);
 	XS_pack_UA_LogCategory(categoryName, category);
+#ifdef HAVE_UA_STRING_VFORMAT
+	/* Log messages use open62541 specific formats like %S and %N. */
+	va_copy(vp, args);
+	status = UA_String_vformat(&str, msg, vp);
+	va_end(vp);
+	if (status == UA_STATUSCODE_GOOD)
+		message = newSVpvn((const char *)str.data, str.length);
+	else
+		message = newSVpv(msg, 0);
+	UA_String_clear(&str);
+#else
 	/* Perl expects a pointer to va_list, so we have to copy it. */
 	va_copy(vp, args);
 	message = newSV(0);
 	sv_vsetpvf(message, msg, &vp);
 	va_end(vp);
+#endif
 
 	PUSHMARK(SP);
 	EXTEND(SP, 4);

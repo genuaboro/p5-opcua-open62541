@@ -142,6 +142,17 @@ check_lib(
     libpath		=> $libpath,
     incpath		=> $incpath,
 ) and push @have, uc('UA_Config_logging');
+check_lib(
+    function		=> "
+	UA_String string;
+	va_list args;
+	(void)UA_String_vformat(&string, \"\", args);",
+    not_execute		=> 1,
+    lib			=> 'open62541',
+    header		=> [qw(stdarg.h open62541/types.h)],
+    libpath		=> $libpath,
+    incpath		=> $incpath,
+) and push @have, uc('UA_String_vformat');
 # Enum values have changed between open62541 versions, enum names are
 # not visible to the preprocessor.  Check which ones exist.
 open(my $cfh, '<', 'lib/OPCUA/Open62541/Constant.pm')
