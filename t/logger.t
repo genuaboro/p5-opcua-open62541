@@ -2,7 +2,7 @@ use strict;
 use warnings;
 use OPCUA::Open62541;
 
-use Test::More tests => 47;
+use Test::More tests => 44;
 use Test::Exception;
 use Test::LeakTrace;
 use Test::NoWarnings;
@@ -34,13 +34,13 @@ sub log {
 	is($log_calls, 1, "log once");
 	is($context, "context", "log context string");
     }
-    cmp_ok($category, '==', 1, "category warning") if $level == 3;
-    cmp_ok($category, '==', 2, "category error") if $level == 4;
-    cmp_ok($category, '==', 3, "category fatal") if $level == 5;
-    is($message, "message", "message warning") if $level == 3;
-    is($message, "number 7", "message error") if $level == 4;
-    is($message, "number 7 string 'foo'", "message fatal") if $level == 5;
-    is($message, "msg args %s", "message info") if $level == 2;
+    cmp_ok($category, '==', 1, "category warning") if $level eq "warn";
+    cmp_ok($category, '==', 2, "category error") if $level eq "error";
+    cmp_ok($category, '==', 3, "category fatal") if $level eq "fatal";
+    is($message, "message", "message warning") if $level eq "warn";
+    is($message, "number 7", "message error") if $level eq "error";
+    is($message, "number 7 string 'foo'", "message fatal") if $level eq "fatal";
+    is($message, "msg args %s", "message info") if $level eq "info";
 }
 
 lives_ok { $logger->setCallback(\&log, "context", undef) }
@@ -75,27 +75,27 @@ warning_like { $logger->logFatal(1, "too %s few %s", "foo") }
 warning_like { $logger->logInfo(1, "wrong %d type %s", "foo", 7) }
     (qr/Argument "foo" isn't numeric in subroutine /, "warn wrong type args");
 
+# Numeric log levels have changed in open62541 1.4, compare the names.
+my @level_names;
 sub log_level_name {
     my ($context, $level, $category, $message) = @_;
 
-    is($level, "trace", "$message trace") if $level == 0;
-    is($level, "debug", "$message debug") if $level == 1;
-    is($level, "info",  "$message info")  if $level == 2;
-    is($level, "warn",  "$message warn")  if $level == 3;
-    is($level, "error", "$message error") if $level == 4;
-    is($level, "fatal", "$message fatal") if $level == 5;
-    is($level, 6,       "$message bad")   if $level == 6;
+    push @level_names, "$level";
 }
 
 $logger->setCallback(\&log_level_name, undef, undef);
 
-# not all tests are execurted, depends on UA_LOGLEVEL define
 $logger->logTrace(  0, "level name");
 $logger->logDebug(  0, "level name");
 $logger->logInfo(   0, "level name");
 $logger->logWarning(0, "level name");
 $logger->logError(  0, "level name");
 $logger->logFatal(  0, "level name");
+# not all levels are logged, depends on UA_LOGLEVEL define
+my @all_level_names = qw(trace debug info warn error fatal);
+is_deeply(\@level_names,
+    [ @all_level_names[@all_level_names - @level_names .. $#all_level_names] ],
+    "level names");
 
 sub log_category_name {
     my ($context, $level, $category, $message) = @_;

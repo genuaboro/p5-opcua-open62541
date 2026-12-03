@@ -2536,25 +2536,41 @@ static void XS_pack_UA_LogLevel(SV *out, UA_LogLevel in)
     __attribute__((unused));
 static UA_LogLevel XS_unpack_UA_LogLevel(SV *in) __attribute__((unused));
 
-#define LOG_LEVEL_COUNT		6
-const char *logLevelNames[LOG_LEVEL_COUNT] = {
-	"trace",
-	"debug",
-	"info",
-	"warn",
-	"error",
-	"fatal",
-};
-
 static void
 XS_pack_UA_LogLevel(SV *out, UA_LogLevel in)
 {
 	dTHX;
+	const char *name;
+
+	/* Numeric values have changed in open62541 1.4, use enum names. */
+	switch (in) {
+	case UA_LOGLEVEL_TRACE:
+		name = "trace";
+		break;
+	case UA_LOGLEVEL_DEBUG:
+		name = "debug";
+		break;
+	case UA_LOGLEVEL_INFO:
+		name = "info";
+		break;
+	case UA_LOGLEVEL_WARNING:
+		name = "warn";
+		break;
+	case UA_LOGLEVEL_ERROR:
+		name = "error";
+		break;
+	case UA_LOGLEVEL_FATAL:
+		name = "fatal";
+		break;
+	default:
+		name = NULL;
+		break;
+	}
 
 	/* SV out contains number and string, like $! does. */
 	sv_setnv(out, in);
-	if (in >= 0 && in < LOG_LEVEL_COUNT)
-		sv_setpv(out, logLevelNames[in]);
+	if (name != NULL)
+		sv_setpv(out, name);
 	else
 		sv_setuv(out, in);
 	SvNOK_on(out);
