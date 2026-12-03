@@ -7,6 +7,7 @@ Revision history for Perl extension OPCUA::Open62541.
     have changed in open62541 1.4.
   * Log messages of newer open62541 are formatted with UA_String_vformat()
     to support %S and %N formats, this fixes a crash.
+  * Add ServerConfig and ClientConfig setAllowNonePolicyPassword.
   * Makefile.PL respects OPEN62541_PREFIX environment variable.
 
 2.10 2026-07-07

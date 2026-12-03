@@ -3948,6 +3948,18 @@ UA_ServerConfig_setServerUrls(config, ...)
 
 #endif /* HAVE_UA_SERVERCONFIG_SERVERURLS */
 
+#ifdef HAVE_UA_SERVERCONFIG_ALLOWNONEPOLICYPASSWORD
+
+void
+UA_ServerConfig_setAllowNonePolicyPassword(config, allowNonePolicyPassword)
+	OPCUA_Open62541_ServerConfig	config
+	UA_Boolean			allowNonePolicyPassword
+    CODE:
+	config->svc_serverconfig->allowNonePolicyPassword =
+	    allowNonePolicyPassword;
+
+#endif /* HAVE_UA_SERVERCONFIG_ALLOWNONEPOLICYPASSWORD */
+
 void
 UA_ServerConfig_setEndpointDescriptions(config, endpointsSV)
 	OPCUA_Open62541_ServerConfig	config
@@ -5647,6 +5659,18 @@ UA_ClientConfig_setApplicationUri(config, applicationUri)
 	    applicationUri);
 
 #endif /* HAVE_UA_CLIENTCONFIG_APPLICATIONURI */
+
+#ifdef HAVE_UA_CLIENTCONFIG_ALLOWNONEPOLICYPASSWORD
+
+void
+UA_ClientConfig_setAllowNonePolicyPassword(config, allowNonePolicyPassword)
+	OPCUA_Open62541_ClientConfig	config
+	UA_Boolean			allowNonePolicyPassword
+    CODE:
+	config->clc_clientconfig->allowNonePolicyPassword =
+	    allowNonePolicyPassword;
+
+#endif /* HAVE_UA_CLIENTCONFIG_ALLOWNONEPOLICYPASSWORD */
 
 UA_ApplicationDescription
 UA_ClientConfig_getClientDescription(config)

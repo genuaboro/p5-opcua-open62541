@@ -210,6 +210,12 @@ $trustList, $issuerList and $revocationList are currently not supported and have
 
 =item $server_config->setCustomHostname($custom_hostname)
 
+=item $server_config->setAllowNonePolicyPassword($allowNonePolicyPassword)
+
+Allow username and password authentication without encryption.
+Only available with open62541 1.4 and later, older versions always
+allow it.
+
 =item $server_config->setGlobalNodeLifecycle(\%lifecycle)
 
 =over 8
@@ -796,6 +802,12 @@ If no trust or revocation list is set, the client will accept all certificates.
 =item $clientDescription = $client_config->getClientDescription()
 
 =item $client_config->setClientDescription($clientDescription)
+
+=item $client_config->setAllowNonePolicyPassword($allowNonePolicyPassword)
+
+Allow username and password authentication without encryption.
+Only available with open62541 1.4 and later, older versions always
+allow it.
 
 =item $client_config->setStateCallback($callback)
 

@@ -177,6 +177,26 @@ check_lib(
 ) and push @have, uc('UA_ClientAsyncCreateSubscriptionCallback');
 check_lib(
     function		=> "
+	UA_ServerConfig serverConfig;
+	(void)serverConfig.allowNonePolicyPassword;",
+    not_execute		=> 1,
+    lib			=> 'open62541',
+    header		=> 'open62541/server.h',
+    libpath		=> $libpath,
+    incpath		=> $incpath,
+) and push @have, uc('UA_ServerConfig_allowNonePolicyPassword');
+check_lib(
+    function		=> "
+	UA_ClientConfig clientConfig;
+	(void)clientConfig.allowNonePolicyPassword;",
+    not_execute		=> 1,
+    lib			=> 'open62541',
+    header		=> 'open62541/client.h',
+    libpath		=> $libpath,
+    incpath		=> $incpath,
+) and push @have, uc('UA_ClientConfig_allowNonePolicyPassword');
+check_lib(
+    function		=> "
 	UA_String string;
 	va_list args;
 	(void)UA_String_vformat(&string, \"\", args);",
