@@ -1,6 +1,8 @@
 Revision history for Perl extension OPCUA::Open62541.
 
 2.11
+  * SECURECHANNELSTATE constants are implemented in XS, their values
+    have changed in open62541 1.4.
   * Makefile.PL respects OPEN62541_PREFIX environment variable.
 
 2.10 2026-07-07

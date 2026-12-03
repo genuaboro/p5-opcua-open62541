@@ -33,7 +33,9 @@ my @consts = (
   [qw(	enum	APPLICATIONTYPE		types_generated	)],
   [qw(	enum	BROWSERESULTMASK	types_generated	)],
   [qw(	enum	MESSAGESECURITYMODE	types_generated	)],
-  [qw(	enum	SECURECHANNELSTATE	common		)],
+  # Enum values have changed between open62541 versions.  Generate C
+  # functions, each value is guarded by a HAVE_ probe from Makefile.PL.
+  [qw(	enum	SECURECHANNELSTATE	common		int	)],
   [qw(	enum	SESSIONSTATE		common		)],
   [qw(	enum	NODEIDTYPE		types		)],
   # Type numbers depend on open62541 compile time options.  We cannot
@@ -360,7 +362,8 @@ sub print_xsfunc {
     my ($xsf, $typedef, $prefix, $str, $ifdef) = @_;
     if ($ifdef) {
 	$ifdef = "UA_${prefix}_${str}";
-    } elsif (grep { /\-DHAVE_UA_${prefix}_${str}=1/ } $inc) {
+    } else {
+	# enum values cannot be detected by preprocessor, Makefile.PL probes
 	$ifdef = "HAVE_UA_${prefix}_${str}";
     }
     print $xsf "#ifdef ${ifdef}\n\n" if $ifdef;

@@ -119,6 +119,23 @@ check_lib(
     libpath		=> $libpath,
     incpath		=> $incpath,
 ) and push @have, uc('UA_ProgramDiagnostic2DataType_StatusResult');
+# Enum values have changed between open62541 versions, enum names are
+# not visible to the preprocessor.  Check which ones exist.
+open(my $cfh, '<', 'lib/OPCUA/Open62541/Constant.pm')
+    or die "Open 'lib/OPCUA/Open62541/Constant.pm' for reading failed: $!";
+while (<$cfh>) {
+    my ($prefix, $str) = /^(SECURECHANNELSTATE) (\w+)$/
+	or next;
+    check_lib(
+	function	=> "(void)UA_${prefix}_${str};",
+	not_execute	=> 1,
+	lib		=> 'open62541',
+	header		=> 'open62541/client.h',
+	libpath		=> $libpath,
+	incpath		=> $incpath,
+    ) and push @have, uc("UA_${prefix}_${str}");
+}
+close($cfh);
 my @defines = map { "-DHAVE_$_=1" } @have;
 
 WriteMakefile(

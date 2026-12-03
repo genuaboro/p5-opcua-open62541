@@ -3001,6 +3001,8 @@ STATUSCODE_UNKNOWN()
 
 INCLUDE: Open62541-statuscode.xsh
 
+INCLUDE: Open62541-securechannelstate.xsh
+
 #############################################################################
 INCLUDE: Open62541-destroy.xsh
 
