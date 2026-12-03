@@ -243,6 +243,13 @@ typedef struct {
 	ClientCallbackData	cl_callbackdata;
 } * OPCUA_Open62541_Client;
 
+#ifndef HAVE_UA_CLIENTASYNCCREATESUBSCRIPTIONCALLBACK
+/* Older open62541 uses generic callback type for async subscriptions. */
+typedef UA_ClientAsyncServiceCallback UA_ClientAsyncCreateSubscriptionCallback;
+typedef UA_ClientAsyncServiceCallback
+    UA_ClientAsyncCreateMonitoredItemsCallback;
+#endif
+
 typedef struct {
 	SV *			sc_context;
 	ClientCallbackData	sc_change;
@@ -5006,7 +5013,8 @@ UA_Client_Subscriptions_create_async(client, request, subscriptionContext, \
 	RETVAL = UA_Client_Subscriptions_create_async(client->cl_client,
 	    *request, sub, clientStatusChangeNotificationCallback,
 	    clientDeleteSubscriptionCallback,
-	    (UA_ClientAsyncServiceCallback)clientAsyncCreateSubscriptionCallback,
+	    (UA_ClientAsyncCreateSubscriptionCallback)
+	    clientAsyncCreateSubscriptionCallback,
 	    ccd, outoptReqId);
 	if (RETVAL != UA_STATUSCODE_GOOD) {
 		deleteClientCallbackData(ccd);
@@ -5367,7 +5375,8 @@ UA_Client_MonitoredItems_createDataChanges_async(client, request, contextsSV, \
 	RETVAL = UA_Client_MonitoredItems_createDataChanges_async(
 	    client->cl_client, *request, marr->ma_context, marr->ma_change,
 	    marr->ma_delete,
-	    (UA_ClientAsyncServiceCallback)clientAsyncCreateMonitoredItemsCallback,
+	    (UA_ClientAsyncCreateMonitoredItemsCallback)
+	    clientAsyncCreateMonitoredItemsCallback,
 	    ccd, outoptReqId);
 
 	if (RETVAL != UA_STATUSCODE_GOOD)

@@ -165,6 +165,18 @@ check_lib(
 ) and push @have, uc('UA_Config_logging');
 check_lib(
     function		=> "
+	UA_ClientAsyncCreateSubscriptionCallback subscriptionCallback;
+	UA_ClientAsyncCreateMonitoredItemsCallback monitoredItemsCallback;
+	(void)subscriptionCallback;
+	(void)monitoredItemsCallback;",
+    not_execute		=> 1,
+    lib			=> 'open62541',
+    header		=> 'open62541/client_subscriptions.h',
+    libpath		=> $libpath,
+    incpath		=> $incpath,
+) and push @have, uc('UA_ClientAsyncCreateSubscriptionCallback');
+check_lib(
+    function		=> "
 	UA_String string;
 	va_list args;
 	(void)UA_String_vformat(&string, \"\", args);",
