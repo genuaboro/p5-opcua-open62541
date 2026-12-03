@@ -3,7 +3,7 @@ use warnings;
 
 package OPCUA::Open62541::Test::Client;
 use OPCUA::Open62541::Test::Logger;
-use OPCUA::Open62541 qw(:STATUSCODE :SESSIONSTATE);
+use OPCUA::Open62541 qw(:STATUSCODE :SESSIONSTATE :SECURECHANNELSTATE);
 use Carp 'croak';
 use Time::HiRes qw(sleep);
 
@@ -59,6 +59,11 @@ sub start {
 	    "Good",
 	    "client: set default encryption config"
 	);
+	# newer open62541 server verifies application uri of certificate
+	my $description = $self->{config}->getClientDescription();
+	$description->{ApplicationDescription_applicationUri} =
+	    $self->{application_uri} // "urn:client.p5-opcua-open65241";
+	$self->{config}->setClientDescription($description);
     } else {
 	is($self->{config}->setDefault(), "Good", "client: set default config");
     }
@@ -150,7 +155,12 @@ sub iterate_disconnect {
 	    if ($$sc == STATUSCODE_BADDISCONNECT) {
 		$$sc = STATUSCODE_GOOD;
 	    }
-	    return 1;
+	    # newer open62541 reports closed connection after disconnect
+	    if ($$sc == STATUSCODE_BADCONNECTIONCLOSED) {
+		$$sc = STATUSCODE_GOOD;
+	    }
+	    # newer open62541 closes the channel after the session
+	    return $channel != SECURECHANNELSTATE_CLOSING;
 	}
 	return 0;
     };
@@ -239,6 +249,13 @@ Set the security mode with
 =item $args{privateKey}
 
 Private key in PEM or DER format that has to match the certificate.
+
+=item $args{application_uri}
+
+Application URI of the client, it must match the URI in the
+certificate.
+Defaults to the URI of the client certificate created by
+OPCUA::Open62541::Test::CA.
 
 =item $args{trustList}
 

@@ -77,6 +77,11 @@ sub start {
 	    STATUSCODE_GOOD,
 	    "server: set security config"
 	);
+	# newer open62541 client verifies application uri of certificate
+	my $description = $self->{config}->getApplicationDescription();
+	$description->{ApplicationDescription_applicationUri} =
+	    $self->{application_uri} // "urn:server.p5-opcua-open65241";
+	$self->{config}->setApplicationDescription($description);
     } else {
 	is($self->{config}->setMinimal($self->{port}, ""), STATUSCODE_GOOD,
 	    "server: set minimal config");
@@ -529,6 +534,13 @@ Create a new test server instance.
 Array of CODE refs with predefined actions that can be executed during runtime.
 The CODE refs will get called with the Server object of the child process as an
 argument.
+
+=item $args{application_uri}
+
+Application URI of the server, it must match the URI in the
+certificate.
+Defaults to the URI of the server certificate created by
+OPCUA::Open62541::Test::CA.
 
 =item $args{certificate}
 
