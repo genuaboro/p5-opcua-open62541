@@ -132,6 +132,17 @@ check_lib(
 check_lib(
     function		=> "
 	UA_ServerConfig serverConfig;
+	UA_GlobalNodeLifecycle *nodeLifecycle;
+	nodeLifecycle = serverConfig.nodeLifecycle;",
+    not_execute		=> 1,
+    lib			=> 'open62541',
+    header		=> 'open62541/server.h',
+    libpath		=> $libpath,
+    incpath		=> $incpath,
+) and push @have, uc('UA_ServerConfig_nodeLifecycle_pointer');
+check_lib(
+    function		=> "
+	UA_ServerConfig serverConfig;
 	UA_ClientConfig clientConfig;
 	UA_Logger *logging;
 	logging = serverConfig.logging;

@@ -165,6 +165,12 @@ typedef struct OPCUA_Open62541_GlobalNodeLifecycle {
 typedef struct OPCUA_Open62541_ServerConfig {
 	struct OPCUA_Open62541_Logger	svc_logger;
 	struct OPCUA_Open62541_GlobalNodeLifecycle	svc_lifecycle;
+#ifdef HAVE_UA_SERVERCONFIG_NODELIFECYCLE_POINTER
+	/* Newer open62541 has a pointer, provide the memory here. */
+	UA_GlobalNodeLifecycle	svc_globalnodelifecycle;
+#endif
+	/* Points to the lifecycle callbacks within the server config. */
+	UA_GlobalNodeLifecycle *	svc_nodelifecycle;
 	UA_ServerConfig *	svc_serverconfig;
 	SV *			svc_storage;
 } * OPCUA_Open62541_ServerConfig;
@@ -1960,7 +1966,7 @@ addNodeProlog(pTHX_ OPCUA_Open62541_Server server, SV **nodeContext)
 	UA_GlobalNodeLifecycle *lc;
 	SV *nc;
 
-	lc = &server->sv_config.svc_serverconfig->nodeLifecycle;
+	lc = server->sv_config.svc_nodelifecycle;
 	if (*nodeContext == NULL || !SvOK(*nodeContext) ||
 	    (lc->constructor == NULL && lc->destructor == NULL)) {
 		*nodeContext = NULL;
@@ -1986,7 +1992,7 @@ addNodeEpilog(pTHX_ OPCUA_Open62541_Server server, SV *nodeContext,
 	    nodeContext, UA_StatusCode_name(statusCode));
 
 	/* You never know when open62541 chooses to call the destructor. */
-	lc = &server->sv_config.svc_serverconfig->nodeLifecycle;
+	lc = server->sv_config.svc_nodelifecycle;
 	if (nodeContext != NULL && SvREFCNT(nodeContext) == 2 &&
 	    (statusCode != UA_STATUSCODE_GOOD || lc->destructor == NULL)) {
 		SvREFCNT_dec_NN(nodeContext);
@@ -3208,8 +3214,17 @@ UA_Server_new(class)
 	    class, RETVAL, RETVAL->sv_server);
 	/* Needed for lifecycle callbacks. */
 	UA_Server_setAdminSessionContext(RETVAL->sv_server, RETVAL);
+#ifdef HAVE_UA_SERVERCONFIG_NODELIFECYCLE_POINTER
+	RETVAL->sv_config.svc_nodelifecycle =
+	    &RETVAL->sv_config.svc_globalnodelifecycle;
+	RETVAL->sv_config.svc_serverconfig->nodeLifecycle =
+	    RETVAL->sv_config.svc_nodelifecycle;
+#else
+	RETVAL->sv_config.svc_nodelifecycle =
+	    &RETVAL->sv_config.svc_serverconfig->nodeLifecycle;
+#endif
 	/* Node context has to be freed in destructor, call it always. */
-	RETVAL->sv_config.svc_serverconfig->nodeLifecycle.destructor =
+	RETVAL->sv_config.svc_nodelifecycle->destructor =
 	    serverGlobalNodeLifecycleDestructor;
     OUTPUT:
 	RETVAL
@@ -3641,7 +3656,7 @@ UA_ServerConfig_setDefault(config)
 	DPRINTF("config %p", config->svc_serverconfig);
 	RETVAL = UA_ServerConfig_setDefault(config->svc_serverconfig);
 	/* We always need the destructor, setDefault() clears it. */
-	config->svc_serverconfig->nodeLifecycle.destructor =
+	config->svc_nodelifecycle->destructor =
 	    serverGlobalNodeLifecycleDestructor;
     OUTPUT:
 	RETVAL
@@ -3655,7 +3670,7 @@ UA_ServerConfig_setMinimal(config, portNumber, certificate)
 	RETVAL = UA_ServerConfig_setMinimal(config->svc_serverconfig,
 	    portNumber, certificate);
 	/* We always need the destructor, setMinimal() clears it. */
-	config->svc_serverconfig->nodeLifecycle.destructor =
+	config->svc_nodelifecycle->destructor =
 	    serverGlobalNodeLifecycleDestructor;
     OUTPUT:
 	RETVAL
@@ -3958,11 +3973,11 @@ UA_ServerConfig_setGlobalNodeLifecycle(config, lifecycle);
 	 */
 	SvREFCNT_dec(config->svc_lifecycle.gnl_constructor);
 	config->svc_lifecycle.gnl_constructor = NULL;
-	config->svc_serverconfig->nodeLifecycle.constructor = NULL;
+	config->svc_nodelifecycle->constructor = NULL;
 	if (lifecycle.gnl_constructor != NULL) {
 		config->svc_lifecycle.gnl_constructor =
 		    newSVsv(lifecycle.gnl_constructor);
-		config->svc_serverconfig->nodeLifecycle.constructor =
+		config->svc_nodelifecycle->constructor =
 		    serverGlobalNodeLifecycleConstructor;
 	}
 	SvREFCNT_dec(config->svc_lifecycle.gnl_destructor);
@@ -3974,20 +3989,20 @@ UA_ServerConfig_setGlobalNodeLifecycle(config, lifecycle);
 	}
 	SvREFCNT_dec(config->svc_lifecycle.gnl_createOptionalChild);
 	config->svc_lifecycle.gnl_createOptionalChild = NULL;
-	config->svc_serverconfig->nodeLifecycle.createOptionalChild = NULL;
+	config->svc_nodelifecycle->createOptionalChild = NULL;
 	if (lifecycle.gnl_createOptionalChild != NULL) {
 		config->svc_lifecycle.gnl_createOptionalChild =
 		    newSVsv(lifecycle.gnl_createOptionalChild);
-		config->svc_serverconfig->nodeLifecycle.createOptionalChild =
+		config->svc_nodelifecycle->createOptionalChild =
 		    serverGlobalNodeLifecycleCreateOptionalChild;
 	}
 	SvREFCNT_dec(config->svc_lifecycle.gnl_generateChildNodeId);
 	config->svc_lifecycle.gnl_generateChildNodeId = NULL;
-	config->svc_serverconfig->nodeLifecycle.generateChildNodeId = NULL;
+	config->svc_nodelifecycle->generateChildNodeId = NULL;
 	if (lifecycle.gnl_generateChildNodeId != NULL) {
 		config->svc_lifecycle.gnl_generateChildNodeId =
 		    newSVsv(lifecycle.gnl_generateChildNodeId);
-		config->svc_serverconfig->nodeLifecycle.generateChildNodeId =
+		config->svc_nodelifecycle->generateChildNodeId =
 		    serverGlobalNodeLifecycleGenerateChildNodeId;
 	}
 
