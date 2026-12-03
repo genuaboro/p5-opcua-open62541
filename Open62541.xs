@@ -25,8 +25,13 @@
 #include <open62541/client_highlevel.h>
 #include <open62541/client_highlevel_async.h>
 #include <open62541/client_subscriptions.h>
+#ifdef HAVE_UA_CERTIFICATEGROUP
+#include <open62541/plugin/certificategroup.h>
+#include <open62541/plugin/certificategroup_default.h>
+#else
 #include <open62541/plugin/pki.h>
 #include <open62541/plugin/pki_default.h>
+#endif
 #include <open62541/plugin/accesscontrol_default.h>
 
 #include <pwd.h>
@@ -137,6 +142,40 @@ croak_status(const char *func, UA_StatusCode status, char *pat, ...)
 
 /* types.h */
 typedef const UA_DataType *	OPCUA_Open62541_DataType;
+
+#ifdef HAVE_UA_CERTIFICATEGROUP
+/*
+ * Newer open62541 has replaced CertificateVerification with CertificateGroup.
+ * Keep the Perl API and implement it with the new functions.
+ */
+typedef UA_CertificateGroup	UA_CertificateVerification;
+#define UA_CertificateVerification_AcceptAll	UA_CertificateGroup_AcceptAll
+
+#ifdef UA_ENABLE_ENCRYPTION
+static UA_StatusCode
+UA_CertificateVerification_Trustlist(UA_CertificateVerification *cv,
+    const UA_ByteString *trustList, size_t trustListSize,
+    const UA_ByteString *issuerList, size_t issuerListSize,
+    const UA_ByteString *revocationList, size_t revocationListSize)
+{
+	UA_TrustListDataType list;
+	UA_NodeId groupId = UA_NODEID_NUMERIC(0,
+	    UA_NS0ID_SERVERCONFIGURATION_CERTIFICATEGROUPS_DEFAULTAPPLICATIONGROUP);
+
+	/* Memorystore copies the lists, cast away const is safe. */
+	UA_TrustListDataType_init(&list);
+	list.specifiedLists = UA_TRUSTLISTMASKS_ALL;
+	list.trustedCertificates = (UA_ByteString *)trustList;
+	list.trustedCertificatesSize = trustListSize;
+	list.issuerCertificates = (UA_ByteString *)issuerList;
+	list.issuerCertificatesSize = issuerListSize;
+	list.trustedCrls = (UA_ByteString *)revocationList;
+	list.trustedCrlsSize = revocationListSize;
+
+	return UA_CertificateGroup_Memorystore(cv, &groupId, &list, NULL, NULL);
+}
+#endif /* UA_ENABLE_ENCRYPTION */
+#endif /* HAVE_UA_CERTIFICATEGROUP */
 
 #include "Open62541-typedef.xsh"
 

@@ -131,6 +131,16 @@ check_lib(
 ) and push @have, uc('UA_SubscriptionDiagnosticsDataType_eventQueueOverflowCount');
 check_lib(
     function		=> "
+	UA_CertificateGroup certificateGroup;
+	(void)certificateGroup;",
+    not_execute		=> 1,
+    lib			=> 'open62541',
+    header		=> 'open62541/plugin/certificategroup.h',
+    libpath		=> $libpath,
+    incpath		=> $incpath,
+) and push @have, uc('UA_CertificateGroup');
+check_lib(
+    function		=> "
 	UA_ServerConfig serverConfig;
 	UA_GlobalNodeLifecycle *nodeLifecycle;
 	nodeLifecycle = serverConfig.nodeLifecycle;",
