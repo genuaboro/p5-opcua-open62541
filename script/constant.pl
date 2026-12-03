@@ -130,6 +130,10 @@ sub parse_prefix {
 	# if enum has no value, it increments the previous
 	$num //= $prevnum + 1 if $type eq 'enum';
 	$num =~ s/(?<=\d)l*u//gi;
+	# alias to another constant with the same prefix
+	$num = $firstnum{$1} if $num =~ /^UA_${prefix}_(\w+)$/;
+	# newer open62541 casts the value, ((UA_StatusCode) 0x00000000)
+	$num =~ s/^\(\(\w+\)\s*(.*)\)$/$1/;
 	$num = eval "$num";
 	if (defined $firstnum{$str}) {
 	    warn "warning: $prefix duplicate '$str', ".
